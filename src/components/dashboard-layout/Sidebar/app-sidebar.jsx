@@ -25,7 +25,7 @@ export default function AppSidebar() {
         <div className="flex items-center justify-center">
           <div className="flex items-center py-1.5">
             <Image
-              src="/nextcart_logo.png"
+              src="/icon.png"
               alt="Logo"
               width={80}
               height={80}

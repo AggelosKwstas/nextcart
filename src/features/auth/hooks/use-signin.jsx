@@ -24,5 +24,17 @@ export function useSignIn() {
     }
   };
 
-  return { handleSignIn };
+  const handleGoogleSignIn = async () => {
+    try {
+      await signIn.social({
+        provider: "google",
+        callbackURL: `http://localhost:3000/${DEFAULT_AUTH_REDIRECT}`,
+      });
+    } catch (err) {
+      toast.error(err.message || "Something went wrong in Signin");
+      return { sucess: false, error: err };
+    }
+  };
+
+  return { handleSignIn, handleGoogleSignIn };
 }

@@ -13,12 +13,7 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import {
-  CircleQuestionMark,
-  ChevronsUpDownIcon,
-  User,
-  LogOut,
-} from "lucide-react";
+import { ChevronsUpDownIcon, User, LogOut } from "lucide-react";
 import { toast } from "sonner";
 import { BackdropLoader } from "@/components/BackdropLoader";
 import { useRouter } from "next/navigation";
