@@ -1,62 +1,74 @@
-1. The Essentials (Must-Haves)
-Product Management (CRUD):
+1. The Admin Dashboard (Back Office)
+Access: Protected (Requires "Admin" Role) Goal: Manage the business, data, and users.
 
-Create: A form to upload product images (try Uploadthing or AWS S3), set prices, descriptions, and stock.
+Sidebar Menu Structure & Features:
 
-Read: A data table to view all products with pagination.
+📊 Dashboard (Overview)
 
-Update/Delete: Edit functionality.
+Analytics Charts: Visual graphs using Recharts showing "Total Sales," "Revenue over time," and "Active Users."
 
-Learning Opportunity: Server Actions for form submissions and revalidating cache (revalidatePath).
+Quick Stats: Cards for "Orders Pending," "Low Stock Alerts."
 
-Storefront (Public View):
+📦 Catalog (Product Management)
 
-Product Listing Page (PLP): A grid of products.
+Product List (Read): A data table with pagination to view all existing items.
 
-Product Detail Page (PDP): Dynamic routes (e.g., /product/[slug]).
+Add/Edit Product (Create/Update): A complex form to upload images (Uploadthing/S3), set prices, inventory, and rich text descriptions.
 
-Learning Opportunity: Generating Static Params (generateStaticParams) for fast SEO.
+Inventory Control: Quick-edit inputs to update stock numbers without opening the full product page.
 
-Shopping Cart:
+🛒 Orders (Order Management)
 
-State management (Zustand or React Context) that persists to local storage.
+Order List: View all incoming orders from customers.
 
-Learning Opportunity: Client Components vs. Server Components boundary.
+Order Details: See shipping address and purchased items.
 
-2. The "Next Level" (Great for Portfolios)
-Admin Dashboard Analytics:
+Status Control: Buttons to manually update status (e.g., switch Pending → Shipped → Delivered).
 
-Charts showing "Total Sales," "Recent Orders," and "Active Users."
+👥 Customers
 
-Learning Opportunity: Fetching data on the server and passing it to client-side charting libraries (like Recharts).
+User List: View registered users and their purchase history.
 
-Checkout & Payments:
+RBAC Settings: Assign roles (e.g., make another user an "Editor" or "Admin").
 
-Integrate Stripe Checkout.
+⚙️ Settings
 
-Learning Opportunity: Handling Webhooks (Next.js API routes) to update order status in your DB when payment succeeds.
+Store Config: Set tax rates or shipping fees.
 
-Order Management:
+2. The Storefront (Public View)
+Access: Public (Everyone) Goal: Browse, Search, and Buy.
 
-An admin view to change order status (Pending -> Shipped -> Delivered).
+Navigation & Features:
 
-Learning Opportunity: Database transactions and relational data (User -> Orders -> OrderItems).
+🏠 Home & Browse (Discovery)
 
-3. Advanced Next.js Specific Features
-Search & Filtering:
+Product Listing Page (PLP): A beautiful grid of products.
 
-Filter by Category, Price, or Sort by Newest.
+Search & Filtering: A sidebar or top bar for customers to filter by Category, Price Range, or "Sort by Newest" (using URL search params).
 
-Learning Opportunity: Using URL Search Params (useSearchParams) to make shareable URLs (e.g., /shop?category=shoes&sort=price_asc).
+SEO Meta Tags: Hidden from view but essential—dynamic Open Graph images so links look good when customers share them on social media.
 
-Authentication & Roles:
+📄 Product Details (PDP)
 
-You already have auth, but now you need Role-Based Access Control (RBAC).
+Dynamic Product Page: product/[slug] that fetches specific data for one item.
 
-Learning Opportunity: Middleware to block normal users from accessing /admin routes.
+Add to Cart: The primary action button.
 
-SEO & Metadata:
+🛍️ Cart & Checkout (Transaction)
 
-Dynamic Open Graph images (og-image) for every product.
+Shopping Cart: A slide-out drawer or page showing selected items (persisted via LocalStorage/Zustand).
 
-Learning Opportunity: generateMetadata function.
+Stripe Checkout: The user is redirected to Stripe's secure page to enter credit card details.
+
+👤 User Profile (My Account)
+
+Order History: A simple list for customers to see what they bought previously.
+
+Summary of the "Loop"
+Admin creates a product in the Dashboard.
+
+Customer sees it on the Storefront and buys it.
+
+Stripe processes money and tells your database (via Webhook).
+
+Admin sees the new sale in Orders and marks it as shipped.
