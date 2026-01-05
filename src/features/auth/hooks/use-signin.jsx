@@ -3,21 +3,25 @@
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { signIn } from "@/lib/auth-client";
-import { DEFAULT_AUTH_REDIRECT } from "@/constants/constants";
 
 export function useSignIn() {
   const router = useRouter();
   const handleSignIn = async (data) => {
     try {
-      const { error } = await signIn.email(data);
+      const { error, session } = await signIn.email(data);
 
       if (error) {
         toast.error(error.message || "Something went wrong in Signin");
         return { sucess: false, error };
       }
 
+      const user = session?.user;
+
+      const redirectTo =
+        user?.role === "admin" ? "/admin/dashboard" : "/client/dashboard";
+
       toast.success("Signin successful");
-      router.push(DEFAULT_AUTH_REDIRECT);
+      router.push(redirectTo);
     } catch (err) {
       toast.error(err.message || "Something went wrong in Signin");
       return { sucess: false, error: err };
@@ -28,11 +32,10 @@ export function useSignIn() {
     try {
       await signIn.social({
         provider: "google",
-        callbackURL: `http://localhost:3000/${DEFAULT_AUTH_REDIRECT}`,
+        callbackURL: "/auth/callback",
       });
     } catch (err) {
-      toast.error(err.message || "Something went wrong in Signin");
-      return { sucess: false, error: err };
+      toast.error(err.message || "Something went wrong with Google Sign In");
     }
   };
 

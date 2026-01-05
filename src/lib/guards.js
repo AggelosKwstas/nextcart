@@ -1,4 +1,4 @@
-import { auth } from "./auth";
+import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -8,11 +8,17 @@ export async function getSession() {
   });
 }
 
-export async function requireAuth() {
+export async function assertAdminRole() {
   const session = await getSession();
 
   if (!session) {
     redirect("/login");
+  }
+
+  const userRole = session.user?.role;
+
+  if (userRole !== "admin") {
+    redirect("/client/dashboard?reason=insufficient-role");
   }
 
   return session;

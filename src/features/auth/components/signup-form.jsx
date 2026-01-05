@@ -18,8 +18,8 @@ import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { signupSchema } from "../schema";
-import { useSignup } from "../hooks/use-signup";
+import { signupSchema } from "@/features/auth/schema";
+import { useSignup } from "@/features/auth/hooks/use-signup";
 import Link from "next/link";
 
 export function SignupForm() {

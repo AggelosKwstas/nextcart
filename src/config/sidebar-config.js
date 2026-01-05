@@ -3,7 +3,7 @@ import { LayoutList, TrendingUp } from "lucide-react";
 export const mainNavItems = [
   {
     title: "Dashboard",
-    url: "/dashboard",
+    url: "/admin/dashboard",
     icon: TrendingUp,
   },
   {

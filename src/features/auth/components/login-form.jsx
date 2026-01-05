@@ -20,8 +20,8 @@ import Link from "next/link";
 import { Spinner } from "@/components/ui/spinner";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { loginSchema } from "../schema";
-import { useSignIn } from "../hooks/use-signin";
+import { loginSchema } from "@/features/auth/schema";
+import { useSignIn } from "@/features/auth/hooks/use-signin";
 
 export function LoginForm() {
   const { handleSignIn, handleGoogleSignIn } = useSignIn();

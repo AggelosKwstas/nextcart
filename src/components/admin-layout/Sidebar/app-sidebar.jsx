@@ -15,7 +15,7 @@ import { mainNavItems, isPathActive } from "@/config/sidebar-config";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import AppSidebarFooter from "./app-sidebar-footer";
+import AppSidebarFooter from "@/components/admin-layout/Sidebar/app-sidebar-footer";
 
 export default function AppSidebar() {
   const pathname = usePathname();

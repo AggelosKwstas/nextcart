@@ -1,8 +1,8 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
-import { prisma } from "./prisma.js";
-import { authHooks } from "./authSchema.js";
-import { sendEmail } from "./email.js";
+import { prisma } from "@/lib/prisma";
+import { authHooks } from "@/lib/authSchema";
+import { sendEmail } from "@/lib/email";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, { provider: "postgresql" }),
