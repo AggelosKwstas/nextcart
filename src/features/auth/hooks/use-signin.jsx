@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { signIn } from "@/lib/auth-client";
+import { DEFAULT_AUTH_REDIRECT } from "@/constants/constants";
 
 export function useSignIn() {
   const router = useRouter();
@@ -16,7 +17,7 @@ export function useSignIn() {
       }
 
       toast.success("Signin successful");
-      router.push("/");
+      router.push(DEFAULT_AUTH_REDIRECT);
     } catch (err) {
       toast.error(err.message || "Something went wrong in Signin");
       return { sucess: false, error: err };
