@@ -1,17 +1,20 @@
 import { NextResponse } from "next/server";
 import { getSessionCookie } from "better-auth/cookies";
+import { auth } from "@/lib/auth";
 import {
-  DEFAULT_AUTH_REDIRECT,
   DEFAULT_UNAUTH_REDIRECT,
   PROTECTED_ROUTES,
+  AUTH_ROUTES,
+  ADMIN_DASHBOARD,
+  CLIENT_DASHBOARD,
+  ROLES,
 } from "@/constants/constants";
 
 export async function proxy(request) {
   const sessionCookie = getSessionCookie(request);
   const { pathname } = request.nextUrl;
 
-  const isAuthRoute =
-    pathname.startsWith("/login") || pathname.startsWith("/signup");
+  const isAuthRoute = AUTH_ROUTES.some((route) => pathname.startsWith(route));
   const isProtectedRoute = PROTECTED_ROUTES.some((route) =>
     pathname.startsWith(route)
   );
@@ -21,7 +24,15 @@ export async function proxy(request) {
   }
 
   if (isAuthRoute && sessionCookie) {
-    return NextResponse.redirect(new URL(DEFAULT_AUTH_REDIRECT, request.url));
+    const session = await auth.api.getSession({
+      headers: request.headers,
+    });
+
+    if (session?.user) {
+      const redirectUrl =
+        session.user.role === ROLES.ADMIN ? ADMIN_DASHBOARD : CLIENT_DASHBOARD;
+      return NextResponse.redirect(new URL(redirectUrl, request.url));
+    }
   }
 
   return NextResponse.next();

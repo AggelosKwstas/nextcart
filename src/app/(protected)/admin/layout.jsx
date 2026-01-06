@@ -1,6 +1,6 @@
 import { SidebarProvider } from "@/components/ui/sidebar";
-import AppSidebar from "@/components/admin-layout/Sidebar/app-sidebar";
-import Header from "@/components/admin-layout/header";
+import AppSidebar from "@/components/admin-layout/sidebar/app-sidebar";
+import Header from "@/components/admin-layout/header/header";
 import { assertAdminRole } from "@/lib/guards";
 
 export default async function ProtectedLayout({ children }) {
