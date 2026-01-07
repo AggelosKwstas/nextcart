@@ -1,22 +1,40 @@
 import { prisma } from "@/lib/prisma";
 import { unstable_cache } from "next/cache";
 
-function buildWhereClause(query, status, inventory, brand) {
+function buildWhereClause(query, status, inventory, brand, size) {
   const where = {};
 
   if (query) {
     where.title = { contains: query, mode: "insensitive" };
   }
 
+  if (size) {
+    where.variants = {
+      some: {
+        size: size,
+        stock: { gt: 0 },
+      },
+    };
+  }
+
   if (status === "active") where.isArchived = false;
   if (status === "archived") where.isArchived = true;
 
   if (inventory === "in_stock") {
-    where.variants = { some: { stock: { gt: 10 } } };
+    where.variants = {
+      ...where.variants,
+      some: { stock: { gt: 10 } },
+    };
   } else if (inventory === "low_stock") {
-    where.variants = { some: { stock: { gt: 0, lte: 10 } } };
+    where.variants = {
+      ...where.variants,
+      some: { stock: { gt: 0, lte: 10 } },
+    };
   } else if (inventory === "out_of_stock") {
-    where.variants = { every: { stock: 0 } };
+    where.variants = {
+      ...where.variants,
+      every: { stock: 0 },
+    };
   }
 
   if (brand) {
@@ -34,8 +52,9 @@ export async function getProductsCached({
   brand,
   skip,
   take,
+  size,
 }) {
-  const where = buildWhereClause(query, status, inventory, brand);
+  const where = buildWhereClause(query, status, inventory, brand, size);
   const orderBy =
     sort === "oldest" ? { createdAt: "asc" } : { createdAt: "desc" };
 
@@ -57,6 +76,7 @@ export async function getProductsCached({
       `status-${status}`,
       `inventory-${inventory}`,
       `brand-${brand}`,
+      `size-${size}`,
     ],
     { revalidate: 60 }
   )();
@@ -67,8 +87,9 @@ export async function getProductCountCached({
   status,
   inventory,
   brand,
+  size,
 }) {
-  const where = buildWhereClause(query, status, inventory, brand);
+  const where = buildWhereClause(query, status, inventory, brand, size);
 
   return unstable_cache(
     async () => {
@@ -80,6 +101,7 @@ export async function getProductCountCached({
       `status-${status}`,
       `inventory-${inventory}`,
       `brand-${brand}`,
+      `size-${size}`,
     ],
     { revalidate: 60 }
   )();

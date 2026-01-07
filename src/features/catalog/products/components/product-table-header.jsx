@@ -31,6 +31,7 @@ const parsers = {
   inventory: parseAsString,
   status: parseAsString,
   brand: parseAsArrayOf(parseAsString),
+  size: parseAsArrayOf(parseAsString),
   sort: parseAsString.withDefault("newest"),
   page: parseAsInteger.withDefault(1),
 };
@@ -38,6 +39,7 @@ const parsers = {
 export default function ProductTableHeader({ totalItems, brands }) {
   const { isPending, startTransition } = useTableLoading();
   const [mounted, setMounted] = React.useState(false);
+  const sizes = ["XS", "S", "M", "L", "XL", "XXL"];
 
   React.useEffect(() => {
     setMounted(true);
@@ -58,7 +60,7 @@ export default function ProductTableHeader({ totalItems, brands }) {
   });
 
   const handleFilterChange = (key, value) => {
-    if (key === "brand") {
+    if (key === "brand" || key === "size") {
       setFilters((prev) => ({
         ...prev,
         [key]: prev[key]
@@ -129,6 +131,18 @@ export default function ProductTableHeader({ totalItems, brands }) {
                     onCheckedChange={() => handleFilterChange("brand", brand)}
                   >
                     {brand}
+                  </DropdownMenuCheckboxItem>
+                ))}
+                <DropdownMenuLabel className="font-bold border-b mb-1">
+                  Size
+                </DropdownMenuLabel>
+                {sizes.map((size) => (
+                  <DropdownMenuCheckboxItem
+                    key={size}
+                    checked={filters.size?.includes(size)}
+                    onCheckedChange={() => handleFilterChange("size", size)}
+                  >
+                    {size}
                   </DropdownMenuCheckboxItem>
                 ))}
                 <DropdownMenuLabel className="font-bold border-b mb-1">

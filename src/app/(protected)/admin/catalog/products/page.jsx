@@ -17,6 +17,7 @@ export default async function ProductsPage({ searchParams }) {
   const status = params?.status || null;
   const inventory = params?.inventory || null;
   const brand = params?.brand || null;
+  const size = params?.size || null;
   const currentPage = Number(params?.page) || 1;
   const pageSize = DEFAULT_PRODUCTS_PAGE_SIZE;
 
@@ -27,10 +28,11 @@ export default async function ProductsPage({ searchParams }) {
       status,
       inventory,
       brand,
+      size,
       skip: (currentPage - 1) * pageSize,
       take: pageSize,
     }),
-    getProductCountCached({ query, status, inventory, brand }),
+    getProductCountCached({ query, status, inventory, brand, size }),
     getProductBrands(),
   ]);
 
