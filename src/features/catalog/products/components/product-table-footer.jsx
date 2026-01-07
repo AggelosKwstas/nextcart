@@ -2,19 +2,24 @@
 
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import Link from "next/link";
-import { useSearchParams, usePathname } from "next/navigation";
+import { useQueryState, parseAsInteger } from "nuqs";
+import { useTableLoading } from "../context/table-loader";
 
 export default function ProductFooter({ currentPage, totalPages }) {
+  const { startTransition } = useTableLoading();
+  const [, setPage] = useQueryState(
+    "page",
+    parseAsInteger.withDefault(1).withOptions({
+      shallow: false,
+      startTransition,
+    })
+  );
+
   const hasPrevious = currentPage > 1;
   const hasNext = currentPage < totalPages;
-  const searchParams = useSearchParams();
-  const pathname = usePathname();
 
-  const constructPageUrl = (page) => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("page", page.toString());
-    return `${pathname}?${params.toString()}`;
+  const handlePageChange = (newPage) => {
+    setPage(newPage);
   };
 
   return (
@@ -23,33 +28,23 @@ export default function ProductFooter({ currentPage, totalPages }) {
         Page {currentPage} of {totalPages}
       </span>
       <div className="flex items-center gap-2">
-        {hasPrevious ? (
-          <Button variant="outline" asChild>
-            <Link href={constructPageUrl(currentPage - 1)}>
-              <ChevronLeft />
-              Previous
-            </Link>
-          </Button>
-        ) : (
-          <Button variant="outline" disabled>
-            <ChevronLeft />
-            Previous
-          </Button>
-        )}
+        <Button
+          variant="outline"
+          disabled={!hasPrevious}
+          onClick={() => handlePageChange(currentPage - 1)}
+        >
+          <ChevronLeft />
+          Previous
+        </Button>
 
-        {hasNext ? (
-          <Button variant="outline" asChild>
-            <Link href={constructPageUrl(currentPage + 1)}>
-              Next
-              <ChevronRight />
-            </Link>
-          </Button>
-        ) : (
-          <Button variant="outline" disabled>
-            Next
-            <ChevronRight />
-          </Button>
-        )}
+        <Button
+          variant="outline"
+          disabled={!hasNext}
+          onClick={() => handlePageChange(currentPage + 1)}
+        >
+          Next
+          <ChevronRight />
+        </Button>
       </div>
     </div>
   );

@@ -5,24 +5,33 @@ import ProductTableHeader from "@/features/catalog/products/components/product-t
 import {
   getProductsCached,
   getProductCountCached,
+  getProductBrands,
 } from "@/features/catalog/products/api/queries";
+import { Suspense } from "react";
 import TableLoader from "@/features/catalog/products/context/table-loader";
 
 export default async function ProductsPage({ searchParams }) {
   const params = await searchParams;
   const query = params?.query || "";
   const sort = params?.sort || "newest";
+  const status = params?.status || null;
+  const inventory = params?.inventory || null;
+  const brand = params?.brand || null;
   const currentPage = Number(params?.page) || 1;
   const pageSize = DEFAULT_PRODUCTS_PAGE_SIZE;
 
-  const [products, totalItemCount] = await Promise.all([
+  const [products, totalItemCount, brands] = await Promise.all([
     getProductsCached({
       query,
       sort,
+      status,
+      inventory,
+      brand,
       skip: (currentPage - 1) * pageSize,
       take: pageSize,
     }),
-    getProductCountCached({ query }),
+    getProductCountCached({ query, status, inventory, brand }),
+    getProductBrands(),
   ]);
 
   const totalPages = Math.ceil(totalItemCount / pageSize);
@@ -30,7 +39,13 @@ export default async function ProductsPage({ searchParams }) {
   return (
     <div className="container mx-auto space-y-4">
       <TableLoader>
-        <ProductTableHeader totalItems={totalItemCount} />
+        <Suspense
+          fallback={
+            <div className="h-10 w-full animate-pulse bg-muted rounded-md" />
+          }
+        >
+          <ProductTableHeader totalItems={totalItemCount} brands={brands} />
+        </Suspense>
         <div className="border rounded-md mt-4">
           <ProductTable products={products} />
           <ProductFooter currentPage={currentPage} totalPages={totalPages} />
