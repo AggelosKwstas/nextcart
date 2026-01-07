@@ -2,22 +2,29 @@
 
 import { prisma } from "@/lib/prisma";
 import { revalidateTag } from "next/cache";
+import { CreateProductSchema } from "../components/create-product/create-product-schema";
 
 export async function createProduct(data) {
+  const validatedData = CreateProductSchema.safeParse(data);
+
+  if (!validatedData.success) {
+    return { success: false, error: validatedData.error };
+  }
+
   try {
     const product = await prisma.product.create({
       data: {
-        title: data.title,
-        description: data.description || "",
-        price: data.price,
-        brand: data.brand,
-        category: data.category,
-        gender: data.gender,
-        color: data.color,
-        images: data.images.filter((img) => img.trim() !== ""),
+        title: validatedData.data.title,
+        description: validatedData.data.description || "",
+        price: validatedData.data.price,
+        brand: validatedData.data.brand,
+        category: validatedData.data.category,
+        gender: validatedData.data.gender,
+        color: validatedData.data.color,
+        images: validatedData.data.images.filter((img) => img.trim() !== ""),
         isArchived: false,
         variants: {
-          create: data.variants.map((variant) => ({
+          create: validatedData.data.variants.map((variant) => ({
             size: variant.size,
             stock: variant.stock,
             sku: variant.sku,
@@ -29,6 +36,54 @@ export async function createProduct(data) {
 
     revalidateTag("products");
     return { success: true, data: product };
+  } catch (error) {
+    return { success: false, error };
+  }
+}
+
+export async function updateProduct(id, data) {
+  const validatedData = CreateProductSchema.safeParse(data);
+
+  if (!validatedData.success) {
+    return { success: false, error: validatedData.error };
+  }
+
+  try {
+    const product = await prisma.product.update({
+      where: { id },
+      data: {
+        title: validatedData.data.title,
+        description: validatedData.data.description || "",
+        price: validatedData.data.price,
+        brand: validatedData.data.brand,
+        category: validatedData.data.category,
+        gender: validatedData.data.gender,
+        color: validatedData.data.color,
+        images: validatedData.data.images.filter((img) => img.trim() !== ""),
+        variants: {
+          deleteMany: {},
+          create: validatedData.data.variants.map((variant) => ({
+            size: variant.size,
+            stock: variant.stock,
+            sku: variant.sku,
+          })),
+        },
+      },
+      include: { variants: true },
+    });
+
+    revalidateTag("products");
+    return { success: true, data: product };
+  } catch (error) {
+    return { success: false, error };
+  }
+}
+
+export async function deleteProduct(id) {
+  try {
+    await prisma.product.delete({ where: { id } });
+    revalidateTag("products");
+    return { success: true };
   } catch (error) {
     return { success: false, error };
   }

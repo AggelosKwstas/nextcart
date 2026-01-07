@@ -6,16 +6,16 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { Ellipsis } from "lucide-react";
 import { getTotalInventory } from "@/features/catalog/products/utils";
+import ProductActions from "./product-actions";
 
 export default function ProductTable({ products }) {
   return (
     <Table>
       <TableHeader>
         <TableRow>
+          <TableHead className="font-bold">ID</TableHead>
           <TableHead className="font-bold">Thumbnail</TableHead>
           <TableHead className="font-bold">Product</TableHead>
           <TableHead className="font-bold">Status</TableHead>
@@ -29,6 +29,7 @@ export default function ProductTable({ products }) {
       <TableBody>
         {products.map((product) => (
           <TableRow key={product.id}>
+            <TableCell>product-{product.id.slice(-5)}</TableCell>
             <TableCell>
               <Image
                 src={product.images[0]}
@@ -55,9 +56,7 @@ export default function ProductTable({ products }) {
             <TableCell>{product.price}</TableCell>
             <TableCell>{product.createdAt.toLocaleString()}</TableCell>
             <TableCell>
-              <Button variant="outline" size="icon">
-                <Ellipsis />
-              </Button>
+              <ProductActions product={product} />
             </TableCell>
           </TableRow>
         ))}

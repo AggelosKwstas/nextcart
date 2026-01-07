@@ -1,34 +1,19 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { useForm, FormProvider } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { FormProvider } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { FilePlus } from "lucide-react";
 import AppModal from "@/components/app-modal";
 import { createProduct } from "@/features/catalog/products/api/actions";
-import { CreateProductSchema } from "./create-product-schema";
 import CreateProductForm from "./create-product-form";
 import { toast } from "sonner";
+import { useProductForm } from "../../hooks/use-product-form";
 
 export default function CreateProduct() {
   const [isOpen, setIsOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
-
-  const methods = useForm({
-    resolver: zodResolver(CreateProductSchema),
-    defaultValues: {
-      title: "",
-      description: "",
-      price: 0,
-      brand: "",
-      category: "",
-      gender: "",
-      color: "",
-      images: [""],
-      variants: [{ size: "", stock: 0, sku: "" }],
-    },
-  });
+  const methods = useProductForm();
 
   const handleSubmit = (e) => {
     e.preventDefault();

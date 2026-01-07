@@ -2,7 +2,6 @@
 
 import { useFieldArray, useFormContext } from "react-hook-form";
 import { Plus, Trash2, Tag } from "lucide-react";
-
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -78,7 +77,9 @@ export default function CreateProductVariants() {
                   <Input
                     type="number"
                     placeholder="0"
-                    {...register(`variants.${index}.stock`)}
+                    {...register(`variants.${index}.stock`, {
+                      valueAsNumber: true,
+                    })}
                   />
                   <FieldError errors={[errors.variants?.[index]?.stock]} />
                 </FieldContent>
@@ -98,7 +99,6 @@ export default function CreateProductVariants() {
           </div>
         ))}
       </div>
-      <FieldError errors={[errors.variants?.root]} />
     </div>
   );
 }
