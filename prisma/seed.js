@@ -50,6 +50,20 @@ const colors = [
 ];
 const sizes = ["XS", "S", "M", "L", "XL", "XXL"];
 
+// Price ranges by category
+const priceRanges = {
+  "T-Shirts": { min: 19.99, max: 49.99 },
+  Hoodies: { min: 49.99, max: 89.99 },
+  Jeans: { min: 59.99, max: 129.99 },
+  Jackets: { min: 89.99, max: 249.99 },
+  Sneakers: { min: 79.99, max: 199.99 },
+  Shorts: { min: 24.99, max: 59.99 },
+  Sweaters: { min: 49.99, max: 99.99 },
+  "Polo Shirts": { min: 34.99, max: 79.99 },
+  Joggers: { min: 39.99, max: 79.99 },
+  Shirts: { min: 39.99, max: 89.99 },
+};
+
 const productTemplates = [
   {
     title: "Essential Cotton T-Shirt",
@@ -208,7 +222,28 @@ function getRandomElement(arr) {
 }
 
 function getRandomStock() {
-  return Math.floor(Math.random() * 100) + 5;
+  // 20% chance of being out of stock
+  if (Math.random() < 0.2) return 0;
+  // 15% chance of low stock (1-9)
+  if (Math.random() < 0.15) return Math.floor(Math.random() * 9) + 1;
+  // Normal stock (10-100)
+  return Math.floor(Math.random() * 90) + 10;
+}
+
+function getRandomPrice(category) {
+  const range = priceRanges[category] || { min: 29.99, max: 79.99 };
+  const price = Math.random() * (range.max - range.min) + range.min;
+  // Round to .99 or .00
+  return Math.floor(price) + 0.99;
+}
+
+function getRandomSizes() {
+  // Randomly select between 2-6 sizes
+  const numSizes = Math.floor(Math.random() * 5) + 2; // 2 to 6 sizes
+  const shuffled = [...sizes].sort(() => Math.random() - 0.5);
+  return shuffled
+    .slice(0, numSizes)
+    .sort((a, b) => sizes.indexOf(a) - sizes.indexOf(b));
 }
 
 function getPlaceholderImages(brand, category) {
@@ -220,6 +255,17 @@ function getPlaceholderImages(brand, category) {
       category
     )}`,
   ];
+}
+
+function generateSKU(brand, category, color, size, index) {
+  const brandCode = brand
+    .substring(0, 3)
+    .toUpperCase()
+    .replace(/[^A-Z]/g, "X");
+  const categoryCode = category.substring(0, 3).toUpperCase();
+  const colorCode = color.substring(0, 3).toUpperCase();
+  const uniqueNum = String(index).padStart(3, "0");
+  return `${brandCode}-${categoryCode}-${colorCode}-${size}-${uniqueNum}`;
 }
 
 async function seed() {
@@ -238,6 +284,7 @@ async function seed() {
     const brand = getRandomElement(brands);
     const gender = getRandomElement(genders);
     const color = getRandomElement(colors);
+    const productSizes = getRandomSizes();
 
     const product = await prisma.product.create({
       data: {
@@ -247,10 +294,18 @@ async function seed() {
         category: template.category,
         gender,
         color,
+        price: getRandomPrice(template.category),
         images: getPlaceholderImages(brand, template.category),
         isArchived: Math.random() < 0.1,
         variants: {
-          create: sizes.map((size) => ({
+          create: productSizes.map((size, sizeIdx) => ({
+            sku: generateSKU(
+              brand,
+              template.category,
+              color,
+              size,
+              i * 10 + sizeIdx
+            ),
             size,
             stock: getRandomStock(),
           })),
@@ -263,7 +318,9 @@ async function seed() {
 
     products.push(product);
     console.log(
-      `✅ Created: ${product.title} (${color}) - ${product.variants.length} variants`
+      `✅ Created: ${product.title} ($${product.price}) - ${
+        product.variants.length
+      } sizes: [${productSizes.join(", ")}]`
     );
   }
 

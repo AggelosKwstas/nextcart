@@ -6,16 +6,19 @@ import {
   getProductsCached,
   getProductCountCached,
 } from "@/features/catalog/products/api/queries";
+import TableLoader from "@/features/catalog/products/context/table-loader";
 
 export default async function ProductsPage({ searchParams }) {
   const params = await searchParams;
   const query = params?.query || "";
+  const sort = params?.sort || "newest";
   const currentPage = Number(params?.page) || 1;
   const pageSize = DEFAULT_PRODUCTS_PAGE_SIZE;
 
   const [products, totalItemCount] = await Promise.all([
     getProductsCached({
       query,
+      sort,
       skip: (currentPage - 1) * pageSize,
       take: pageSize,
     }),
@@ -26,11 +29,13 @@ export default async function ProductsPage({ searchParams }) {
 
   return (
     <div className="container mx-auto space-y-4">
-      <ProductTableHeader totalItems={totalItemCount} />
-      <div className="border rounded-md">
-        <ProductTable products={products} />
-        <ProductFooter currentPage={currentPage} totalPages={totalPages} />
-      </div>
+      <TableLoader>
+        <ProductTableHeader totalItems={totalItemCount} />
+        <div className="border rounded-md mt-4">
+          <ProductTable products={products} />
+          <ProductFooter currentPage={currentPage} totalPages={totalPages} />
+        </div>
+      </TableLoader>
     </div>
   );
 }

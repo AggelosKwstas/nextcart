@@ -5797,8 +5797,18 @@ export namespace Prisma {
 
   export type AggregateProduct = {
     _count: ProductCountAggregateOutputType | null
+    _avg: ProductAvgAggregateOutputType | null
+    _sum: ProductSumAggregateOutputType | null
     _min: ProductMinAggregateOutputType | null
     _max: ProductMaxAggregateOutputType | null
+  }
+
+  export type ProductAvgAggregateOutputType = {
+    price: number | null
+  }
+
+  export type ProductSumAggregateOutputType = {
+    price: number | null
   }
 
   export type ProductMinAggregateOutputType = {
@@ -5809,6 +5819,7 @@ export namespace Prisma {
     category: string | null
     gender: string | null
     color: string | null
+    price: number | null
     isArchived: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -5822,6 +5833,7 @@ export namespace Prisma {
     category: string | null
     gender: string | null
     color: string | null
+    price: number | null
     isArchived: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -5835,6 +5847,7 @@ export namespace Prisma {
     category: number
     gender: number
     color: number
+    price: number
     images: number
     isArchived: number
     createdAt: number
@@ -5842,6 +5855,14 @@ export namespace Prisma {
     _all: number
   }
 
+
+  export type ProductAvgAggregateInputType = {
+    price?: true
+  }
+
+  export type ProductSumAggregateInputType = {
+    price?: true
+  }
 
   export type ProductMinAggregateInputType = {
     id?: true
@@ -5851,6 +5872,7 @@ export namespace Prisma {
     category?: true
     gender?: true
     color?: true
+    price?: true
     isArchived?: true
     createdAt?: true
     updatedAt?: true
@@ -5864,6 +5886,7 @@ export namespace Prisma {
     category?: true
     gender?: true
     color?: true
+    price?: true
     isArchived?: true
     createdAt?: true
     updatedAt?: true
@@ -5877,6 +5900,7 @@ export namespace Prisma {
     category?: true
     gender?: true
     color?: true
+    price?: true
     images?: true
     isArchived?: true
     createdAt?: true
@@ -5922,6 +5946,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: ProductAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProductSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: ProductMinAggregateInputType
@@ -5952,6 +5988,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: ProductCountAggregateInputType | true
+    _avg?: ProductAvgAggregateInputType
+    _sum?: ProductSumAggregateInputType
     _min?: ProductMinAggregateInputType
     _max?: ProductMaxAggregateInputType
   }
@@ -5964,11 +6002,14 @@ export namespace Prisma {
     category: string
     gender: string
     color: string
+    price: number
     images: string[]
     isArchived: boolean
     createdAt: Date
     updatedAt: Date
     _count: ProductCountAggregateOutputType | null
+    _avg: ProductAvgAggregateOutputType | null
+    _sum: ProductSumAggregateOutputType | null
     _min: ProductMinAggregateOutputType | null
     _max: ProductMaxAggregateOutputType | null
   }
@@ -5995,6 +6036,7 @@ export namespace Prisma {
     category?: boolean
     gender?: boolean
     color?: boolean
+    price?: boolean
     images?: boolean
     isArchived?: boolean
     createdAt?: boolean
@@ -6011,6 +6053,7 @@ export namespace Prisma {
     category?: boolean
     gender?: boolean
     color?: boolean
+    price?: boolean
     images?: boolean
     isArchived?: boolean
     createdAt?: boolean
@@ -6025,6 +6068,7 @@ export namespace Prisma {
     category?: boolean
     gender?: boolean
     color?: boolean
+    price?: boolean
     images?: boolean
     isArchived?: boolean
     createdAt?: boolean
@@ -6039,13 +6083,14 @@ export namespace Prisma {
     category?: boolean
     gender?: boolean
     color?: boolean
+    price?: boolean
     images?: boolean
     isArchived?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "description" | "brand" | "category" | "gender" | "color" | "images" | "isArchived" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "description" | "brand" | "category" | "gender" | "color" | "price" | "images" | "isArchived" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
   export type ProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     variants?: boolean | Product$variantsArgs<ExtArgs>
     _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
@@ -6066,6 +6111,7 @@ export namespace Prisma {
       category: string
       gender: string
       color: string
+      price: number
       images: string[]
       isArchived: boolean
       createdAt: Date
@@ -6501,6 +6547,7 @@ export namespace Prisma {
     readonly category: FieldRef<"Product", 'String'>
     readonly gender: FieldRef<"Product", 'String'>
     readonly color: FieldRef<"Product", 'String'>
+    readonly price: FieldRef<"Product", 'Float'>
     readonly images: FieldRef<"Product", 'String[]'>
     readonly isArchived: FieldRef<"Product", 'Boolean'>
     readonly createdAt: FieldRef<"Product", 'DateTime'>
@@ -6957,6 +7004,7 @@ export namespace Prisma {
 
   export type ProductVariantMinAggregateOutputType = {
     id: string | null
+    sku: string | null
     productId: string | null
     size: string | null
     stock: number | null
@@ -6964,6 +7012,7 @@ export namespace Prisma {
 
   export type ProductVariantMaxAggregateOutputType = {
     id: string | null
+    sku: string | null
     productId: string | null
     size: string | null
     stock: number | null
@@ -6971,6 +7020,7 @@ export namespace Prisma {
 
   export type ProductVariantCountAggregateOutputType = {
     id: number
+    sku: number
     productId: number
     size: number
     stock: number
@@ -6988,6 +7038,7 @@ export namespace Prisma {
 
   export type ProductVariantMinAggregateInputType = {
     id?: true
+    sku?: true
     productId?: true
     size?: true
     stock?: true
@@ -6995,6 +7046,7 @@ export namespace Prisma {
 
   export type ProductVariantMaxAggregateInputType = {
     id?: true
+    sku?: true
     productId?: true
     size?: true
     stock?: true
@@ -7002,6 +7054,7 @@ export namespace Prisma {
 
   export type ProductVariantCountAggregateInputType = {
     id?: true
+    sku?: true
     productId?: true
     size?: true
     stock?: true
@@ -7096,6 +7149,7 @@ export namespace Prisma {
 
   export type ProductVariantGroupByOutputType = {
     id: string
+    sku: string
     productId: string
     size: string
     stock: number
@@ -7122,6 +7176,7 @@ export namespace Prisma {
 
   export type ProductVariantSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    sku?: boolean
     productId?: boolean
     size?: boolean
     stock?: boolean
@@ -7130,6 +7185,7 @@ export namespace Prisma {
 
   export type ProductVariantSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    sku?: boolean
     productId?: boolean
     size?: boolean
     stock?: boolean
@@ -7138,6 +7194,7 @@ export namespace Prisma {
 
   export type ProductVariantSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    sku?: boolean
     productId?: boolean
     size?: boolean
     stock?: boolean
@@ -7146,12 +7203,13 @@ export namespace Prisma {
 
   export type ProductVariantSelectScalar = {
     id?: boolean
+    sku?: boolean
     productId?: boolean
     size?: boolean
     stock?: boolean
   }
 
-  export type ProductVariantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "productId" | "size" | "stock", ExtArgs["result"]["productVariant"]>
+  export type ProductVariantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "sku" | "productId" | "size" | "stock", ExtArgs["result"]["productVariant"]>
   export type ProductVariantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     product?: boolean | ProductDefaultArgs<ExtArgs>
   }
@@ -7169,6 +7227,7 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      sku: string
       productId: string
       size: string
       stock: number
@@ -7597,6 +7656,7 @@ export namespace Prisma {
    */
   interface ProductVariantFieldRefs {
     readonly id: FieldRef<"ProductVariant", 'String'>
+    readonly sku: FieldRef<"ProductVariant", 'String'>
     readonly productId: FieldRef<"ProductVariant", 'String'>
     readonly size: FieldRef<"ProductVariant", 'String'>
     readonly stock: FieldRef<"ProductVariant", 'Int'>
@@ -8095,6 +8155,7 @@ export namespace Prisma {
     category: 'category',
     gender: 'gender',
     color: 'color',
+    price: 'price',
     images: 'images',
     isArchived: 'isArchived',
     createdAt: 'createdAt',
@@ -8106,6 +8167,7 @@ export namespace Prisma {
 
   export const ProductVariantScalarFieldEnum: {
     id: 'id',
+    sku: 'sku',
     productId: 'productId',
     size: 'size',
     stock: 'stock'
@@ -8179,20 +8241,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Int'
-   */
-  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-  /**
-   * Reference to a field of type 'Int[]'
-   */
-  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -8203,6 +8251,20 @@ export namespace Prisma {
    * Reference to a field of type 'Float[]'
    */
   export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Int'
+   */
+  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+  /**
+   * Reference to a field of type 'Int[]'
+   */
+  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
   /**
    * Deep Input Types
@@ -8516,6 +8578,7 @@ export namespace Prisma {
     category?: StringFilter<"Product"> | string
     gender?: StringFilter<"Product"> | string
     color?: StringFilter<"Product"> | string
+    price?: FloatFilter<"Product"> | number
     images?: StringNullableListFilter<"Product">
     isArchived?: BoolFilter<"Product"> | boolean
     createdAt?: DateTimeFilter<"Product"> | Date | string
@@ -8531,6 +8594,7 @@ export namespace Prisma {
     category?: SortOrder
     gender?: SortOrder
     color?: SortOrder
+    price?: SortOrder
     images?: SortOrder
     isArchived?: SortOrder
     createdAt?: SortOrder
@@ -8549,6 +8613,7 @@ export namespace Prisma {
     category?: StringFilter<"Product"> | string
     gender?: StringFilter<"Product"> | string
     color?: StringFilter<"Product"> | string
+    price?: FloatFilter<"Product"> | number
     images?: StringNullableListFilter<"Product">
     isArchived?: BoolFilter<"Product"> | boolean
     createdAt?: DateTimeFilter<"Product"> | Date | string
@@ -8564,13 +8629,16 @@ export namespace Prisma {
     category?: SortOrder
     gender?: SortOrder
     color?: SortOrder
+    price?: SortOrder
     images?: SortOrder
     isArchived?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ProductCountOrderByAggregateInput
+    _avg?: ProductAvgOrderByAggregateInput
     _max?: ProductMaxOrderByAggregateInput
     _min?: ProductMinOrderByAggregateInput
+    _sum?: ProductSumOrderByAggregateInput
   }
 
   export type ProductScalarWhereWithAggregatesInput = {
@@ -8584,6 +8652,7 @@ export namespace Prisma {
     category?: StringWithAggregatesFilter<"Product"> | string
     gender?: StringWithAggregatesFilter<"Product"> | string
     color?: StringWithAggregatesFilter<"Product"> | string
+    price?: FloatWithAggregatesFilter<"Product"> | number
     images?: StringNullableListFilter<"Product">
     isArchived?: BoolWithAggregatesFilter<"Product"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Product"> | Date | string
@@ -8595,6 +8664,7 @@ export namespace Prisma {
     OR?: ProductVariantWhereInput[]
     NOT?: ProductVariantWhereInput | ProductVariantWhereInput[]
     id?: StringFilter<"ProductVariant"> | string
+    sku?: StringFilter<"ProductVariant"> | string
     productId?: StringFilter<"ProductVariant"> | string
     size?: StringFilter<"ProductVariant"> | string
     stock?: IntFilter<"ProductVariant"> | number
@@ -8603,6 +8673,7 @@ export namespace Prisma {
 
   export type ProductVariantOrderByWithRelationInput = {
     id?: SortOrder
+    sku?: SortOrder
     productId?: SortOrder
     size?: SortOrder
     stock?: SortOrder
@@ -8611,6 +8682,7 @@ export namespace Prisma {
 
   export type ProductVariantWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    sku?: string
     productId_size?: ProductVariantProductIdSizeCompoundUniqueInput
     AND?: ProductVariantWhereInput | ProductVariantWhereInput[]
     OR?: ProductVariantWhereInput[]
@@ -8619,10 +8691,11 @@ export namespace Prisma {
     size?: StringFilter<"ProductVariant"> | string
     stock?: IntFilter<"ProductVariant"> | number
     product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
-  }, "id" | "productId_size">
+  }, "id" | "sku" | "productId_size">
 
   export type ProductVariantOrderByWithAggregationInput = {
     id?: SortOrder
+    sku?: SortOrder
     productId?: SortOrder
     size?: SortOrder
     stock?: SortOrder
@@ -8638,6 +8711,7 @@ export namespace Prisma {
     OR?: ProductVariantScalarWhereWithAggregatesInput[]
     NOT?: ProductVariantScalarWhereWithAggregatesInput | ProductVariantScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"ProductVariant"> | string
+    sku?: StringWithAggregatesFilter<"ProductVariant"> | string
     productId?: StringWithAggregatesFilter<"ProductVariant"> | string
     size?: StringWithAggregatesFilter<"ProductVariant"> | string
     stock?: IntWithAggregatesFilter<"ProductVariant"> | number
@@ -8986,6 +9060,7 @@ export namespace Prisma {
     category: string
     gender: string
     color: string
+    price: number
     images?: ProductCreateimagesInput | string[]
     isArchived?: boolean
     createdAt?: Date | string
@@ -9001,6 +9076,7 @@ export namespace Prisma {
     category: string
     gender: string
     color: string
+    price: number
     images?: ProductCreateimagesInput | string[]
     isArchived?: boolean
     createdAt?: Date | string
@@ -9016,6 +9092,7 @@ export namespace Prisma {
     category?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
     color?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
     images?: ProductUpdateimagesInput | string[]
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -9031,6 +9108,7 @@ export namespace Prisma {
     category?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
     color?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
     images?: ProductUpdateimagesInput | string[]
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -9046,6 +9124,7 @@ export namespace Prisma {
     category: string
     gender: string
     color: string
+    price: number
     images?: ProductCreateimagesInput | string[]
     isArchived?: boolean
     createdAt?: Date | string
@@ -9060,6 +9139,7 @@ export namespace Prisma {
     category?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
     color?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
     images?: ProductUpdateimagesInput | string[]
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -9074,6 +9154,7 @@ export namespace Prisma {
     category?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
     color?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
     images?: ProductUpdateimagesInput | string[]
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -9082,6 +9163,7 @@ export namespace Prisma {
 
   export type ProductVariantCreateInput = {
     id?: string
+    sku: string
     size: string
     stock?: number
     product: ProductCreateNestedOneWithoutVariantsInput
@@ -9089,6 +9171,7 @@ export namespace Prisma {
 
   export type ProductVariantUncheckedCreateInput = {
     id?: string
+    sku: string
     productId: string
     size: string
     stock?: number
@@ -9096,6 +9179,7 @@ export namespace Prisma {
 
   export type ProductVariantUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sku?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
     stock?: IntFieldUpdateOperationsInput | number
     product?: ProductUpdateOneRequiredWithoutVariantsNestedInput
@@ -9103,6 +9187,7 @@ export namespace Prisma {
 
   export type ProductVariantUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sku?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
     stock?: IntFieldUpdateOperationsInput | number
@@ -9110,6 +9195,7 @@ export namespace Prisma {
 
   export type ProductVariantCreateManyInput = {
     id?: string
+    sku: string
     productId: string
     size: string
     stock?: number
@@ -9117,12 +9203,14 @@ export namespace Prisma {
 
   export type ProductVariantUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sku?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
     stock?: IntFieldUpdateOperationsInput | number
   }
 
   export type ProductVariantUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sku?: StringFieldUpdateOperationsInput | string
     productId?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
     stock?: IntFieldUpdateOperationsInput | number
@@ -9433,6 +9521,17 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type FloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
   export type StringNullableListFilter<$PrismaModel = never> = {
     equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     has?: string | StringFieldRefInput<$PrismaModel> | null
@@ -9459,10 +9558,15 @@ export namespace Prisma {
     category?: SortOrder
     gender?: SortOrder
     color?: SortOrder
+    price?: SortOrder
     images?: SortOrder
     isArchived?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type ProductAvgOrderByAggregateInput = {
+    price?: SortOrder
   }
 
   export type ProductMaxOrderByAggregateInput = {
@@ -9473,6 +9577,7 @@ export namespace Prisma {
     category?: SortOrder
     gender?: SortOrder
     color?: SortOrder
+    price?: SortOrder
     isArchived?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -9486,9 +9591,30 @@ export namespace Prisma {
     category?: SortOrder
     gender?: SortOrder
     color?: SortOrder
+    price?: SortOrder
     isArchived?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type ProductSumOrderByAggregateInput = {
+    price?: SortOrder
+  }
+
+  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -9514,6 +9640,7 @@ export namespace Prisma {
 
   export type ProductVariantCountOrderByAggregateInput = {
     id?: SortOrder
+    sku?: SortOrder
     productId?: SortOrder
     size?: SortOrder
     stock?: SortOrder
@@ -9525,6 +9652,7 @@ export namespace Prisma {
 
   export type ProductVariantMaxOrderByAggregateInput = {
     id?: SortOrder
+    sku?: SortOrder
     productId?: SortOrder
     size?: SortOrder
     stock?: SortOrder
@@ -9532,6 +9660,7 @@ export namespace Prisma {
 
   export type ProductVariantMinOrderByAggregateInput = {
     id?: SortOrder
+    sku?: SortOrder
     productId?: SortOrder
     size?: SortOrder
     stock?: SortOrder
@@ -9705,6 +9834,14 @@ export namespace Prisma {
     connectOrCreate?: ProductVariantCreateOrConnectWithoutProductInput | ProductVariantCreateOrConnectWithoutProductInput[]
     createMany?: ProductVariantCreateManyProductInputEnvelope
     connect?: ProductVariantWhereUniqueInput | ProductVariantWhereUniqueInput[]
+  }
+
+  export type FloatFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type ProductUpdateimagesInput = {
@@ -9909,6 +10046,33 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -9923,17 +10087,6 @@ export namespace Prisma {
     _sum?: NestedIntFilter<$PrismaModel>
     _min?: NestedIntFilter<$PrismaModel>
     _max?: NestedIntFilter<$PrismaModel>
-  }
-
-  export type NestedFloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
   }
 
   export type SessionCreateWithoutUserInput = {
@@ -10201,12 +10354,14 @@ export namespace Prisma {
 
   export type ProductVariantCreateWithoutProductInput = {
     id?: string
+    sku: string
     size: string
     stock?: number
   }
 
   export type ProductVariantUncheckedCreateWithoutProductInput = {
     id?: string
+    sku: string
     size: string
     stock?: number
   }
@@ -10242,6 +10397,7 @@ export namespace Prisma {
     OR?: ProductVariantScalarWhereInput[]
     NOT?: ProductVariantScalarWhereInput | ProductVariantScalarWhereInput[]
     id?: StringFilter<"ProductVariant"> | string
+    sku?: StringFilter<"ProductVariant"> | string
     productId?: StringFilter<"ProductVariant"> | string
     size?: StringFilter<"ProductVariant"> | string
     stock?: IntFilter<"ProductVariant"> | number
@@ -10255,6 +10411,7 @@ export namespace Prisma {
     category: string
     gender: string
     color: string
+    price: number
     images?: ProductCreateimagesInput | string[]
     isArchived?: boolean
     createdAt?: Date | string
@@ -10269,6 +10426,7 @@ export namespace Prisma {
     category: string
     gender: string
     color: string
+    price: number
     images?: ProductCreateimagesInput | string[]
     isArchived?: boolean
     createdAt?: Date | string
@@ -10299,6 +10457,7 @@ export namespace Prisma {
     category?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
     color?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
     images?: ProductUpdateimagesInput | string[]
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -10313,6 +10472,7 @@ export namespace Prisma {
     category?: StringFieldUpdateOperationsInput | string
     gender?: StringFieldUpdateOperationsInput | string
     color?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
     images?: ProductUpdateimagesInput | string[]
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -10421,24 +10581,28 @@ export namespace Prisma {
 
   export type ProductVariantCreateManyProductInput = {
     id?: string
+    sku: string
     size: string
     stock?: number
   }
 
   export type ProductVariantUpdateWithoutProductInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sku?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
     stock?: IntFieldUpdateOperationsInput | number
   }
 
   export type ProductVariantUncheckedUpdateWithoutProductInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sku?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
     stock?: IntFieldUpdateOperationsInput | number
   }
 
   export type ProductVariantUncheckedUpdateManyWithoutProductInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sku?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
     stock?: IntFieldUpdateOperationsInput | number
   }

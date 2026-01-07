@@ -86,7 +86,10 @@ model Product {
   gender      String   // e.g. "Men"
   
   // -- The Single Color --
-  color       String   // e.g. "Gray" (Moved here!)
+  color       String   // e.g. "Gray"
+  
+  // -- Pricing --
+  price       Float    // e.g. 29.99
   
   images      String[] 
   isArchived  Boolean  @default(false)
@@ -101,6 +104,7 @@ model Product {
 
 model ProductVariant {
   id        String  @id @default(uuid())
+  sku       String  @unique // e.g., "NK-TEE-BLK-L"
   
   productId String
   product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)

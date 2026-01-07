@@ -1,10 +1,21 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { useSearchParams, usePathname } from "next/navigation";
 
 export default function ProductFooter({ currentPage, totalPages }) {
   const hasPrevious = currentPage > 1;
   const hasNext = currentPage < totalPages;
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+
+  const constructPageUrl = (page) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("page", page.toString());
+    return `${pathname}?${params.toString()}`;
+  };
 
   return (
     <div className="flex items-center justify-between p-3">
@@ -14,7 +25,7 @@ export default function ProductFooter({ currentPage, totalPages }) {
       <div className="flex items-center gap-2">
         {hasPrevious ? (
           <Button variant="outline" asChild>
-            <Link href={`/admin/catalog/products?page=${currentPage - 1}`}>
+            <Link href={constructPageUrl(currentPage - 1)}>
               <ChevronLeft />
               Previous
             </Link>
@@ -28,7 +39,7 @@ export default function ProductFooter({ currentPage, totalPages }) {
 
         {hasNext ? (
           <Button variant="outline" asChild>
-            <Link href={`/admin/catalog/products?page=${currentPage + 1}`}>
+            <Link href={constructPageUrl(currentPage + 1)}>
               Next
               <ChevronRight />
             </Link>

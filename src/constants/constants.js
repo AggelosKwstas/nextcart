@@ -8,4 +8,4 @@ export const ROLES = {
   ADMIN: "admin",
   CLIENT: "client",
 };
-export const DEFAULT_PRODUCTS_PAGE_SIZE = 10;
+export const DEFAULT_PRODUCTS_PAGE_SIZE = 15;

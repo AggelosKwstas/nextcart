@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { unstable_cache } from "next/cache";
 
-export async function getProductsCached({ query, skip, take }) {
+export async function getProductsCached({ query, sort, skip, take }) {
   const whereClause = query
     ? {
         title: {
@@ -11,17 +11,20 @@ export async function getProductsCached({ query, skip, take }) {
       }
     : {};
 
+  const orderBy =
+    sort === "oldest" ? { createdAt: "asc" } : { createdAt: "desc" };
+
   return unstable_cache(
     async () => {
       return prisma.product.findMany({
         where: whereClause,
         include: { variants: true },
-        orderBy: { createdAt: "desc" },
+        orderBy,
         skip,
         take,
       });
     },
-    ["products", `query-${query}`, `page-${skip}-${take}`],
+    ["products", `query-${query}`, `sort-${sort}`, `page-${skip}-${take}`],
     { revalidate: 60 }
   )();
 }

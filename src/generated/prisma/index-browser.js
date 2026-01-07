@@ -175,6 +175,7 @@ exports.Prisma.ProductScalarFieldEnum = {
   category: 'category',
   gender: 'gender',
   color: 'color',
+  price: 'price',
   images: 'images',
   isArchived: 'isArchived',
   createdAt: 'createdAt',
@@ -183,6 +184,7 @@ exports.Prisma.ProductScalarFieldEnum = {
 
 exports.Prisma.ProductVariantScalarFieldEnum = {
   id: 'id',
+  sku: 'sku',
   productId: 'productId',
   size: 'size',
   stock: 'stock'
