@@ -3,32 +3,33 @@
 import { prisma } from "@/lib/prisma";
 import { revalidateTag } from "next/cache";
 
-export async function createProduct() {
-  const suffix = Math.floor(Math.random() * 10000);
-
-  const product = await prisma.product.create({
-    data: {
-      title: `Test Nike Hoodie ${suffix}`,
-      description: "A comfortable hoodie for everyday wear",
-      price: 89.99,
-      brand: "Nike",
-      category: "Hoodies",
-      gender: "Men",
-      color: "Black",
-      images: ["https://placehold.co/600x800/2a2a2a/ffffff?text=Shirts"],
-      isArchived: false,
-      variants: {
-        create: [
-          { size: "S", stock: 10, sku: `NK-HOODIE-BK-S-${suffix}` },
-          { size: "M", stock: 25, sku: `NK-HOODIE-BK-M-${suffix}` },
-          { size: "L", stock: 15, sku: `NK-HOODIE-BK-L-${suffix}` },
-        ],
+export async function createProduct(data) {
+  try {
+    const product = await prisma.product.create({
+      data: {
+        title: data.title,
+        description: data.description || "",
+        price: data.price,
+        brand: data.brand,
+        category: data.category,
+        gender: data.gender,
+        color: data.color,
+        images: data.images.filter((img) => img.trim() !== ""),
+        isArchived: false,
+        variants: {
+          create: data.variants.map((variant) => ({
+            size: variant.size,
+            stock: variant.stock,
+            sku: variant.sku,
+          })),
+        },
       },
-    },
-    include: { variants: true },
-  });
+      include: { variants: true },
+    });
 
-  console.log("Created product:", product);
-  revalidateTag("products");
-  return product;
+    revalidateTag("products");
+    return { success: true, data: product };
+  } catch (error) {
+    return { success: false, error };
+  }
 }

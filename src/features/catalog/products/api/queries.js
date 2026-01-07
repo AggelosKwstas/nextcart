@@ -1,6 +1,12 @@
 import { prisma } from "@/lib/prisma";
 import { unstable_cache } from "next/cache";
 
+function parseArrayParam(param) {
+  if (!param) return null;
+  if (Array.isArray(param)) return param;
+  return param.split(",").map((s) => s.trim());
+}
+
 function buildWhereClause(query, status, inventory, brand, size) {
   const conditions = [];
 
@@ -8,8 +14,8 @@ function buildWhereClause(query, status, inventory, brand, size) {
     conditions.push({ title: { contains: query, mode: "insensitive" } });
   }
 
-  if (size) {
-    const sizeArray = Array.isArray(size) ? size : [size];
+  const sizeArray = parseArrayParam(size);
+  if (sizeArray) {
     conditions.push({
       variants: { some: { size: { in: sizeArray }, stock: { gt: 0 } } },
     });
@@ -32,9 +38,8 @@ function buildWhereClause(query, status, inventory, brand, size) {
   if (status === "active") conditions.push({ isArchived: false });
   if (status === "archived") conditions.push({ isArchived: true });
 
-  if (brand) {
-    const brandArray = Array.isArray(brand) ? brand : [brand];
-
+  const brandArray = parseArrayParam(brand);
+  if (brandArray) {
     conditions.push({ brand: { in: brandArray } });
   }
 
