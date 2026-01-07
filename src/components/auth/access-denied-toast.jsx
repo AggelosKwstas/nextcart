@@ -3,7 +3,7 @@
 import { Suspense, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { BackdropLoader } from "../BackdropLoader";
+import { BackdropLoader } from "@/components/BackdropLoader";
 
 function AccessDeniedToastInner() {
   const searchParams = useSearchParams();

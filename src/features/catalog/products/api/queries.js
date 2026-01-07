@@ -2,46 +2,43 @@ import { prisma } from "@/lib/prisma";
 import { unstable_cache } from "next/cache";
 
 function buildWhereClause(query, status, inventory, brand, size) {
-  const where = {};
+  const conditions = [];
 
   if (query) {
-    where.title = { contains: query, mode: "insensitive" };
+    conditions.push({ title: { contains: query, mode: "insensitive" } });
   }
 
   if (size) {
-    where.variants = {
-      some: {
-        size: size,
-        stock: { gt: 0 },
-      },
-    };
+    const sizeArray = Array.isArray(size) ? size : [size];
+    conditions.push({
+      variants: { some: { size: { in: sizeArray }, stock: { gt: 0 } } },
+    });
   }
-
-  if (status === "active") where.isArchived = false;
-  if (status === "archived") where.isArchived = true;
 
   if (inventory === "in_stock") {
-    where.variants = {
-      ...where.variants,
-      some: { stock: { gt: 10 } },
-    };
+    conditions.push({
+      variants: { some: { stock: { gt: 10 } } },
+    });
   } else if (inventory === "low_stock") {
-    where.variants = {
-      ...where.variants,
-      some: { stock: { gt: 0, lte: 10 } },
-    };
+    conditions.push({
+      variants: { some: { stock: { gt: 0, lte: 10 } } },
+    });
   } else if (inventory === "out_of_stock") {
-    where.variants = {
-      ...where.variants,
-      every: { stock: 0 },
-    };
+    conditions.push({
+      variants: { every: { stock: 0 } },
+    });
   }
+
+  if (status === "active") conditions.push({ isArchived: false });
+  if (status === "archived") conditions.push({ isArchived: true });
 
   if (brand) {
-    where.brand = { contains: brand };
+    const brandArray = Array.isArray(brand) ? brand : [brand];
+
+    conditions.push({ brand: { in: brandArray } });
   }
 
-  return where;
+  return conditions.length > 0 ? { AND: conditions } : {};
 }
 
 export async function getProductsCached({

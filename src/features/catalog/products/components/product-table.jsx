@@ -9,10 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { Ellipsis } from "lucide-react";
-
-function getTotalInventory(variants) {
-  return variants.reduce((sum, v) => sum + v.stock, 0);
-}
+import { getTotalInventory } from "@/features/catalog/products/utils";
 
 export default function ProductTable({ products }) {
   return (

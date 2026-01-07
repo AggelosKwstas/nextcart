@@ -1,5 +1,5 @@
-import { SidebarTrigger } from "../../ui/sidebar";
-import Search from "./search";
+import { SidebarTrigger } from "@/components/ui/sidebar";
+import Search from "@/components/admin-layout/header/search";
 import { Button } from "@/components/ui/button";
 import { Bell } from "lucide-react";
 

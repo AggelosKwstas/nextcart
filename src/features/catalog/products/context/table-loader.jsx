@@ -1,6 +1,6 @@
 "use client";
 import { useTransition, createContext, useContext } from "react";
-import { Loader2 } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 
 const TableLoadingContext = createContext({
@@ -27,7 +27,7 @@ export default function TableLoader({ children }) {
 
         {isPending && (
           <div className="absolute inset-0 flex items-center justify-center bg-background/5 rounded-md">
-            <Loader2 className="size-8 animate-spin text-primary" />
+            <Spinner className="size-8 text-primary" />
           </div>
         )}
       </div>

@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useQueryState, parseAsInteger } from "nuqs";
-import { useTableLoading } from "../context/table-loader";
+import { useTableLoading } from "@/features/catalog/products/context/table-loader";
 
 export default function ProductFooter({ currentPage, totalPages }) {
   const { startTransition } = useTableLoading();

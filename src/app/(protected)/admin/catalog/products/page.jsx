@@ -41,13 +41,7 @@ export default async function ProductsPage({ searchParams }) {
   return (
     <div className="container mx-auto space-y-4">
       <TableLoader>
-        <Suspense
-          fallback={
-            <div className="h-10 w-full animate-pulse bg-muted rounded-md" />
-          }
-        >
-          <ProductTableHeader totalItems={totalItemCount} brands={brands} />
-        </Suspense>
+        <ProductTableHeader totalItems={totalItemCount} brands={brands} />
         <div className="border rounded-md mt-4">
           <ProductTable products={products} />
           <ProductFooter currentPage={currentPage} totalPages={totalPages} />
