@@ -8,8 +8,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-
-const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
+import { PRODUCT_SIZES } from "@/constants/constants";
 
 export default function ProductTableFilters({
   filters,
@@ -41,7 +40,7 @@ export default function ProductTableFilters({
         <DropdownMenuLabel className="font-bold border-b mb-1">
           Size
         </DropdownMenuLabel>
-        {SIZES.map((size) => (
+        {PRODUCT_SIZES.map((size) => (
           <DropdownMenuCheckboxItem
             key={size}
             checked={filters.size?.includes(size)}

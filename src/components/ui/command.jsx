@@ -35,7 +35,7 @@ function CommandDialog({
   ...props
 }) {
   return (
-    <Dialog {...props}>
+    <Dialog {...props} suppressHydrationWarning>
       <DialogHeader className="sr-only">
         <DialogTitle>{title}</DialogTitle>
         <DialogDescription>{description}</DialogDescription>

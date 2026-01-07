@@ -9,3 +9,4 @@ export const ROLES = {
   CLIENT: "client",
 };
 export const DEFAULT_PRODUCTS_PAGE_SIZE = 7;
+export const PRODUCT_SIZES = ["XS", "S", "M", "L", "XL", "XXL"];

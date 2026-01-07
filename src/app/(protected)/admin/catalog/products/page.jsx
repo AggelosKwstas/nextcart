@@ -7,7 +7,6 @@ import {
   getProductCountCached,
   getProductBrands,
 } from "@/features/catalog/products/api/queries";
-import { Suspense } from "react";
 import TableLoader from "@/features/catalog/products/context/table-loader";
 
 export default async function ProductsPage({ searchParams }) {

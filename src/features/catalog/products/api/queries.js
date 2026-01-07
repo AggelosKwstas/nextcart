@@ -75,7 +75,7 @@ export async function getProductsCached({
       `brand-${brand}`,
       `size-${size}`,
     ],
-    { revalidate: 60 }
+    { revalidate: 60, tags: ["products"] }
   )();
 }
 
@@ -100,7 +100,7 @@ export async function getProductCountCached({
       `brand-${brand}`,
       `size-${size}`,
     ],
-    { revalidate: 60 }
+    { revalidate: 60, tags: ["products"] }
   )();
 }
 
@@ -115,6 +115,6 @@ export async function getProductBrands() {
       return products.map((p) => p.brand);
     },
     ["product-brands"],
-    { revalidate: 3600 }
+    { revalidate: 3600, tags: ["products"] }
   )();
 }
