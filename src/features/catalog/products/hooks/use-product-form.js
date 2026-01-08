@@ -10,7 +10,7 @@ const DEFAULT_VALUES = {
   categoryId: "",
   gender: "",
   color: "",
-  images: [""],
+  images: [],
   variants: [{ size: "", stock: 0, sku: "" }],
 };
 
@@ -20,7 +20,7 @@ export function useProductForm(initialData) {
     defaultValues: {
       ...DEFAULT_VALUES,
       ...initialData,
-      images: initialData?.images?.length ? initialData.images : [""],
+      images: initialData?.images?.length ? initialData.images : [],
       variants: initialData?.variants?.length
         ? initialData.variants.map((v) => ({
             size: v.size,

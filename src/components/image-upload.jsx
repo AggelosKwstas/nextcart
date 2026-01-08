@@ -1,26 +1,18 @@
 "use client";
 
-import { CldUploadWidget } from "next-cloudinary";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ImagePlus, X } from "lucide-react";
+import { ImagePlus, X, Loader2 } from "lucide-react";
 import Image from "next/image";
 
-/**
- * Cloudinary Image Upload Component
- *
- * @param {Object} props
- * @param {string|string[]} props.value - Current image URL(s)
- * @param {function} props.onChange - Callback when image(s) change
- * @param {boolean} props.multiple - Allow multiple uploads (default: false)
- * @param {string} props.folder - Cloudinary folder to upload to
- */
 export default function ImageUpload({
   value,
   onChange,
   multiple = false,
   folder = "nextcart",
 }) {
-  // Normalize value to array for consistent handling
+  const [isUploading, setIsUploading] = useState(false);
+
   const images = multiple
     ? Array.isArray(value)
       ? value
@@ -31,13 +23,49 @@ export default function ImageUpload({
     ? [value]
     : [];
 
-  const handleUpload = (result) => {
-    const url = result.info.secure_url;
+  const uploadToCloudinary = async (file) => {
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", "nextcart_unsigned");
+    formData.append("folder", folder);
 
-    if (multiple) {
-      onChange([...images, url]);
-    } else {
-      onChange(url);
+    const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+    const response = await fetch(
+      `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
+      {
+        method: "POST",
+        body: formData,
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Upload failed");
+    }
+
+    const data = await response.json();
+    return data.secure_url;
+  };
+
+  const handleFileChange = async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
+
+    setIsUploading(true);
+
+    try {
+      const uploadPromises = files.map((file) => uploadToCloudinary(file));
+      const urls = await Promise.all(uploadPromises);
+
+      if (multiple) {
+        onChange([...images, ...urls]);
+      } else {
+        onChange(urls[0]);
+      }
+    } catch (error) {
+      console.error("Upload failed:", error);
+    } finally {
+      setIsUploading(false);
+      e.target.value = "";
     }
   };
 
@@ -51,7 +79,6 @@ export default function ImageUpload({
 
   return (
     <div className="space-y-4">
-      {/* Image Preview(s) */}
       {images.length > 0 && (
         <div className="flex flex-wrap gap-4">
           {images.map((url) => (
@@ -78,29 +105,34 @@ export default function ImageUpload({
         </div>
       )}
 
-      {/* Upload Button */}
-      <CldUploadWidget
-        uploadPreset="nextcart_unsigned"
-        options={{
-          folder,
-          multiple,
-          maxFiles: multiple ? 10 : 1,
-          resourceType: "image",
-        }}
-        onSuccess={handleUpload}
-      >
-        {({ open }) => (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => open()}
-            className="w-full"
-          >
-            <ImagePlus className="size-4 mr-2" />
-            {multiple ? "Add Images" : "Upload Image"}
-          </Button>
-        )}
-      </CldUploadWidget>
+      <div className="relative">
+        <input
+          type="file"
+          accept="image/*"
+          multiple={multiple}
+          onChange={handleFileChange}
+          disabled={isUploading}
+          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed"
+        />
+        <Button
+          type="button"
+          variant="outline"
+          disabled={isUploading}
+          className="w-full pointer-events-none"
+        >
+          {isUploading ? (
+            <>
+              <Loader2 className="size-4 mr-2 animate-spin" />
+              Uploading...
+            </>
+          ) : (
+            <>
+              <ImagePlus className="size-4 mr-2" />
+              {multiple ? "Add Images" : "Upload Image"}
+            </>
+          )}
+        </Button>
+      </div>
     </div>
   );
 }
