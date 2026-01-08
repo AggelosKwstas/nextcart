@@ -40,7 +40,7 @@ function buildWhereClause(query, status, inventory, brand, size) {
 
   const brandArray = parseArrayParam(brand);
   if (brandArray) {
-    conditions.push({ brand: { in: brandArray } });
+    conditions.push({ brand: { name: { in: brandArray } } });
   }
 
   return conditions.length > 0 ? { AND: conditions } : {};
@@ -108,18 +108,26 @@ export async function getProductCountCached({
     { revalidate: 60, tags: ["products"] }
   )();
 }
-
-export async function getProductBrands() {
+export async function getAllBrands() {
   return unstable_cache(
-    async () => {
-      const products = await prisma.product.findMany({
-        distinct: ["brand"],
-        select: { brand: true },
-        orderBy: { brand: "asc" },
-      });
-      return products.map((p) => p.brand);
-    },
-    ["product-brands"],
-    { revalidate: 3600, tags: ["products"] }
+    async () =>
+      prisma.brand.findMany({
+        select: { id: true, name: true },
+        orderBy: { name: "asc" },
+      }),
+    ["all-brands"],
+    { revalidate: 3600, tags: ["brands"] }
+  )();
+}
+
+export async function getAllCategories() {
+  return unstable_cache(
+    async () =>
+      prisma.category.findMany({
+        select: { id: true, name: true },
+        orderBy: { name: "asc" },
+      }),
+    ["all-categories"],
+    { revalidate: 3600, tags: ["categories"] }
   )();
 }

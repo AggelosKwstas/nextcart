@@ -5,7 +5,8 @@ import ProductTableHeader from "@/features/catalog/products/components/product-t
 import {
   getProductsCached,
   getProductCountCached,
-  getProductBrands,
+  getAllBrands,
+  getAllCategories,
 } from "@/features/catalog/products/api/queries";
 import TableLoader from "@/features/catalog/products/context/table-loader";
 
@@ -20,29 +21,41 @@ export default async function ProductsPage({ searchParams }) {
   const currentPage = Number(params?.page) || 1;
   const pageSize = DEFAULT_PRODUCTS_PAGE_SIZE;
 
-  const [products, totalItemCount, brands] = await Promise.all([
-    getProductsCached({
-      query,
-      sort,
-      status,
-      inventory,
-      brand,
-      size,
-      skip: (currentPage - 1) * pageSize,
-      take: pageSize,
-    }),
-    getProductCountCached({ query, status, inventory, brand, size }),
-    getProductBrands(),
-  ]);
+  const [products, totalItemCount, allBrands, allCategories] =
+    await Promise.all([
+      getProductsCached({
+        query,
+        sort,
+        status,
+        inventory,
+        brand,
+        size,
+        skip: (currentPage - 1) * pageSize,
+        take: pageSize,
+      }),
+      getProductCountCached({ query, status, inventory, brand, size }),
+      getAllBrands(),
+      getAllCategories(),
+    ]);
 
+  const brands = allBrands;
+  const categories = allCategories;
   const totalPages = Math.ceil(totalItemCount / pageSize);
 
   return (
     <div className="container mx-auto space-y-4">
       <TableLoader>
-        <ProductTableHeader totalItems={totalItemCount} brands={brands} />
+        <ProductTableHeader
+          totalItems={totalItemCount}
+          brands={brands}
+          categories={categories}
+        />
         <div className="border rounded-md mt-4">
-          <ProductTable products={products} />
+          <ProductTable
+            products={products}
+            categories={categories}
+            brands={brands}
+          />
           <ProductFooter currentPage={currentPage} totalPages={totalPages} />
         </div>
       </TableLoader>

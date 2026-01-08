@@ -10,7 +10,7 @@ import CreateProductForm from "./create-product-form";
 import { toast } from "sonner";
 import { useProductForm } from "../../hooks/use-product-form";
 
-export default function CreateProduct() {
+export default function CreateProduct({ brands, categories }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const methods = useProductForm();
@@ -48,7 +48,7 @@ export default function CreateProduct() {
       onOpenChange={setIsOpen}
     >
       <FormProvider {...methods}>
-        <CreateProductForm />
+        <CreateProductForm brands={brands} categories={categories} />
       </FormProvider>
     </AppModal>
   );

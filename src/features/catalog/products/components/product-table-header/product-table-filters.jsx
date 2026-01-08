@@ -29,11 +29,11 @@ export default function ProductTableFilters({
         </DropdownMenuLabel>
         {brands.map((brand) => (
           <DropdownMenuCheckboxItem
-            key={brand}
-            checked={filters.brand?.includes(brand)}
-            onCheckedChange={() => onFilterChange("brand", brand)}
+            key={brand.id}
+            checked={filters.brand?.includes(brand.name)}
+            onCheckedChange={() => onFilterChange("brand", brand.name)}
           >
-            {brand}
+            {brand.name}
           </DropdownMenuCheckboxItem>
         ))}
 

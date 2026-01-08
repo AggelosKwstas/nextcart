@@ -167,12 +167,28 @@ exports.Prisma.VerificationScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.BrandScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  logo: 'logo',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CategoryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  parentId: 'parentId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.ProductScalarFieldEnum = {
   id: 'id',
   title: 'title',
   description: 'description',
-  brand: 'brand',
-  category: 'category',
+  brandId: 'brandId',
+  categoryId: 'categoryId',
   gender: 'gender',
   color: 'color',
   price: 'price',
@@ -204,13 +220,19 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
-
+exports.Gender = exports.$Enums.Gender = {
+  Men: 'Men',
+  Women: 'Women',
+  Unisex: 'Unisex'
+};
 
 exports.Prisma.ModelName = {
   User: 'User',
   Session: 'Session',
   Account: 'Account',
   Verification: 'Verification',
+  Brand: 'Brand',
+  Category: 'Category',
   Product: 'Product',
   ProductVariant: 'ProductVariant'
 };

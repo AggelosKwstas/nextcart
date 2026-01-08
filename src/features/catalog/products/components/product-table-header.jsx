@@ -7,7 +7,7 @@ import ProductTableSort from "@/features/catalog/products/components/product-tab
 import { useProductFilters } from "@/features/catalog/products/hooks/use-product-filters";
 import CreateProduct from "@/features/catalog/products/components/create-product/create-product";
 
-export default function ProductTableHeader({ totalItems, brands }) {
+export default function ProductTableHeader({ totalItems, brands, categories }) {
   const { isPending, startTransition } = useTableLoading();
 
   const { query, setQuery, filters, handleFilterChange, handleSortChange } =
@@ -22,7 +22,7 @@ export default function ProductTableHeader({ totalItems, brands }) {
         totalItems={totalItems}
       />
       <div className="flex items-center gap-2">
-        <CreateProduct />
+        <CreateProduct brands={brands} categories={categories} />
 
         <ProductTableFilters
           filters={filters}

@@ -19,7 +19,7 @@ import { toast } from "sonner";
 import CreateProductForm from "./create-product/create-product-form";
 import { useProductForm } from "../hooks/use-product-form";
 
-export default function ProductActions({ product }) {
+export default function ProductActions({ product, categories, brands }) {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
@@ -88,7 +88,7 @@ export default function ProductActions({ product }) {
         onOpenChange={setIsEditModalOpen}
       >
         <FormProvider {...methods}>
-          <CreateProductForm />
+          <CreateProductForm categories={categories} brands={brands} />
         </FormProvider>
       </AppModal>
 

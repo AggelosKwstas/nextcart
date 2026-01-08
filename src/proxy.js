@@ -31,8 +31,7 @@ export async function proxy(request) {
     if (session?.user) {
       const redirectUrl =
         session.user.role === ROLES.ADMIN ? ADMIN_DASHBOARD : CLIENT_DASHBOARD;
-      console.log("debugging url: ");
-      console.log(redirectUrl);
+
       return NextResponse.redirect(new URL(redirectUrl, request.url));
     }
   }

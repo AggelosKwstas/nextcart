@@ -75,31 +75,70 @@ model Verification {
   @@map("verification")
 }
 
+model Brand {
+  id       String    @id @default(uuid())
+  name     String    @unique
+  logo     String?   // Optional brand logo URL
+  products Product[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id       String    @id @default(uuid())
+  name     String    // e.g. "T-Shirts", "Sneakers"
+  
+  // Self-referencing for hierarchy (e.g. Clothing > T-Shirts)
+  parentId String?
+  parent   Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  children Category[] @relation("CategoryHierarchy")
+  
+  products Product[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@unique([name, parentId]) // Same name allowed under different parents
+}
+
 model Product {
   id          String   @id @default(uuid())
   title       String   // e.g. "Nike Air T-Shirt"
   description String?  @db.Text
   
-  // -- Simple Fields (No extra tables) --
-  brand       String   // e.g. "Nike"
-  category    String   // e.g. "T-Shirts"
-  gender      String   // e.g. "Men"
+  // -- Relations --
+  brandId    String
+  brand      Brand    @relation(fields: [brandId], references: [id])
+  
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+  
+  gender     Gender   // e.g. "Men"
   
   // -- The Single Color --
-  color       String   // e.g. "Gray"
+  color      String   // e.g. "Gray"
   
   // -- Pricing --
-  price       Float    // e.g. 29.99
+  price      Float    // e.g. 29.99
   
-  images      String[] 
-  isArchived  Boolean  @default(false)
+  images     String[] 
+  isArchived Boolean  @default(false)
 
   // -- Children --
-  // Now this list is JUST sizes (S, M, XL) for this specific gray shirt
-  variants    ProductVariant[]
+  variants   ProductVariant[]
   
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  
+  @@index([brandId])
+  @@index([categoryId])
+}
+
+enum Gender {
+  Men
+  Women
+  Unisex
 }
 
 model ProductVariant {

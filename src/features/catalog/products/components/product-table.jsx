@@ -10,7 +10,7 @@ import Image from "next/image";
 import { getTotalInventory } from "@/features/catalog/products/utils";
 import ProductActions from "./product-actions";
 
-export default function ProductTable({ products }) {
+export default function ProductTable({ products, categories, brands }) {
   return (
     <Table>
       <TableHeader>
@@ -38,7 +38,7 @@ export default function ProductTable({ products }) {
                 height={50}
               />
             </TableCell>
-            <TableCell className="max-w-[150px]">
+            <TableCell>
               <div className="flex flex-col gap-1 justify-center">
                 <div>
                   <span className="font-bold ">{product.title}</span>
@@ -56,7 +56,11 @@ export default function ProductTable({ products }) {
             <TableCell>{product.price}</TableCell>
             <TableCell>{product.createdAt.toLocaleString()}</TableCell>
             <TableCell>
-              <ProductActions product={product} />
+              <ProductActions
+                product={product}
+                categories={categories}
+                brands={brands}
+              />
             </TableCell>
           </TableRow>
         ))}

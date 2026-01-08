@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormContext } from "react-hook-form";
+import { useFormContext, Controller } from "react-hook-form";
 import { Package } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -14,12 +14,23 @@ import {
 } from "@/components/ui/field";
 import CreateProductImages from "./create-product-images";
 import CreateProductVariants from "./create-product-variants";
+import { Gender } from "@/generated/prisma";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
-export default function CreateProductForm() {
+export default function CreateProductForm({ brands, categories }) {
   const {
     register,
+    control,
     formState: { errors },
   } = useFormContext();
+
+  const genderOptions = Object.values(Gender);
 
   return (
     <div className="space-y-6">
@@ -53,8 +64,24 @@ export default function CreateProductForm() {
           <Field>
             <FieldLabel>Brand</FieldLabel>
             <FieldContent>
-              <Input placeholder="Nike" {...register("brand")} />
-              <FieldError errors={[errors.brand]} />
+              <Controller
+                name="brandId"
+                control={control}
+                render={({ field }) => (
+                  <Select value={field.value} onValueChange={field.onChange}>
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="Select a brand" />
+                    </SelectTrigger>
+                    <SelectContent position="popper" className="max-h-80">
+                      {brands.map((brand) => (
+                        <SelectItem key={brand.id} value={brand.id}>
+                          {brand.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
+              />
             </FieldContent>
           </Field>
 
@@ -69,7 +96,24 @@ export default function CreateProductForm() {
           <Field>
             <FieldLabel>Category</FieldLabel>
             <FieldContent>
-              <Input placeholder="Shoes" {...register("category")} />
+              <Controller
+                name="categoryId"
+                control={control}
+                render={({ field }) => (
+                  <Select value={field.value} onValueChange={field.onChange}>
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="Select a category" />
+                    </SelectTrigger>
+                    <SelectContent position="popper" className="max-h-80">
+                      {categories.map((category) => (
+                        <SelectItem key={category.id} value={category.id}>
+                          {category.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
+              />
               <FieldError errors={[errors.category]} />
             </FieldContent>
           </Field>
@@ -77,7 +121,24 @@ export default function CreateProductForm() {
           <Field>
             <FieldLabel>Gender</FieldLabel>
             <FieldContent>
-              <Input placeholder="Men" {...register("gender")} />
+              <Controller
+                name="gender"
+                control={control}
+                render={({ field }) => (
+                  <Select value={field.value} onValueChange={field.onChange}>
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="Select a gender" />
+                    </SelectTrigger>
+                    <SelectContent position="popper" className="max-h-80">
+                      {genderOptions.map((gender) => (
+                        <SelectItem key={gender} value={gender}>
+                          {gender}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
+              />
               <FieldError errors={[errors.gender]} />
             </FieldContent>
           </Field>

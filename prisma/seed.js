@@ -23,18 +23,57 @@ const connectionString = process.env.DATABASE_URL;
 const adapter = new PrismaNeon({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
-const brands = [
-  "Nike",
-  "Adidas",
-  "Puma",
-  "Zara",
-  "H&M",
-  "Uniqlo",
-  "Levi's",
-  "Gap",
-  "Tommy Hilfiger",
-  "Ralph Lauren",
+// ==================== DATA ====================
+
+const brandsData = [
+  { name: "Nike", logo: null },
+  { name: "Adidas", logo: null },
+  { name: "Puma", logo: null },
+  { name: "Zara", logo: null },
+  { name: "H&M", logo: null },
+  { name: "Uniqlo", logo: null },
+  { name: "Levi's", logo: null },
+  { name: "Gap", logo: null },
+  { name: "Tommy Hilfiger", logo: null },
+  { name: "Ralph Lauren", logo: null },
 ];
+
+// Hierarchical categories: parent categories with their children
+const categoriesData = [
+  {
+    name: "Clothing",
+    children: [
+      { name: "T-Shirts" },
+      { name: "Hoodies" },
+      { name: "Sweaters" },
+      { name: "Polo Shirts" },
+      { name: "Shirts" },
+      { name: "Jeans" },
+      { name: "Shorts" },
+      { name: "Joggers" },
+      { name: "Jackets" },
+    ],
+  },
+  {
+    name: "Footwear",
+    children: [
+      { name: "Sneakers" },
+      { name: "Boots" },
+      { name: "Sandals" },
+      { name: "Loafers" },
+    ],
+  },
+  {
+    name: "Accessories",
+    children: [
+      { name: "Hats" },
+      { name: "Bags" },
+      { name: "Belts" },
+      { name: "Watches" },
+    ],
+  },
+];
+
 const genders = ["Men", "Women", "Unisex"];
 const colors = [
   "Black",
@@ -62,6 +101,13 @@ const priceRanges = {
   "Polo Shirts": { min: 34.99, max: 79.99 },
   Joggers: { min: 39.99, max: 79.99 },
   Shirts: { min: 39.99, max: 89.99 },
+  Boots: { min: 99.99, max: 249.99 },
+  Sandals: { min: 29.99, max: 79.99 },
+  Loafers: { min: 69.99, max: 149.99 },
+  Hats: { min: 19.99, max: 49.99 },
+  Bags: { min: 49.99, max: 199.99 },
+  Belts: { min: 29.99, max: 89.99 },
+  Watches: { min: 99.99, max: 299.99 },
 };
 
 const productTemplates = [
@@ -217,29 +263,26 @@ const productTemplates = [
   },
 ];
 
+// ==================== HELPERS ====================
+
 function getRandomElement(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
 function getRandomStock() {
-  // 20% chance of being out of stock
   if (Math.random() < 0.2) return 0;
-  // 15% chance of low stock (1-9)
   if (Math.random() < 0.15) return Math.floor(Math.random() * 9) + 1;
-  // Normal stock (10-100)
   return Math.floor(Math.random() * 90) + 10;
 }
 
 function getRandomPrice(category) {
   const range = priceRanges[category] || { min: 29.99, max: 79.99 };
   const price = Math.random() * (range.max - range.min) + range.min;
-  // Round to .99 or .00
   return Math.floor(price) + 0.99;
 }
 
 function getRandomSizes() {
-  // Randomly select between 2-6 sizes
-  const numSizes = Math.floor(Math.random() * 5) + 2; // 2 to 6 sizes
+  const numSizes = Math.floor(Math.random() * 5) + 2;
   const shuffled = [...sizes].sort(() => Math.random() - 0.5);
   return shuffled
     .slice(0, numSizes)
@@ -268,39 +311,94 @@ function generateSKU(brand, category, color, size, index) {
   return `${brandCode}-${categoryCode}-${colorCode}-${size}-${uniqueNum}`;
 }
 
+// ==================== SEED FUNCTION ====================
+
 async function seed() {
   console.log("🌱 Starting seed...");
   console.log("📡 Connection string:", connectionString ? "Found" : "Missing");
 
-  // Clear existing products
+  // Clear existing data (in correct order due to foreign keys)
+  console.log("🗑️  Clearing existing data...");
   await prisma.productVariant.deleteMany();
   await prisma.product.deleteMany();
-  console.log("🗑️  Cleared existing products");
+  await prisma.category.deleteMany();
+  await prisma.brand.deleteMany();
+  console.log("✅ Cleared existing data");
 
+  // ==================== SEED BRANDS ====================
+  console.log("\n📦 Creating brands...");
+  const createdBrands = {};
+
+  for (const brandData of brandsData) {
+    const brand = await prisma.brand.create({
+      data: brandData,
+    });
+    createdBrands[brand.name] = brand;
+    console.log(`  ✓ Brand: ${brand.name}`);
+  }
+
+  // ==================== SEED CATEGORIES ====================
+  console.log("\n📁 Creating categories...");
+  const createdCategories = {};
+
+  for (const parentData of categoriesData) {
+    // Create parent category
+    const parentCategory = await prisma.category.create({
+      data: {
+        name: parentData.name,
+        parentId: null,
+      },
+    });
+    createdCategories[parentCategory.name] = parentCategory;
+    console.log(`  ✓ Parent: ${parentCategory.name}`);
+
+    // Create child categories
+    for (const childData of parentData.children) {
+      const childCategory = await prisma.category.create({
+        data: {
+          name: childData.name,
+          parentId: parentCategory.id,
+        },
+      });
+      createdCategories[childCategory.name] = childCategory;
+      console.log(`    ↳ Child: ${childCategory.name}`);
+    }
+  }
+
+  // ==================== SEED PRODUCTS ====================
+  console.log("\n👕 Creating products...");
   const products = [];
+  const brandNames = Object.keys(createdBrands);
 
   for (let i = 0; i < 30; i++) {
     const template = productTemplates[i % productTemplates.length];
-    const brand = getRandomElement(brands);
+    const brandName = getRandomElement(brandNames);
+    const brand = createdBrands[brandName];
+    const category = createdCategories[template.category];
     const gender = getRandomElement(genders);
     const color = getRandomElement(colors);
     const productSizes = getRandomSizes();
 
+    if (!category) {
+      console.log(`  ⚠️ Skipping: Category "${template.category}" not found`);
+      continue;
+    }
+
     const product = await prisma.product.create({
       data: {
-        title: `${brand} ${template.title}`,
+        title: `${brandName} ${template.title}`,
         description: template.description,
-        brand,
-        category: template.category,
+        brandId: brand.id,
+        categoryId: category.id,
         gender,
         color,
         price: getRandomPrice(template.category),
-        images: getPlaceholderImages(brand, template.category),
+        images: getPlaceholderImages(brandName, template.category),
         isArchived: Math.random() < 0.1,
         variants: {
           create: productSizes.map((size, sizeIdx) => ({
             sku: generateSKU(
-              brand,
+              brandName,
               template.category,
               color,
               size,
@@ -313,20 +411,24 @@ async function seed() {
       },
       include: {
         variants: true,
+        brand: true,
+        category: true,
       },
     });
 
     products.push(product);
     console.log(
-      `✅ Created: ${product.title} ($${product.price}) - ${
-        product.variants.length
-      } sizes: [${productSizes.join(", ")}]`
+      `  ✅ ${product.title} | ${product.brand.name} | ${product.category.name} | $${product.price}`
     );
   }
 
-  console.log(
-    `\n🎉 Seed complete! Created ${products.length} products with variants.`
-  );
+  // ==================== SUMMARY ====================
+  console.log("\n" + "=".repeat(50));
+  console.log("🎉 Seed complete!");
+  console.log(`   📦 Brands: ${Object.keys(createdBrands).length}`);
+  console.log(`   📁 Categories: ${Object.keys(createdCategories).length}`);
+  console.log(`   👕 Products: ${products.length}`);
+  console.log("=".repeat(50));
 }
 
 seed()
