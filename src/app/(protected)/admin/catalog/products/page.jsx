@@ -11,14 +11,17 @@ import {
 import TableLoader from "@/features/catalog/products/context/table-loader";
 
 export default async function ProductsPage({ searchParams }) {
-  const params = await searchParams;
-  const query = params?.query || "";
-  const sort = params?.sort || "newest";
-  const status = params?.status || null;
-  const inventory = params?.inventory || null;
-  const brand = params?.brand || null;
-  const size = params?.size || null;
-  const currentPage = Number(params?.page) || 1;
+  const {
+    query = "",
+    sort = "newest",
+    status = null,
+    inventory = null,
+    brand = null,
+    size = null,
+    page = "1",
+  } = await searchParams;
+
+  const currentPage = Number(page);
   const pageSize = DEFAULT_PRODUCTS_PAGE_SIZE;
 
   const [products, totalItemCount, allBrands, allCategories] =

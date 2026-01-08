@@ -29,7 +29,9 @@ export default function ProductTable({ products, categories, brands }) {
       <TableBody>
         {products.map((product) => (
           <TableRow key={product.id}>
-            <TableCell>product-{product.id.slice(-5)}</TableCell>
+            <TableCell className="font-mono text-xs text-muted-foreground">
+              product-{product.id.slice(-5)}
+            </TableCell>
             <TableCell>
               <Image
                 src={product.images[0]}
