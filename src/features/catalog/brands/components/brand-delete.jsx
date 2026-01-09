@@ -7,6 +7,7 @@ import { Trash2 } from "lucide-react";
 import { deleteBrandById } from "@/features/catalog/brands/api/actions";
 import { useTransition } from "react";
 import { toast } from "sonner";
+import { parseActionError } from "@/lib/utils/parse-action-error";
 
 export default function BrandDelete({ brand }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -17,7 +18,7 @@ export default function BrandDelete({ brand }) {
     startTransition(async () => {
       const res = await deleteBrandById(brand.id);
       if (!res.success) {
-        toast.error(res.error?.message || "Failed to delete brand");
+        toast.error(parseActionError(res.error, "Failed to delete brand"));
         return;
       }
 

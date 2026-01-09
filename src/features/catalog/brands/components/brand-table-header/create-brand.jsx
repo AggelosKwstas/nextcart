@@ -9,26 +9,32 @@ import BrandForm from "@/features/catalog/brands/components/brand-form";
 import { FormProvider } from "react-hook-form";
 import { createBrand } from "@/features/catalog/brands/api/actions";
 import { toast } from "sonner";
+import { parseActionError } from "@/lib/utils/parse-action-error";
 
-export default function AddBrand() {
+export default function CreateBrand() {
   const { form } = useBrandForm();
   const [isPending, startTransition] = useTransition();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    startTransition(async () => {
-      const res = await createBrand(form.getValues());
-      if (!res.success) {
-        toast.error(res.error.message);
-        return;
-      }
+  const handleSubmit = form.handleSubmit(
+    (data) => {
+      startTransition(async () => {
+        const res = await createBrand(data);
+        if (!res.success) {
+          toast.error(parseActionError(res.error, "Failed to create brand"));
+          return;
+        }
 
-      setIsModalOpen(false);
-      form.reset();
-      toast.success("Brand created successfully");
-    });
-  };
+        setIsModalOpen(false);
+        form.reset();
+        toast.success("Brand created successfully");
+      });
+    },
+    (errors) => {
+      const firstError = Object.values(errors)[0];
+      toast.error(firstError?.message || "Please fix form errors");
+    }
+  );
 
   return (
     <AppModal
@@ -40,6 +46,7 @@ export default function AddBrand() {
       }
       title="Add Brand"
       description="Add a new brand to the catalog"
+      submitText="Create"
       onSubmit={handleSubmit}
       isSubmitLoading={isPending}
       open={isModalOpen}

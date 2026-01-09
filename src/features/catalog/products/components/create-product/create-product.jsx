@@ -9,19 +9,19 @@ import { createProduct } from "@/features/catalog/products/api/actions";
 import CreateProductForm from "./create-product-form";
 import { toast } from "sonner";
 import { useProductForm } from "../../hooks/use-product-form";
+import { parseActionError } from "@/lib/utils/parse-action-error";
 
 export default function CreateProduct({ brands, categories }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const methods = useProductForm();
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    methods.handleSubmit((data) => {
+  const handleSubmit = methods.handleSubmit(
+    (data) => {
       startTransition(async () => {
         const res = await createProduct(data);
         if (!res.success) {
-          toast.error(res.error.message);
+          toast.error(parseActionError(res.error, "Failed to create product"));
           return;
         }
 
@@ -29,8 +29,12 @@ export default function CreateProduct({ brands, categories }) {
         methods.reset();
         toast.success("Product created successfully");
       });
-    })();
-  };
+    },
+    (errors) => {
+      const firstError = Object.values(errors)[0];
+      toast.error(firstError?.message || "Please fix form errors");
+    }
+  );
 
   return (
     <AppModal

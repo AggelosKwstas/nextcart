@@ -8,7 +8,7 @@ export async function createProduct(data) {
   const validatedData = CreateProductSchema.safeParse(data);
 
   if (!validatedData.success) {
-    return { success: false, error: validatedData.error };
+    return { success: false, error: validatedData.error.flatten().fieldErrors };
   }
 
   try {
@@ -37,7 +37,10 @@ export async function createProduct(data) {
     updateTag("products");
     return { success: true, data: product };
   } catch (error) {
-    return { success: false, error };
+    return {
+      success: false,
+      error: error.message || "Failed to create product",
+    };
   }
 }
 
@@ -45,7 +48,7 @@ export async function updateProduct(id, data) {
   const validatedData = CreateProductSchema.safeParse(data);
 
   if (!validatedData.success) {
-    return { success: false, error: validatedData.error };
+    return { success: false, error: validatedData.error.flatten().fieldErrors };
   }
 
   try {
@@ -55,8 +58,8 @@ export async function updateProduct(id, data) {
         title: validatedData.data.title,
         description: validatedData.data.description || "",
         price: validatedData.data.price,
-        brand: validatedData.data.brand,
-        category: validatedData.data.category,
+        brandId: validatedData.data.brandId,
+        categoryId: validatedData.data.categoryId,
         gender: validatedData.data.gender,
         color: validatedData.data.color,
         images: validatedData.data.images.filter((img) => img.trim() !== ""),
@@ -75,7 +78,10 @@ export async function updateProduct(id, data) {
     updateTag("products");
     return { success: true, data: product };
   } catch (error) {
-    return { success: false, error };
+    return {
+      success: false,
+      error: error.message || "Failed to update product",
+    };
   }
 }
 
@@ -85,6 +91,9 @@ export async function deleteProduct(id) {
     updateTag("products");
     return { success: true };
   } catch (error) {
-    return { success: false, error };
+    return {
+      success: false,
+      error: error.message || "Failed to delete product",
+    };
   }
 }

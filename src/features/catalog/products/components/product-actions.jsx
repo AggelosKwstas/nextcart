@@ -18,6 +18,7 @@ import {
 import { toast } from "sonner";
 import CreateProductForm from "./create-product/create-product-form";
 import { useProductForm } from "../hooks/use-product-form";
+import { parseActionError } from "@/lib/utils/parse-action-error";
 
 export default function ProductActions({ product, categories, brands }) {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -30,7 +31,7 @@ export default function ProductActions({ product, categories, brands }) {
     startTransition(async () => {
       const res = await deleteProduct(product.id);
       if (!res.success) {
-        toast.error(res.error?.message || "Failed to delete product");
+        toast.error(parseActionError(res.error, "Failed to delete product"));
         return;
       }
 
@@ -39,21 +40,24 @@ export default function ProductActions({ product, categories, brands }) {
     });
   };
 
-  const handleUpdateProduct = (e) => {
-    e.preventDefault();
-    methods.handleSubmit((data) => {
+  const handleUpdateProduct = methods.handleSubmit(
+    (data) => {
       startTransition(async () => {
         const res = await updateProduct(product.id, data);
         if (!res.success) {
-          toast.error(res.error?.message || "Failed to update product");
+          toast.error(parseActionError(res.error, "Failed to update product"));
           return;
         }
 
         setIsEditModalOpen(false);
         toast.success("Product updated successfully");
       });
-    })();
-  };
+    },
+    (errors) => {
+      const firstError = Object.values(errors)[0];
+      toast.error(firstError?.message || "Please fix form errors");
+    }
+  );
 
   return (
     <>
