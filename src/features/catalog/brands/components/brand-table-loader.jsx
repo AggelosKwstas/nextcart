@@ -2,8 +2,8 @@ import { getBrandsCached } from "@/features/catalog/brands/api/queries";
 import { BrandProvider } from "@/features/catalog/brands/context/brand-context";
 import BrandTable from "./brand-table";
 
-export default async function BrandTableLoader({ query }) {
-  const brands = await getBrandsCached({ query });
+export default async function BrandTableLoader({ query, sort }) {
+  const brands = await getBrandsCached({ query, sort });
 
   return (
     <BrandProvider initialBrands={brands}>

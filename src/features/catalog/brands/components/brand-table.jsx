@@ -8,10 +8,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Button } from "@/components/ui/button";
-import { MoreHorizontal } from "lucide-react";
 import Image from "next/image";
 import { useBrandContext } from "@/features/catalog/brands/context/brand-context";
+import BrandActions from "./brand-actions";
 
 export default function BrandTable() {
   const { brands } = useBrandContext();
@@ -24,14 +23,14 @@ export default function BrandTable() {
           <TableHead className="font-bold">Name</TableHead>
           <TableHead className="font-bold">Logo</TableHead>
           <TableHead className="font-bold">Created At</TableHead>
-          <TableHead className="text-right font-bold">Actions</TableHead>
+          <TableHead className="text-right font-bold w-12">Actions</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {brands.map((brand) => (
           <TableRow key={brand.id}>
             <TableCell className="font-mono text-xs text-muted-foreground">
-              {brand.id}
+              brand-{brand.id.slice(-5)}
             </TableCell>
             <TableCell className="font-medium">{brand.name}</TableCell>
             <TableCell>
@@ -52,9 +51,7 @@ export default function BrandTable() {
               {new Date(brand.createdAt).toLocaleDateString()}
             </TableCell>
             <TableCell className="text-right">
-              <Button variant="ghost" size="icon">
-                <MoreHorizontal className="size-4" />
-              </Button>
+              <BrandActions brand={brand} />
             </TableCell>
           </TableRow>
         ))}

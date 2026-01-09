@@ -25,17 +25,60 @@ const prisma = new PrismaClient({ adapter });
 
 // ==================== DATA ====================
 
+const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || "demo";
+const cloudinaryLogo = `https://res.cloudinary.com/${cloudName}/image/upload/v1/products/x6ktetrg3pplatktlzyj.png`;
+
 const brandsData = [
-  { name: "Nike", logo: null },
-  { name: "Adidas", logo: null },
-  { name: "Puma", logo: null },
-  { name: "Zara", logo: null },
-  { name: "H&M", logo: null },
-  { name: "Uniqlo", logo: null },
-  { name: "Levi's", logo: null },
-  { name: "Gap", logo: null },
-  { name: "Tommy Hilfiger", logo: null },
-  { name: "Ralph Lauren", logo: null },
+  {
+    name: "Nike",
+    logo: cloudinaryLogo,
+    createdAt: new Date("2023-01-15T10:00:00Z"),
+  },
+  {
+    name: "Adidas",
+    logo: cloudinaryLogo,
+    createdAt: new Date("2023-03-22T14:30:00Z"),
+  },
+  {
+    name: "Puma",
+    logo: cloudinaryLogo,
+    createdAt: new Date("2023-05-10T09:15:00Z"),
+  },
+  {
+    name: "Zara",
+    logo: cloudinaryLogo,
+    createdAt: new Date("2023-07-05T16:45:00Z"),
+  },
+  {
+    name: "H&M",
+    logo: cloudinaryLogo,
+    createdAt: new Date("2023-08-18T11:20:00Z"),
+  },
+  {
+    name: "Uniqlo",
+    logo: cloudinaryLogo,
+    createdAt: new Date("2023-10-12T08:50:00Z"),
+  },
+  {
+    name: "Levi's",
+    logo: cloudinaryLogo,
+    createdAt: new Date("2023-11-25T13:10:00Z"),
+  },
+  {
+    name: "Gap",
+    logo: cloudinaryLogo,
+    createdAt: new Date("2023-12-05T15:35:00Z"),
+  },
+  {
+    name: "Tommy Hilfiger",
+    logo: cloudinaryLogo,
+    createdAt: new Date("2024-01-02T12:00:00Z"),
+  },
+  {
+    name: "Ralph Lauren",
+    logo: cloudinaryLogo,
+    createdAt: new Date("2024-01-08T17:40:00Z"),
+  },
 ];
 
 // Hierarchical categories: parent categories with their children

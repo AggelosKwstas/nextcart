@@ -22,10 +22,15 @@ export function useBrandFilters() {
     shallow: false,
   });
 
+  const handleSortChange = (sortOrder) => {
+    setSorting({ sort: sortOrder });
+  };
+
   return {
     query,
     sorting,
     setQuery,
     setSorting,
+    handleSortChange,
   };
 }

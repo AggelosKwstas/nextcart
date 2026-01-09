@@ -2,7 +2,7 @@ import { Spinner } from "@/components/ui/spinner";
 
 export function BrandLoading() {
   return (
-    <div className="flex items-center justify-center min-h-[400px]">
+    <div className="absolute inset-0 flex items-center justify-center bg-background/50 rounded-md">
       <Spinner className="size-8 text-primary" />
     </div>
   );

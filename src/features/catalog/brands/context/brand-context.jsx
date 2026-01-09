@@ -1,14 +1,14 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext } from "react";
 
 const BrandContext = createContext();
 
 export function BrandProvider({ children, initialBrands }) {
-  const [brands] = useState(initialBrands);
-
   return (
-    <BrandContext.Provider value={{ brands }}>{children}</BrandContext.Provider>
+    <BrandContext.Provider value={{ brands: initialBrands }}>
+      {children}
+    </BrandContext.Provider>
   );
 }
 

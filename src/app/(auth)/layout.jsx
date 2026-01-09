@@ -10,14 +10,14 @@ export default function AuthLayout({ children }) {
 
   return (
     <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-sm">
+      <div className="w-full max-w-sm space-y-7">
         <div className="flex items-center justify-center">
           <div className="flex items-center">
             <Image
-              src="/nextcart_logo.jpg"
+              src="/icon.png"
               alt="Logo"
-              width={300}
-              height={300}
+              width={120}
+              height={120}
               loading="eager"
             />
           </div>

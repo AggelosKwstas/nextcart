@@ -79,7 +79,7 @@ model Brand {
   id       String    @id @default(uuid())
   name     String    @unique
   logo     String?   // Optional brand logo URL
-  products Product[]
+  products Product[] 
   
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -109,10 +109,10 @@ model Product {
   
   // -- Relations --
   brandId    String
-  brand      Brand    @relation(fields: [brandId], references: [id])
+  brand      Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
   
   categoryId String
-  category   Category @relation(fields: [categoryId], references: [id])
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   
   gender     Gender   // e.g. "Men"
   

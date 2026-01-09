@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { revalidateTag } from "next/cache";
+import { updateTag } from "next/cache";
 import { CreateProductSchema } from "../components/create-product/create-product-schema";
 
 export async function createProduct(data) {
@@ -34,7 +34,7 @@ export async function createProduct(data) {
       include: { variants: true },
     });
 
-    revalidateTag("products");
+    updateTag("products");
     return { success: true, data: product };
   } catch (error) {
     return { success: false, error };
@@ -72,7 +72,7 @@ export async function updateProduct(id, data) {
       include: { variants: true },
     });
 
-    revalidateTag("products");
+    updateTag("products");
     return { success: true, data: product };
   } catch (error) {
     return { success: false, error };
@@ -82,7 +82,7 @@ export async function updateProduct(id, data) {
 export async function deleteProduct(id) {
   try {
     await prisma.product.delete({ where: { id } });
-    revalidateTag("products");
+    updateTag("products");
     return { success: true };
   } catch (error) {
     return { success: false, error };
