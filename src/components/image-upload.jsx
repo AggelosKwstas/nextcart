@@ -19,7 +19,7 @@ export default function ImageUpload({
       : value
       ? [value]
       : []
-    : value
+    : value && value.length > 0
     ? [value]
     : [];
 
