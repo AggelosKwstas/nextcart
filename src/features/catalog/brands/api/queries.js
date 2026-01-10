@@ -1,7 +1,12 @@
 import { prisma } from "@/lib/prisma";
 import { unstable_cache } from "next/cache";
 
-export async function getBrandsCached({ query = "", sort = "newest" }) {
+export async function getBrandsCached({
+  query = "",
+  sort = "newest",
+  skip = 0,
+  take = 10,
+}) {
   return unstable_cache(
     async () => {
       const orderBy =
@@ -14,9 +19,28 @@ export async function getBrandsCached({ query = "", sort = "newest" }) {
           },
         },
         orderBy,
+        skip,
+        take,
       });
     },
-    ["brands", query, sort],
+    ["brands", query, sort, skip, take],
     { revalidate: 60, tags: ["brands"] }
+  )();
+}
+
+export async function getBrandCountCached({ query = "" }) {
+  return unstable_cache(
+    async () => {
+      return prisma.brand.count({
+        where: {
+          name: {
+            contains: query,
+            mode: "insensitive",
+          },
+        },
+      });
+    },
+    ["brand-count", query],
+    { revalidate: 3600, tags: ["brands"] }
   )();
 }

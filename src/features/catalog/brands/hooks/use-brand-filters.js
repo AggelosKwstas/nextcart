@@ -1,14 +1,4 @@
-import {
-  useQueryState,
-  parseAsString,
-  useQueryStates,
-  parseAsInteger,
-} from "nuqs";
-
-const parsers = {
-  sort: parseAsString.withDefault("newest"),
-  page: parseAsInteger.withDefault(1),
-};
+import { useQueryState, parseAsString, parseAsInteger } from "nuqs";
 
 export function useBrandFilters() {
   const [query, setQuery] = useQueryState(
@@ -18,19 +8,25 @@ export function useBrandFilters() {
       throttleMs: 500,
     })
   );
-  const [sorting, setSorting] = useQueryStates(parsers, {
-    shallow: false,
-  });
-
-  const handleSortChange = (sortOrder) => {
-    setSorting({ sort: sortOrder });
-  };
+  const [sort, setSort] = useQueryState(
+    "sort",
+    parseAsString.withDefault("newest").withOptions({
+      shallow: false,
+    })
+  );
+  const [page, setPage] = useQueryState(
+    "page",
+    parseAsInteger.withDefault(1).withOptions({
+      shallow: false,
+    })
+  );
 
   return {
     query,
-    sorting,
+    sort,
+    page,
     setQuery,
-    setSorting,
-    handleSortChange,
+    setSort,
+    setPage,
   };
 }

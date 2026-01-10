@@ -12,7 +12,7 @@ import {
 import { useBrandFilters } from "@/features/catalog/brands/hooks/use-brand-filters";
 
 export default function BrandTableSort() {
-  const { sorting, handleSortChange } = useBrandFilters();
+  const { sort, setSort } = useBrandFilters();
 
   return (
     <DropdownMenu>
@@ -23,10 +23,7 @@ export default function BrandTableSort() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuRadioGroup
-          value={sorting.sort}
-          onValueChange={handleSortChange}
-        >
+        <DropdownMenuRadioGroup value={sort} onValueChange={setSort}>
           <DropdownMenuRadioItem value="newest">
             Newest first
           </DropdownMenuRadioItem>
