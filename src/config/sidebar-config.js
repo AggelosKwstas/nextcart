@@ -44,11 +44,6 @@ export const managementNavItems = [
         url: "/admin/catalog/brands",
         icon: Tag,
       },
-      {
-        title: "Attributes",
-        url: "/admin/catalog/attributes",
-        icon: SlidersHorizontal,
-      },
     ],
   },
   {
