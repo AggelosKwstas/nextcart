@@ -1,6 +1,6 @@
-import CategoryTableHeader from "@/features/catalog/categories/components/category-table-header";
-import CategoryTableLoader from "@/features/catalog/categories/components/category-table-loader";
-import { CategoryLoading } from "@/features/catalog/categories/components/category-loading";
+import { CategoryTableHeader } from "@/features/catalog/categories";
+import { CategoryTableLoader } from "@/features/catalog/categories";
+import { CategoryLoading } from "@/features/catalog/categories";
 import { Suspense } from "react";
 import { DEFAULT_SEARCH_PARAMS } from "@/features/catalog/brands/contant";
 

@@ -44,3 +44,13 @@ export async function getCategoryCountCached({ query = "" }) {
     { revalidate: 3600, tags: ["categories"] }
   )();
 }
+
+export async function getAllCategoriesCached() {
+  return unstable_cache(
+    async () => {
+      return prisma.category.count();
+    },
+    ["all-categories"],
+    { revalidate: 3600, tags: ["categories"] }
+  )();
+}

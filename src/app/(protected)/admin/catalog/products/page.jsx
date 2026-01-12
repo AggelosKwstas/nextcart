@@ -6,9 +6,9 @@ import {
   getProductsCached,
   getProductCountCached,
   getAllBrands,
-  getAllCategories,
 } from "@/features/catalog/products/api/queries";
 import TableLoader from "@/features/catalog/products/context/table-loader";
+import { getAllCategoriesCached } from "@/features/catalog/categories";
 
 export default async function ProductsPage({ searchParams }) {
   const {
@@ -38,7 +38,7 @@ export default async function ProductsPage({ searchParams }) {
       }),
       getProductCountCached({ query, status, inventory, brand, size }),
       getAllBrands(),
-      getAllCategories(),
+      getAllCategoriesCached(),
     ]);
 
   const brands = allBrands;

@@ -13,7 +13,7 @@ import {
 import { toast } from "sonner";
 import { parseActionError } from "@/lib/utils/parse-action-error";
 import { useTransition } from "react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function useCategoryForm(mode = "create", data = null) {
   const [isPending, startTransition] = useTransition();
@@ -54,6 +54,10 @@ export default function useCategoryForm(mode = "create", data = null) {
       toast.error(firstError?.message || "Please fix form errors");
     }
   );
+
+  useEffect(() => {
+    if (!isModalOpen) form.reset();
+  }, [isModalOpen, form]);
 
   return {
     form,

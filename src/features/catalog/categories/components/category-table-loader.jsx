@@ -5,7 +5,7 @@ import {
 import { CategoryProvider } from "@/features/catalog/categories/context/category-context";
 import CategoryTable from "./category-table";
 import { DEFAULT_PRODUCTS_PAGE_SIZE } from "@/constants/constants";
-// import BrandTableFooter from "./brand-table-footer";
+import CategoryTableFooter from "@/features/catalog/categories/components/category-table-footer";
 
 export default async function CategoryTableLoader({ query, sort, page }) {
   const pageSize = DEFAULT_PRODUCTS_PAGE_SIZE;
@@ -24,7 +24,7 @@ export default async function CategoryTableLoader({ query, sort, page }) {
     <CategoryProvider initialCategories={categories}>
       <div className="border rounded-md mt-4">
         <CategoryTable />
-        {/* <BrandTableFooter totalPages={Math.ceil(brandCount / pageSize)} />  */}
+        <CategoryTableFooter totalPages={Math.ceil(categoryCount / pageSize)} />
       </div>
     </CategoryProvider>
   );

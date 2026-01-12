@@ -16,10 +16,19 @@ export function useCategoryFilters() {
     })
   );
 
+  const [page, setPage] = useQueryState(
+    "page",
+    parseAsInteger.withDefault(1).withOptions({
+      shallow: false,
+    })
+  );
+
   return {
     query,
     setQuery,
     sort,
     setSort,
+    page,
+    setPage,
   };
 }
