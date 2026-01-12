@@ -9,7 +9,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useCategoryContext } from "@/features/catalog/categories/context/category-context";
-// import CategoryActions from "./category-actions";
+import CategoryActions from "./category-actions";
 
 export default function CategoryTable() {
   const { categories } = useCategoryContext();
@@ -34,9 +34,9 @@ export default function CategoryTable() {
             <TableCell>
               {new Date(category.createdAt).toLocaleDateString()}
             </TableCell>
-            {/* <TableCell className="text-right">
-              <BrandActions brand={brand} />
-            </TableCell> */}
+            <TableCell className="text-right">
+              <CategoryActions category={category} />
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>
