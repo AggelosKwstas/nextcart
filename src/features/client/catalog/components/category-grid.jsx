@@ -8,6 +8,9 @@ export default function CategoryGrid() {
 
   const parentCategories = clientCategories.filter((cat) => !cat.parentId);
 
+  console.log("debug: ");
+  console.log(clientCategories);
+
   return (
     <div className="py-8">
       <h2 className="text-2xl font-semibold mb-6">Shop by Category</h2>

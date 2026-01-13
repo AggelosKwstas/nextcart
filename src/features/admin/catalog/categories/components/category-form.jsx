@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormContext } from "react-hook-form";
+import { useFormContext, Controller } from "react-hook-form";
 import {
   FieldGroup,
   Field,
@@ -10,10 +10,20 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Briefcase } from "lucide-react";
+import { slugify } from "@/features/admin/catalog/categories/utils";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
-export default function CategoryForm() {
+export default function CategoryForm({ categories = [] }) {
   const {
     register,
+    setValue,
+    control,
     formState: { errors },
   } = useFormContext();
 
@@ -32,11 +42,57 @@ export default function CategoryForm() {
               <Input
                 placeholder="e.g. Men's, Women's, etc."
                 {...register("name")}
+                onBlur={(e) => {
+                  if (e.target.value) {
+                    setValue("slug", slugify(e.target.value), {
+                      shouldValidate: true,
+                      shouldDirty: true,
+                    });
+                  }
+                }}
               />
               <FieldError errors={[errors.name]} />
             </FieldContent>
           </Field>
         </FieldGroup>
+
+        <FieldGroup>
+          <Field>
+            <FieldLabel>Category Slug</FieldLabel>
+            <FieldContent>
+              <Input
+                placeholder="e.g. mens, womens, etc."
+                disabled
+                {...register("slug")}
+              />
+              <FieldError errors={[errors.slug]} />
+            </FieldContent>
+          </Field>
+        </FieldGroup>
+
+        <Field>
+          <FieldLabel>Parent Category</FieldLabel>
+          <FieldContent>
+            <Controller
+              name="parentId"
+              control={control}
+              render={({ field }) => (
+                <Select value={field.value} onValueChange={field.onChange}>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select a parent category" />
+                  </SelectTrigger>
+                  <SelectContent position="popper" className="max-h-80">
+                    {categories.map((category) => (
+                      <SelectItem key={category.id} value={category.id}>
+                        {category.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+            />
+          </FieldContent>
+        </Field>
       </div>
     </div>
   );

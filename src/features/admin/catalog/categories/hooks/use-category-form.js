@@ -27,6 +27,8 @@ export default function useCategoryForm(mode = "create", data = null) {
     ),
     defaultValues: {
       name: "",
+      slug: "",
+      parentId: null,
       ...data,
     },
   });
