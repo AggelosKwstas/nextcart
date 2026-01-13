@@ -85,8 +85,9 @@ model Brand {
 }
 
 model Category {
-  id   String @id @default(uuid())
+  id   String  @id @default(uuid())
   name String // e.g. "T-Shirts", "Sneakers"
+  slug String? @unique // SEO-friendly URL segment, e.g. "t-shirts" (optional during migration)
 
   // Self-referencing for hierarchy (e.g. Clothing > T-Shirts)
   parentId String?
@@ -108,10 +109,10 @@ model Product {
 
   // -- Relations --
   brandId String
-  brand   Brand  @relation(fields: [brandId], references: [id])
+  brand   Brand  @relation(fields: [brandId], references: [id], onDelete: Cascade)
 
   categoryId String
-  category   Category @relation(fields: [categoryId], references: [id])
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
 
   gender Gender // e.g. "Men"
 

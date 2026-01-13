@@ -178,6 +178,7 @@ exports.Prisma.BrandScalarFieldEnum = {
 exports.Prisma.CategoryScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  slug: 'slug',
   parentId: 'parentId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

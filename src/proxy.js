@@ -6,7 +6,7 @@ import {
   PROTECTED_ROUTES,
   AUTH_ROUTES,
   ADMIN_DASHBOARD,
-  CLIENT_DASHBOARD,
+  CLIENT_CATALOG,
   ROLES,
 } from "@/constants/constants";
 
@@ -30,7 +30,7 @@ export async function proxy(request) {
 
     if (session?.user) {
       const redirectUrl =
-        session.user.role === ROLES.ADMIN ? ADMIN_DASHBOARD : CLIENT_DASHBOARD;
+        session.user.role === ROLES.ADMIN ? ADMIN_DASHBOARD : CLIENT_CATALOG;
 
       return NextResponse.redirect(new URL(redirectUrl, request.url));
     }

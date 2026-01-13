@@ -3,7 +3,7 @@ export const PROTECTED_ROUTES = ["/admin", "/client"];
 export const AUTH_ROUTES = ["/login", "/signup"];
 export const DEFAULT_UNAUTH_REDIRECT = "/login";
 export const ADMIN_DASHBOARD = "/admin/dashboard";
-export const CLIENT_DASHBOARD = "/client/dashboard";
+export const CLIENT_CATALOG = "/client/catalog";
 export const ROLES = {
   ADMIN: "admin",
   CLIENT: "client",

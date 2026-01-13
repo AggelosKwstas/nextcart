@@ -88,6 +88,7 @@ model Brand {
 model Category {
   id       String    @id @default(uuid())
   name     String    // e.g. "T-Shirts", "Sneakers"
+  slug     String?   @unique // SEO-friendly URL segment, e.g. "t-shirts" (optional during migration)
   
   // Self-referencing for hierarchy (e.g. Clothing > T-Shirts)
   parentId String?
