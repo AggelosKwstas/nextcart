@@ -7,7 +7,5 @@ export const CreateCategorySchema = z.object({
 });
 
 export const UpdateCategorySchema = CreateCategorySchema.extend({
-  name: z.string().min(2, "Name is too short"),
-  slug: z.string().min(2, "Slug is too short"),
-  parentId: z.string().optional(),
+  id: z.string().uuid(),
 });

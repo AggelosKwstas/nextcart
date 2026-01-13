@@ -18,14 +18,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useCategoryContext } from "@/features/admin/catalog/categories/context/category-context";
 
-export default function CategoryForm({ categories = [] }) {
+export default function CategoryForm() {
   const {
     register,
     setValue,
     control,
     formState: { errors },
   } = useFormContext();
+
+  const { allCategories } = useCategoryContext();
 
   return (
     <div className="space-y-6">
@@ -82,7 +85,7 @@ export default function CategoryForm({ categories = [] }) {
                     <SelectValue placeholder="Select a parent category" />
                   </SelectTrigger>
                   <SelectContent position="popper" className="max-h-80">
-                    {categories.map(
+                    {allCategories.map(
                       (category) =>
                         !category.parentId && (
                           <SelectItem key={category.id} value={category.id}>

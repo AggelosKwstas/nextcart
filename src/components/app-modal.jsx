@@ -25,13 +25,10 @@ export default function AppModal({
   onOpenChange,
   isSubmitLoading = false,
   hideActionButtons = false,
-  controlled = false,
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange} suppressHydrationWarning>
-      {!controlled && trigger && (
-        <DialogTrigger asChild>{trigger}</DialogTrigger>
-      )}
+      {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
 
       <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
         <form onSubmit={onSubmit}>

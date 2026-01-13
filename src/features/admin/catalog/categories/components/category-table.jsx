@@ -11,10 +11,13 @@ import {
 import { useCategoryContext } from "@/features/admin/catalog/categories/context/category-context";
 import CategoryActions from "./category-actions";
 
-export default function CategoryTable() {
-  const { categories } = useCategoryContext();
+export default function CategoryTable({ categories }) {
+  const { allCategories } = useCategoryContext();
 
-  const parentCategories = categories.filter((category) => !category.parentId);
+  // Use allCategories for parent lookup (only parent categories)
+  const parentCategories = allCategories.filter(
+    (category) => !category.parentId
+  );
 
   return (
     <Table>

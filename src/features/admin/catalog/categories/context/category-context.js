@@ -1,10 +1,19 @@
 "use client";
 
-import React, { createContext, useContext, useOptimistic } from "react";
+import React, {
+  createContext,
+  useContext,
+  useOptimistic,
+  useState,
+} from "react";
 
 export const CategoryContext = createContext();
 
-export const CategoryProvider = ({ initialCategories, children }) => {
+export const CategoryProvider = ({
+  initialCategories = [],
+  initialAllCategories = [],
+  children,
+}) => {
   const [optimisticCategories, updateOptimistic] = useOptimistic(
     initialCategories,
     (state, action) => {
@@ -21,9 +30,16 @@ export const CategoryProvider = ({ initialCategories, children }) => {
     }
   );
 
+  const [allCategories, setAllCategories] = useState(initialAllCategories);
+
   return (
     <CategoryContext.Provider
-      value={{ categories: optimisticCategories, updateOptimistic }}
+      value={{
+        categories: optimisticCategories,
+        updateOptimistic,
+        allCategories,
+        setAllCategories,
+      }}
     >
       {children}
     </CategoryContext.Provider>
