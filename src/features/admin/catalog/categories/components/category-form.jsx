@@ -82,11 +82,14 @@ export default function CategoryForm({ categories = [] }) {
                     <SelectValue placeholder="Select a parent category" />
                   </SelectTrigger>
                   <SelectContent position="popper" className="max-h-80">
-                    {categories.map((category) => (
-                      <SelectItem key={category.id} value={category.id}>
-                        {category.name}
-                      </SelectItem>
-                    ))}
+                    {categories.map(
+                      (category) =>
+                        !category.parentId && (
+                          <SelectItem key={category.id} value={category.id}>
+                            {category.name}
+                          </SelectItem>
+                        )
+                    )}
                   </SelectContent>
                 </Select>
               )}

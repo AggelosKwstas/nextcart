@@ -14,12 +14,16 @@ import CategoryActions from "./category-actions";
 export default function CategoryTable() {
   const { categories } = useCategoryContext();
 
+  const parentCategories = categories.filter((category) => !category.parentId);
+
   return (
     <Table>
       <TableHeader>
         <TableRow>
           <TableHead className="font-bold">ID</TableHead>
           <TableHead className="font-bold">Name</TableHead>
+          <TableHead className="font-bold">Slug</TableHead>
+          <TableHead className="font-bold">Parent Category</TableHead>
           <TableHead className="font-bold">Created At</TableHead>
           <TableHead className="text-right font-bold w-12">Actions</TableHead>
         </TableRow>
@@ -31,6 +35,14 @@ export default function CategoryTable() {
               category-{category.id.slice(-5)}
             </TableCell>
             <TableCell className="font-medium">{category.name}</TableCell>
+            <TableCell>{category.slug}</TableCell>
+            <TableCell>
+              {!category.parentId
+                ? "-"
+                : parentCategories.find(
+                    (parent) => parent.id === category.parentId
+                  )?.name}
+            </TableCell>
             <TableCell>
               {new Date(category.createdAt).toLocaleDateString()}
             </TableCell>

@@ -39,6 +39,7 @@ export default function useCategoryForm(mode = "create", data = null) {
         if (mode === "update" && updateOptimistic) {
           updateOptimistic({ type: "update", id: data.id, data });
         }
+        console.log("debug data", data);
         const res = await onSubmit(data);
         if (!res.success) {
           toast.error(

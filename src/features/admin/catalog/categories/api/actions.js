@@ -37,6 +37,8 @@ export async function createCategory(data) {
     const category = await prisma.category.create({
       data: {
         name: validatedData.data.name,
+        slug: validatedData.data.slug,
+        parentId: validatedData.data.parentId,
       },
     });
     updateTag("categories");
@@ -65,6 +67,8 @@ export async function updateCategory(data) {
       },
       data: {
         name: validatedData.data.name,
+        slug: validatedData.data.slug,
+        parentId: validatedData.data.parentId,
       },
     });
     updateTag("categories");
