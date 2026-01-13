@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   SidebarFooter,
   SidebarMenu,
@@ -14,36 +14,17 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { ChevronsUpDownIcon, User, LogOut } from "lucide-react";
-import { toast } from "sonner";
 import { BackdropLoader } from "@/components/BackdropLoader";
-import { useRouter } from "next/navigation";
-import { signOut } from "@/lib/auth-client";
 import { useSession } from "@/lib/auth-client";
-import { DEFAULT_UNAUTH_REDIRECT } from "@/constants/constants";
+import { useSignOut } from "@/hooks/use-sign-out";
 
 const AppSidebarFooter = () => {
-  const [isLoading, setIsLoading] = useState(false);
-
   const { data: session } = useSession();
-
-  const router = useRouter();
-
-  const handleLogout = async () => {
-    try {
-      setIsLoading(true);
-      await signOut();
-      router.push(DEFAULT_UNAUTH_REDIRECT);
-      toast.success("Logout successful");
-    } catch (error) {
-      toast.error("Logout failed:", error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  const { isPending, handleLogout } = useSignOut();
 
   return (
     <>
-      {isLoading && <BackdropLoader />}
+      {isPending && <BackdropLoader />}
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
