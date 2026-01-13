@@ -1,14 +1,14 @@
 import { DEFAULT_PRODUCTS_PAGE_SIZE } from "@/constants/constants";
-import ProductTable from "@/features/catalog/products/components/product-table";
-import ProductFooter from "@/features/catalog/products/components/product-table-footer";
-import ProductTableHeader from "@/features/catalog/products/components/product-table-header";
+import ProductTable from "@/features/admin/catalog/products/components/product-table";
+import ProductFooter from "@/features/admin/catalog/products/components/product-table-footer";
+import ProductTableHeader from "@/features/admin/catalog/products/components/product-table-header";
 import {
   getProductsCached,
   getProductCountCached,
   getAllBrands,
-} from "@/features/catalog/products/api/queries";
-import TableLoader from "@/features/catalog/products/context/table-loader";
-import { getAllCategoriesCached } from "@/features/catalog/categories";
+} from "@/features/admin/catalog/products/api/queries";
+import TableLoader from "@/features/admin/catalog/products/context/table-loader";
+import { getAllCategoriesCached } from "@/features/admin/catalog/categories/api/queries";
 
 export default async function ProductsPage({ searchParams }) {
   const {

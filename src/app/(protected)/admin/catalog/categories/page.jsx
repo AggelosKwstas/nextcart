@@ -1,8 +1,8 @@
-import { CategoryTableHeader } from "@/features/catalog/categories";
-import { CategoryTableLoader } from "@/features/catalog/categories";
-import { CategoryLoading } from "@/features/catalog/categories";
+import { CategoryTableHeader } from "@/features/admin/catalog/categories";
+import { CategoryTableLoader } from "@/features/admin/catalog/categories";
+import { CategoryLoading } from "@/features/admin/catalog/categories";
 import { Suspense } from "react";
-import { DEFAULT_SEARCH_PARAMS } from "@/features/catalog/brands/contant";
+import { DEFAULT_SEARCH_PARAMS } from "@/features/admin/catalog/brands/contant";
 
 export default async function CategoriesPage({ searchParams }) {
   const FilteredSearchParams = {

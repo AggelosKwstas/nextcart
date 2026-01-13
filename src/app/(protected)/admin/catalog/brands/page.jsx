@@ -1,8 +1,8 @@
-import BrandTableHeader from "@/features/catalog/brands/components/brand-table-header";
-import BrandTableLoader from "@/features/catalog/brands/components/brand-table-loader";
-import { BrandLoading } from "@/features/catalog/brands/components/brand-loading";
+import BrandTableHeader from "@/features/admin/catalog/brands/components/brand-table-header";
+import BrandTableLoader from "@/features/admin/catalog/brands/components/brand-table-loader";
+import { BrandLoading } from "@/features/admin/catalog/brands/components/brand-loading";
 import { Suspense } from "react";
-import { DEFAULT_SEARCH_PARAMS } from "@/features/catalog/brands/contant";
+import { DEFAULT_SEARCH_PARAMS } from "@/features/admin/catalog/brands/contant";
 
 export default async function BrandsPage({ searchParams }) {
   const FilteredSearchParams = {
