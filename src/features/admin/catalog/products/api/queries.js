@@ -57,7 +57,7 @@ export const getProductsCached = withAdminAuth(
       async () => {
         return prisma.product.findMany({
           where,
-          include: { variants: true },
+          include: { variants: true, brand: true },
           orderBy,
           skip,
           take,

@@ -18,7 +18,7 @@ export async function assertAdminRole() {
   const userRole = session.user?.role;
 
   if (userRole !== "admin") {
-    redirect("/client/dashboard?reason=insufficient-role");
+    redirect("/client/catalog?reason=insufficient-role");
   }
 
   return session;

@@ -17,7 +17,7 @@ function AccessDeniedToastInner() {
       );
 
       setTimeout(() => {
-        router.replace("/client/dashboard");
+        router.replace("/client/catalog");
       }, 100);
     }
   }, [reason, router]);

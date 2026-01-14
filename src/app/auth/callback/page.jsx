@@ -13,6 +13,6 @@ export default async function AuthCallbackPage() {
   if (userRole === "admin") {
     redirect("/admin/dashboard");
   } else {
-    redirect("/client/dashboard");
+    redirect("/client/catalog");
   }
 }

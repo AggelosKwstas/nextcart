@@ -55,7 +55,6 @@ export default function ProfileSection() {
               </DrawerDescription>
             </DrawerHeader>
 
-            {/* Cart Items - Placeholder for now */}
             <div className="flex-1 overflow-y-auto p-4">
               <div className="flex flex-col items-center justify-center h-full text-center py-12">
                 <ShoppingCart className="h-12 w-12 text-muted-foreground mb-4" />

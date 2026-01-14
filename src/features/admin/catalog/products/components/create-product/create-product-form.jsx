@@ -33,6 +33,7 @@ export default function CreateProductForm({ brands, categories }) {
   } = useFormContext();
 
   const genderOptions = Object.values(Gender);
+  const leafCategories = categories.filter((cat) => cat.parentId !== null);
 
   return (
     <div className="space-y-6">
@@ -130,7 +131,7 @@ export default function CreateProductForm({ brands, categories }) {
                       <SelectValue placeholder="Select a category" />
                     </SelectTrigger>
                     <SelectContent position="popper" className="max-h-80">
-                      {categories.map((category) => (
+                      {leafCategories.map((category) => (
                         <SelectItem key={category.id} value={category.id}>
                           {category.name}
                         </SelectItem>

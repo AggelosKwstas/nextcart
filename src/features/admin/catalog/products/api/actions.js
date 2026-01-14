@@ -16,6 +16,7 @@ export const createProduct = withAdminAuth(async (data) => {
     const product = await prisma.product.create({
       data: {
         title: validatedData.data.title,
+        slug: validatedData.data.slug,
         description: validatedData.data.description || "",
         price: validatedData.data.price,
         brandId: validatedData.data.brandId,
@@ -57,6 +58,7 @@ export const updateProduct = withAdminAuth(async (id, data) => {
       where: { id },
       data: {
         title: validatedData.data.title,
+        slug: validatedData.data.slug,
         description: validatedData.data.description || "",
         price: validatedData.data.price,
         brandId: validatedData.data.brandId,

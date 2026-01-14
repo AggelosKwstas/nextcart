@@ -16,6 +16,7 @@ export default function ProductTable({ products, categories, brands }) {
       <TableHeader>
         <TableRow>
           <TableHead className="font-bold">ID</TableHead>
+          <TableHead className="font-bold">Slug</TableHead>
           <TableHead className="font-bold">Thumbnail</TableHead>
           <TableHead className="font-bold">Product</TableHead>
           <TableHead className="font-bold">Status</TableHead>
@@ -32,6 +33,7 @@ export default function ProductTable({ products, categories, brands }) {
             <TableCell className="font-mono text-xs text-muted-foreground">
               product-{product.id.slice(-5)}
             </TableCell>
+            <TableCell>{product.slug}</TableCell>
             <TableCell>
               <Image
                 src={product.images[0]}
@@ -54,7 +56,7 @@ export default function ProductTable({ products, categories, brands }) {
             </TableCell>
             <TableCell>{product.isArchived ? "Archived" : "Active"}</TableCell>
             <TableCell>{getTotalInventory(product.variants)}</TableCell>
-            <TableCell>{product.brand}</TableCell>
+            <TableCell>{product.brand.name}</TableCell>
             <TableCell>{product.price}</TableCell>
             <TableCell>{product.createdAt.toLocaleString()}</TableCell>
             <TableCell>
