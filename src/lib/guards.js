@@ -23,3 +23,15 @@ export async function assertAdminRole() {
 
   return session;
 }
+// TODO add it in future actions/queries
+export function withAdminAuth(action) {
+  return async (...args) => {
+    const session = await getSession();
+
+    if (!session || session.user?.role !== "admin") {
+      throw new Error("Unauthorized");
+    }
+
+    return action(...args);
+  };
+}

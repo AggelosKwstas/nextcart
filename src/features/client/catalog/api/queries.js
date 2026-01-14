@@ -24,3 +24,42 @@ export async function getClientCategoriesCached() {
     { revalidate: 60, tags: ["client-categories"] }
   )();
 }
+
+export async function getCategoryWithProducts(slug) {
+  return unstable_cache(
+    async () => {
+      const category = await prisma.category.findUnique({
+        where: { slug },
+        include: {
+          children: true,
+        },
+      });
+
+      if (!category) return null;
+
+      const childCategoryIds = category.children.map((child) => child.id);
+
+      const childProducts =
+        childCategoryIds.length > 0
+          ? await prisma.product.findMany({
+              where: {
+                categoryId: { in: childCategoryIds },
+                isArchived: false,
+              },
+              include: {
+                brand: true,
+                category: true,
+                variants: true,
+              },
+            })
+          : [];
+
+      return {
+        ...category,
+        childProducts,
+      };
+    },
+    [`category-products-${slug}`],
+    { revalidate: 60, tags: ["client-products", "client-categories"] }
+  )();
+}

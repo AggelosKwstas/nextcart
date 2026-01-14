@@ -1,5 +1,6 @@
 "use server";
 
+import { withAdminAuth } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
 import { updateTag } from "next/cache";
 import {
@@ -7,7 +8,7 @@ import {
   UpdateCategorySchema,
 } from "@/features/admin/catalog/categories/schema/category-schema";
 
-export async function deleteCategoryById(id) {
+export const deleteCategoryById = withAdminAuth(async (id) => {
   try {
     const category = await prisma.category.delete({
       where: {
@@ -22,9 +23,9 @@ export async function deleteCategoryById(id) {
       error: error.message || "Failed to delete category",
     };
   }
-}
+});
 
-export async function createCategory(data) {
+export const createCategory = withAdminAuth(async (data) => {
   try {
     const validatedData = CreateCategorySchema.safeParse(data);
     if (!validatedData.success) {
@@ -49,9 +50,9 @@ export async function createCategory(data) {
       error: error.message || "Failed to create category",
     };
   }
-}
+});
 
-export async function updateCategory(data) {
+export const updateCategory = withAdminAuth(async (data) => {
   try {
     const validatedData = UpdateCategorySchema.safeParse(data);
     if (!validatedData.success) {
@@ -79,9 +80,9 @@ export async function updateCategory(data) {
       error: error.message || "Failed to update category",
     };
   }
-}
+});
 
-export async function getAllCategories() {
+export const getAllCategories = withAdminAuth(async () => {
   try {
     const categories = await prisma.category.findMany({
       orderBy: { name: "asc" },
@@ -91,4 +92,4 @@ export async function getAllCategories() {
     console.error("Failed to fetch categories:", error);
     return [];
   }
-}
+});

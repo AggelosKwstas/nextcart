@@ -1,3 +1,4 @@
+import { withAdminAuth } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
 import { unstable_cache } from "next/cache";
 
@@ -46,69 +47,59 @@ function buildWhereClause(query, status, inventory, brand, size) {
   return conditions.length > 0 ? { AND: conditions } : {};
 }
 
-export async function getProductsCached({
-  query,
-  sort,
-  status,
-  inventory,
-  brand,
-  skip,
-  take,
-  size,
-}) {
-  const where = buildWhereClause(query, status, inventory, brand, size);
-  const orderBy =
-    sort === "oldest" ? { createdAt: "asc" } : { createdAt: "desc" };
+export const getProductsCached = withAdminAuth(
+  async ({ query, sort, status, inventory, brand, skip, take, size }) => {
+    const where = buildWhereClause(query, status, inventory, brand, size);
+    const orderBy =
+      sort === "oldest" ? { createdAt: "asc" } : { createdAt: "desc" };
 
-  return unstable_cache(
-    async () => {
-      return prisma.product.findMany({
-        where,
-        include: { variants: true },
-        orderBy,
-        skip,
-        take,
-      });
-    },
-    [
-      "products",
-      `query-${query}`,
-      `sort-${sort}`,
-      `page-${skip}-${take}`,
-      `status-${status}`,
-      `inventory-${inventory}`,
-      `brand-${brand}`,
-      `size-${size}`,
-    ],
-    { revalidate: 60, tags: ["products"] }
-  )();
-}
+    return unstable_cache(
+      async () => {
+        return prisma.product.findMany({
+          where,
+          include: { variants: true },
+          orderBy,
+          skip,
+          take,
+        });
+      },
+      [
+        "products",
+        `query-${query}`,
+        `sort-${sort}`,
+        `page-${skip}-${take}`,
+        `status-${status}`,
+        `inventory-${inventory}`,
+        `brand-${brand}`,
+        `size-${size}`,
+      ],
+      { revalidate: 60, tags: ["products"] }
+    )();
+  }
+);
 
-export async function getProductCountCached({
-  query,
-  status,
-  inventory,
-  brand,
-  size,
-}) {
-  const where = buildWhereClause(query, status, inventory, brand, size);
+export const getProductCountCached = withAdminAuth(
+  async ({ query, status, inventory, brand, size }) => {
+    const where = buildWhereClause(query, status, inventory, brand, size);
 
-  return unstable_cache(
-    async () => {
-      return prisma.product.count({ where });
-    },
-    [
-      "product-count",
-      `query-${query}`,
-      `status-${status}`,
-      `inventory-${inventory}`,
-      `brand-${brand}`,
-      `size-${size}`,
-    ],
-    { revalidate: 60, tags: ["products"] }
-  )();
-}
-export async function getAllBrands() {
+    return unstable_cache(
+      async () => {
+        return prisma.product.count({ where });
+      },
+      [
+        "product-count",
+        `query-${query}`,
+        `status-${status}`,
+        `inventory-${inventory}`,
+        `brand-${brand}`,
+        `size-${size}`,
+      ],
+      { revalidate: 60, tags: ["products"] }
+    )();
+  }
+);
+
+export const getAllBrands = withAdminAuth(async () => {
   return unstable_cache(
     async () =>
       prisma.brand.findMany({
@@ -118,9 +109,9 @@ export async function getAllBrands() {
     ["all-brands"],
     { revalidate: 3600, tags: ["brands"] }
   )();
-}
+});
 
-export async function getAllCategories() {
+export const getAllCategories = withAdminAuth(async () => {
   return unstable_cache(
     async () =>
       prisma.category.findMany({
@@ -130,4 +121,4 @@ export async function getAllCategories() {
     ["all-categories"],
     { revalidate: 3600, tags: ["categories"] }
   )();
-}
+});

@@ -1,5 +1,6 @@
 "use server";
 
+import { withAdminAuth } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
 import { updateTag } from "next/cache";
 import {
@@ -7,7 +8,7 @@ import {
   UpdateBrandSchema,
 } from "@/features/admin/catalog/brands/schema/brand-schema";
 
-export async function deleteBrandById(id) {
+export const deleteBrandById = withAdminAuth(async (id) => {
   try {
     const brand = await prisma.brand.delete({
       where: {
@@ -19,9 +20,9 @@ export async function deleteBrandById(id) {
   } catch (error) {
     return { success: false, error: error.message || "Failed to delete brand" };
   }
-}
+});
 
-export async function createBrand(data) {
+export const createBrand = withAdminAuth(async (data) => {
   try {
     const validatedData = CreateBrandSchema.safeParse(data);
     if (!validatedData.success) {
@@ -42,9 +43,9 @@ export async function createBrand(data) {
   } catch (error) {
     return { success: false, error: error.message || "Failed to create brand" };
   }
-}
+});
 
-export async function updateBrand(data) {
+export const updateBrand = withAdminAuth(async (data) => {
   try {
     const validatedData = UpdateBrandSchema.safeParse(data);
     if (!validatedData.success) {
@@ -68,4 +69,4 @@ export async function updateBrand(data) {
   } catch (error) {
     return { success: false, error: error.message || "Failed to update brand" };
   }
-}
+});

@@ -1,10 +1,11 @@
 "use server";
 
+import { withAdminAuth } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
 import { updateTag } from "next/cache";
 import { CreateProductSchema } from "../components/create-product/create-product-schema";
 
-export async function createProduct(data) {
+export const createProduct = withAdminAuth(async (data) => {
   const validatedData = CreateProductSchema.safeParse(data);
 
   if (!validatedData.success) {
@@ -42,9 +43,9 @@ export async function createProduct(data) {
       error: error.message || "Failed to create product",
     };
   }
-}
+});
 
-export async function updateProduct(id, data) {
+export const updateProduct = withAdminAuth(async (id, data) => {
   const validatedData = CreateProductSchema.safeParse(data);
 
   if (!validatedData.success) {
@@ -83,9 +84,9 @@ export async function updateProduct(id, data) {
       error: error.message || "Failed to update product",
     };
   }
-}
+});
 
-export async function deleteProduct(id) {
+export const deleteProduct = withAdminAuth(async (id) => {
   try {
     await prisma.product.delete({ where: { id } });
     updateTag("products");
@@ -96,4 +97,4 @@ export async function deleteProduct(id) {
       error: error.message || "Failed to delete product",
     };
   }
-}
+});

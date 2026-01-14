@@ -1,34 +1,32 @@
+import { withAdminAuth } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
 import { unstable_cache } from "next/cache";
 
-export async function getCategoriesCached({
-  query = "",
-  sort = "newest",
-  skip = 0,
-  take = 10,
-}) {
-  return unstable_cache(
-    async () => {
-      const orderBy =
-        sort === "oldest" ? { createdAt: "asc" } : { createdAt: "desc" };
-      return prisma.category.findMany({
-        where: {
-          name: {
-            contains: query,
-            mode: "insensitive",
+export const getCategoriesCached = withAdminAuth(
+  async ({ query = "", sort = "newest", skip = 0, take = 10 }) => {
+    return unstable_cache(
+      async () => {
+        const orderBy =
+          sort === "oldest" ? { createdAt: "asc" } : { createdAt: "desc" };
+        return prisma.category.findMany({
+          where: {
+            name: {
+              contains: query,
+              mode: "insensitive",
+            },
           },
-        },
-        orderBy,
-        skip,
-        take,
-      });
-    },
-    ["categories", query, sort, skip, take],
-    { revalidate: 60, tags: ["categories"] }
-  )();
-}
+          orderBy,
+          skip,
+          take,
+        });
+      },
+      ["categories", query, sort, skip, take],
+      { revalidate: 60, tags: ["categories"] }
+    )();
+  }
+);
 
-export async function getCategoryCountCached({ query = "" }) {
+export const getCategoryCountCached = withAdminAuth(async ({ query = "" }) => {
   return unstable_cache(
     async () => {
       return prisma.category.count({
@@ -43,9 +41,9 @@ export async function getCategoryCountCached({ query = "" }) {
     ["category-count", query],
     { revalidate: 3600, tags: ["categories"] }
   )();
-}
+});
 
-export async function getAllCategoriesCached() {
+export const getAllCategoriesCached = withAdminAuth(async () => {
   return unstable_cache(
     async () => {
       return prisma.category.findMany();
@@ -53,4 +51,4 @@ export async function getAllCategoriesCached() {
     ["all-categories"],
     { revalidate: 3600, tags: ["categories"] }
   )();
-}
+});
