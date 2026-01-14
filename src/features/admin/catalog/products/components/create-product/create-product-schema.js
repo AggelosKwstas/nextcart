@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const CreateProductSchema = z.object({
   title: z.string().min(2, "Title is too short"),
+  slug: z.string().min(2, "Slug is required"),
   description: z.string().optional(),
   price: z.coerce.number().min(0.01, "Price must be greater than 0"),
   brandId: z.string().min(1, "Brand is required"),

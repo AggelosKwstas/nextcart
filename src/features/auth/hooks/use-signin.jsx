@@ -18,7 +18,7 @@ export function useSignIn() {
       const user = session?.user;
 
       const redirectTo =
-        user?.role === "admin" ? "/admin/dashboard" : "/client/dashboard";
+        user?.role === "admin" ? "/admin/dashboard" : "/client/catalog";
 
       toast.success("Signin successful");
       router.push(redirectTo);

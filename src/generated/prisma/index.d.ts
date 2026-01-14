@@ -8303,6 +8303,7 @@ export namespace Prisma {
   export type ProductMinAggregateOutputType = {
     id: string | null
     title: string | null
+    slug: string | null
     description: string | null
     brandId: string | null
     categoryId: string | null
@@ -8317,6 +8318,7 @@ export namespace Prisma {
   export type ProductMaxAggregateOutputType = {
     id: string | null
     title: string | null
+    slug: string | null
     description: string | null
     brandId: string | null
     categoryId: string | null
@@ -8331,6 +8333,7 @@ export namespace Prisma {
   export type ProductCountAggregateOutputType = {
     id: number
     title: number
+    slug: number
     description: number
     brandId: number
     categoryId: number
@@ -8356,6 +8359,7 @@ export namespace Prisma {
   export type ProductMinAggregateInputType = {
     id?: true
     title?: true
+    slug?: true
     description?: true
     brandId?: true
     categoryId?: true
@@ -8370,6 +8374,7 @@ export namespace Prisma {
   export type ProductMaxAggregateInputType = {
     id?: true
     title?: true
+    slug?: true
     description?: true
     brandId?: true
     categoryId?: true
@@ -8384,6 +8389,7 @@ export namespace Prisma {
   export type ProductCountAggregateInputType = {
     id?: true
     title?: true
+    slug?: true
     description?: true
     brandId?: true
     categoryId?: true
@@ -8486,6 +8492,7 @@ export namespace Prisma {
   export type ProductGroupByOutputType = {
     id: string
     title: string
+    slug: string | null
     description: string | null
     brandId: string
     categoryId: string
@@ -8520,6 +8527,7 @@ export namespace Prisma {
   export type ProductSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
+    slug?: boolean
     description?: boolean
     brandId?: boolean
     categoryId?: boolean
@@ -8539,6 +8547,7 @@ export namespace Prisma {
   export type ProductSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
+    slug?: boolean
     description?: boolean
     brandId?: boolean
     categoryId?: boolean
@@ -8556,6 +8565,7 @@ export namespace Prisma {
   export type ProductSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
+    slug?: boolean
     description?: boolean
     brandId?: boolean
     categoryId?: boolean
@@ -8573,6 +8583,7 @@ export namespace Prisma {
   export type ProductSelectScalar = {
     id?: boolean
     title?: boolean
+    slug?: boolean
     description?: boolean
     brandId?: boolean
     categoryId?: boolean
@@ -8585,7 +8596,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "description" | "brandId" | "categoryId" | "gender" | "color" | "price" | "images" | "isArchived" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "slug" | "description" | "brandId" | "categoryId" | "gender" | "color" | "price" | "images" | "isArchived" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
   export type ProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     brand?: boolean | BrandDefaultArgs<ExtArgs>
     category?: boolean | CategoryDefaultArgs<ExtArgs>
@@ -8611,6 +8622,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       title: string
+      slug: string | null
       description: string | null
       brandId: string
       categoryId: string
@@ -9049,6 +9061,7 @@ export namespace Prisma {
   interface ProductFieldRefs {
     readonly id: FieldRef<"Product", 'String'>
     readonly title: FieldRef<"Product", 'String'>
+    readonly slug: FieldRef<"Product", 'String'>
     readonly description: FieldRef<"Product", 'String'>
     readonly brandId: FieldRef<"Product", 'String'>
     readonly categoryId: FieldRef<"Product", 'String'>
@@ -10688,6 +10701,7 @@ export namespace Prisma {
   export const ProductScalarFieldEnum: {
     id: 'id',
     title: 'title',
+    slug: 'slug',
     description: 'description',
     brandId: 'brandId',
     categoryId: 'categoryId',
@@ -11247,6 +11261,7 @@ export namespace Prisma {
     NOT?: ProductWhereInput | ProductWhereInput[]
     id?: StringFilter<"Product"> | string
     title?: StringFilter<"Product"> | string
+    slug?: StringNullableFilter<"Product"> | string | null
     description?: StringNullableFilter<"Product"> | string | null
     brandId?: StringFilter<"Product"> | string
     categoryId?: StringFilter<"Product"> | string
@@ -11265,6 +11280,7 @@ export namespace Prisma {
   export type ProductOrderByWithRelationInput = {
     id?: SortOrder
     title?: SortOrder
+    slug?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
     brandId?: SortOrder
     categoryId?: SortOrder
@@ -11282,6 +11298,7 @@ export namespace Prisma {
 
   export type ProductWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    slug?: string
     AND?: ProductWhereInput | ProductWhereInput[]
     OR?: ProductWhereInput[]
     NOT?: ProductWhereInput | ProductWhereInput[]
@@ -11299,11 +11316,12 @@ export namespace Prisma {
     brand?: XOR<BrandScalarRelationFilter, BrandWhereInput>
     category?: XOR<CategoryScalarRelationFilter, CategoryWhereInput>
     variants?: ProductVariantListRelationFilter
-  }, "id">
+  }, "id" | "slug">
 
   export type ProductOrderByWithAggregationInput = {
     id?: SortOrder
     title?: SortOrder
+    slug?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
     brandId?: SortOrder
     categoryId?: SortOrder
@@ -11327,6 +11345,7 @@ export namespace Prisma {
     NOT?: ProductScalarWhereWithAggregatesInput | ProductScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Product"> | string
     title?: StringWithAggregatesFilter<"Product"> | string
+    slug?: StringNullableWithAggregatesFilter<"Product"> | string | null
     description?: StringNullableWithAggregatesFilter<"Product"> | string | null
     brandId?: StringWithAggregatesFilter<"Product"> | string
     categoryId?: StringWithAggregatesFilter<"Product"> | string
@@ -11865,6 +11884,7 @@ export namespace Prisma {
   export type ProductCreateInput = {
     id?: string
     title: string
+    slug?: string | null
     description?: string | null
     gender: $Enums.Gender
     color: string
@@ -11881,6 +11901,7 @@ export namespace Prisma {
   export type ProductUncheckedCreateInput = {
     id?: string
     title: string
+    slug?: string | null
     description?: string | null
     brandId: string
     categoryId: string
@@ -11897,6 +11918,7 @@ export namespace Prisma {
   export type ProductUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     color?: StringFieldUpdateOperationsInput | string
@@ -11913,6 +11935,7 @@ export namespace Prisma {
   export type ProductUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     brandId?: StringFieldUpdateOperationsInput | string
     categoryId?: StringFieldUpdateOperationsInput | string
@@ -11929,6 +11952,7 @@ export namespace Prisma {
   export type ProductCreateManyInput = {
     id?: string
     title: string
+    slug?: string | null
     description?: string | null
     brandId: string
     categoryId: string
@@ -11944,6 +11968,7 @@ export namespace Prisma {
   export type ProductUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     color?: StringFieldUpdateOperationsInput | string
@@ -11957,6 +11982,7 @@ export namespace Prisma {
   export type ProductUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     brandId?: StringFieldUpdateOperationsInput | string
     categoryId?: StringFieldUpdateOperationsInput | string
@@ -12459,6 +12485,7 @@ export namespace Prisma {
   export type ProductCountOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
+    slug?: SortOrder
     description?: SortOrder
     brandId?: SortOrder
     categoryId?: SortOrder
@@ -12478,6 +12505,7 @@ export namespace Prisma {
   export type ProductMaxOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
+    slug?: SortOrder
     description?: SortOrder
     brandId?: SortOrder
     categoryId?: SortOrder
@@ -12492,6 +12520,7 @@ export namespace Prisma {
   export type ProductMinOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
+    slug?: SortOrder
     description?: SortOrder
     brandId?: SortOrder
     categoryId?: SortOrder
@@ -13462,6 +13491,7 @@ export namespace Prisma {
   export type ProductCreateWithoutBrandInput = {
     id?: string
     title: string
+    slug?: string | null
     description?: string | null
     gender: $Enums.Gender
     color: string
@@ -13477,6 +13507,7 @@ export namespace Prisma {
   export type ProductUncheckedCreateWithoutBrandInput = {
     id?: string
     title: string
+    slug?: string | null
     description?: string | null
     categoryId: string
     gender: $Enums.Gender
@@ -13521,6 +13552,7 @@ export namespace Prisma {
     NOT?: ProductScalarWhereInput | ProductScalarWhereInput[]
     id?: StringFilter<"Product"> | string
     title?: StringFilter<"Product"> | string
+    slug?: StringNullableFilter<"Product"> | string | null
     description?: StringNullableFilter<"Product"> | string | null
     brandId?: StringFilter<"Product"> | string
     categoryId?: StringFilter<"Product"> | string
@@ -13591,6 +13623,7 @@ export namespace Prisma {
   export type ProductCreateWithoutCategoryInput = {
     id?: string
     title: string
+    slug?: string | null
     description?: string | null
     gender: $Enums.Gender
     color: string
@@ -13606,6 +13639,7 @@ export namespace Prisma {
   export type ProductUncheckedCreateWithoutCategoryInput = {
     id?: string
     title: string
+    slug?: string | null
     description?: string | null
     brandId: string
     gender: $Enums.Gender
@@ -13861,6 +13895,7 @@ export namespace Prisma {
   export type ProductCreateWithoutVariantsInput = {
     id?: string
     title: string
+    slug?: string | null
     description?: string | null
     gender: $Enums.Gender
     color: string
@@ -13876,6 +13911,7 @@ export namespace Prisma {
   export type ProductUncheckedCreateWithoutVariantsInput = {
     id?: string
     title: string
+    slug?: string | null
     description?: string | null
     brandId: string
     categoryId: string
@@ -13907,6 +13943,7 @@ export namespace Prisma {
   export type ProductUpdateWithoutVariantsInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     color?: StringFieldUpdateOperationsInput | string
@@ -13922,6 +13959,7 @@ export namespace Prisma {
   export type ProductUncheckedUpdateWithoutVariantsInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     brandId?: StringFieldUpdateOperationsInput | string
     categoryId?: StringFieldUpdateOperationsInput | string
@@ -14037,6 +14075,7 @@ export namespace Prisma {
   export type ProductCreateManyBrandInput = {
     id?: string
     title: string
+    slug?: string | null
     description?: string | null
     categoryId: string
     gender: $Enums.Gender
@@ -14051,6 +14090,7 @@ export namespace Prisma {
   export type ProductUpdateWithoutBrandInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     color?: StringFieldUpdateOperationsInput | string
@@ -14066,6 +14106,7 @@ export namespace Prisma {
   export type ProductUncheckedUpdateWithoutBrandInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     categoryId?: StringFieldUpdateOperationsInput | string
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
@@ -14081,6 +14122,7 @@ export namespace Prisma {
   export type ProductUncheckedUpdateManyWithoutBrandInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     categoryId?: StringFieldUpdateOperationsInput | string
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
@@ -14103,6 +14145,7 @@ export namespace Prisma {
   export type ProductCreateManyCategoryInput = {
     id?: string
     title: string
+    slug?: string | null
     description?: string | null
     brandId: string
     gender: $Enums.Gender
@@ -14145,6 +14188,7 @@ export namespace Prisma {
   export type ProductUpdateWithoutCategoryInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
     color?: StringFieldUpdateOperationsInput | string
@@ -14160,6 +14204,7 @@ export namespace Prisma {
   export type ProductUncheckedUpdateWithoutCategoryInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     brandId?: StringFieldUpdateOperationsInput | string
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
@@ -14175,6 +14220,7 @@ export namespace Prisma {
   export type ProductUncheckedUpdateManyWithoutCategoryInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     brandId?: StringFieldUpdateOperationsInput | string
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender

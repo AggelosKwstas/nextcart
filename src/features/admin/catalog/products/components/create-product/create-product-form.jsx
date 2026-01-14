@@ -22,10 +22,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { slugify } from "@/features/admin/catalog/products/utils";
 
 export default function CreateProductForm({ brands, categories }) {
   const {
     register,
+    setValue,
     control,
     formState: { errors },
   } = useFormContext();
@@ -44,8 +46,31 @@ export default function CreateProductForm({ brands, categories }) {
           <Field>
             <FieldLabel>Product Title</FieldLabel>
             <FieldContent>
-              <Input placeholder="e.g. Nike Air Max" {...register("title")} />
+              <Input
+                placeholder="e.g. Nike Air Max"
+                {...register("title")}
+                onBlur={(e) => {
+                  if (e.target.value) {
+                    setValue("slug", slugify(e.target.value), {
+                      shouldValidate: true,
+                      shouldDirty: true,
+                    });
+                  }
+                }}
+              />
               <FieldError errors={[errors.title]} />
+            </FieldContent>
+          </Field>
+
+          <Field>
+            <FieldLabel>Product Slug</FieldLabel>
+            <FieldContent>
+              <Input
+                placeholder="e.g. nike-air-max"
+                disabled
+                {...register("slug")}
+              />
+              <FieldError errors={[errors.slug]} />
             </FieldContent>
           </Field>
 

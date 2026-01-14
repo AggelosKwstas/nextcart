@@ -4,6 +4,7 @@ import { CreateProductSchema } from "../components/create-product/create-product
 
 const DEFAULT_VALUES = {
   title: "",
+  slug: "",
   description: "",
   price: 0,
   brandId: "",
