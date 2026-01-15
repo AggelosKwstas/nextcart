@@ -10,7 +10,6 @@ const DEFAULT_VALUES = {
   brandId: "",
   categoryId: "",
   gender: "",
-  color: "",
   images: [],
   variants: [{ size: "", stock: 0, sku: "" }],
 };

@@ -1,7 +1,6 @@
 import BrandFilter from "@/features/client/catalog/components/filter-sidebar/brand-filter/brand-filter";
 import SizeFilter from "@/features/client/catalog/components/filter-sidebar/size-filter/size-filter";
 import CategoryFilter from "./category-filter/category-filter";
-import ColorFilter from "./color-filter/color-filter";
 import PriceFilter from "./price-filter/price-filter";
 import { Button } from "@/components/ui/button";
 
@@ -13,7 +12,6 @@ export default function FilterSidebar({ categories }) {
       <BrandFilter />
       <CategoryFilter categories={categories} />
       <SizeFilter />
-      <ColorFilter />
       <PriceFilter />
     </div>
   );

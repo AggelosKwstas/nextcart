@@ -62,8 +62,6 @@ export default function ProductCard({ product }) {
           </h3>
 
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <span>{product.color}</span>
-            <span>•</span>
             <span>{product.gender}</span>
           </div>
 

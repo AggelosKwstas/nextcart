@@ -118,9 +118,6 @@ model Product {
   
   gender     Gender   // e.g. "Men"
   
-  // -- The Single Color --
-  color      String   // e.g. "Gray"
-  
   // -- Pricing --
   price      Float    // e.g. 29.99
   

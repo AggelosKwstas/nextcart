@@ -112,14 +112,6 @@ export default function CreateProductForm({ brands, categories }) {
           </Field>
 
           <Field>
-            <FieldLabel>Color</FieldLabel>
-            <FieldContent>
-              <Input placeholder="Black/White" {...register("color")} />
-              <FieldError errors={[errors.color]} />
-            </FieldContent>
-          </Field>
-
-          <Field>
             <FieldLabel>Category</FieldLabel>
             <FieldContent>
               <Controller

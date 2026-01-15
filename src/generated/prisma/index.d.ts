@@ -8308,7 +8308,6 @@ export namespace Prisma {
     brandId: string | null
     categoryId: string | null
     gender: $Enums.Gender | null
-    color: string | null
     price: number | null
     isArchived: boolean | null
     createdAt: Date | null
@@ -8323,7 +8322,6 @@ export namespace Prisma {
     brandId: string | null
     categoryId: string | null
     gender: $Enums.Gender | null
-    color: string | null
     price: number | null
     isArchived: boolean | null
     createdAt: Date | null
@@ -8338,7 +8336,6 @@ export namespace Prisma {
     brandId: number
     categoryId: number
     gender: number
-    color: number
     price: number
     images: number
     isArchived: number
@@ -8364,7 +8361,6 @@ export namespace Prisma {
     brandId?: true
     categoryId?: true
     gender?: true
-    color?: true
     price?: true
     isArchived?: true
     createdAt?: true
@@ -8379,7 +8375,6 @@ export namespace Prisma {
     brandId?: true
     categoryId?: true
     gender?: true
-    color?: true
     price?: true
     isArchived?: true
     createdAt?: true
@@ -8394,7 +8389,6 @@ export namespace Prisma {
     brandId?: true
     categoryId?: true
     gender?: true
-    color?: true
     price?: true
     images?: true
     isArchived?: true
@@ -8497,7 +8491,6 @@ export namespace Prisma {
     brandId: string
     categoryId: string
     gender: $Enums.Gender
-    color: string
     price: number
     images: string[]
     isArchived: boolean
@@ -8532,7 +8525,6 @@ export namespace Prisma {
     brandId?: boolean
     categoryId?: boolean
     gender?: boolean
-    color?: boolean
     price?: boolean
     images?: boolean
     isArchived?: boolean
@@ -8552,7 +8544,6 @@ export namespace Prisma {
     brandId?: boolean
     categoryId?: boolean
     gender?: boolean
-    color?: boolean
     price?: boolean
     images?: boolean
     isArchived?: boolean
@@ -8570,7 +8561,6 @@ export namespace Prisma {
     brandId?: boolean
     categoryId?: boolean
     gender?: boolean
-    color?: boolean
     price?: boolean
     images?: boolean
     isArchived?: boolean
@@ -8588,7 +8578,6 @@ export namespace Prisma {
     brandId?: boolean
     categoryId?: boolean
     gender?: boolean
-    color?: boolean
     price?: boolean
     images?: boolean
     isArchived?: boolean
@@ -8596,7 +8585,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "slug" | "description" | "brandId" | "categoryId" | "gender" | "color" | "price" | "images" | "isArchived" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+  export type ProductOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "slug" | "description" | "brandId" | "categoryId" | "gender" | "price" | "images" | "isArchived" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
   export type ProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     brand?: boolean | BrandDefaultArgs<ExtArgs>
     category?: boolean | CategoryDefaultArgs<ExtArgs>
@@ -8627,7 +8616,6 @@ export namespace Prisma {
       brandId: string
       categoryId: string
       gender: $Enums.Gender
-      color: string
       price: number
       images: string[]
       isArchived: boolean
@@ -9066,7 +9054,6 @@ export namespace Prisma {
     readonly brandId: FieldRef<"Product", 'String'>
     readonly categoryId: FieldRef<"Product", 'String'>
     readonly gender: FieldRef<"Product", 'Gender'>
-    readonly color: FieldRef<"Product", 'String'>
     readonly price: FieldRef<"Product", 'Float'>
     readonly images: FieldRef<"Product", 'String[]'>
     readonly isArchived: FieldRef<"Product", 'Boolean'>
@@ -10706,7 +10693,6 @@ export namespace Prisma {
     brandId: 'brandId',
     categoryId: 'categoryId',
     gender: 'gender',
-    color: 'color',
     price: 'price',
     images: 'images',
     isArchived: 'isArchived',
@@ -11266,7 +11252,6 @@ export namespace Prisma {
     brandId?: StringFilter<"Product"> | string
     categoryId?: StringFilter<"Product"> | string
     gender?: EnumGenderFilter<"Product"> | $Enums.Gender
-    color?: StringFilter<"Product"> | string
     price?: FloatFilter<"Product"> | number
     images?: StringNullableListFilter<"Product">
     isArchived?: BoolFilter<"Product"> | boolean
@@ -11285,7 +11270,6 @@ export namespace Prisma {
     brandId?: SortOrder
     categoryId?: SortOrder
     gender?: SortOrder
-    color?: SortOrder
     price?: SortOrder
     images?: SortOrder
     isArchived?: SortOrder
@@ -11307,7 +11291,6 @@ export namespace Prisma {
     brandId?: StringFilter<"Product"> | string
     categoryId?: StringFilter<"Product"> | string
     gender?: EnumGenderFilter<"Product"> | $Enums.Gender
-    color?: StringFilter<"Product"> | string
     price?: FloatFilter<"Product"> | number
     images?: StringNullableListFilter<"Product">
     isArchived?: BoolFilter<"Product"> | boolean
@@ -11326,7 +11309,6 @@ export namespace Prisma {
     brandId?: SortOrder
     categoryId?: SortOrder
     gender?: SortOrder
-    color?: SortOrder
     price?: SortOrder
     images?: SortOrder
     isArchived?: SortOrder
@@ -11350,7 +11332,6 @@ export namespace Prisma {
     brandId?: StringWithAggregatesFilter<"Product"> | string
     categoryId?: StringWithAggregatesFilter<"Product"> | string
     gender?: EnumGenderWithAggregatesFilter<"Product"> | $Enums.Gender
-    color?: StringWithAggregatesFilter<"Product"> | string
     price?: FloatWithAggregatesFilter<"Product"> | number
     images?: StringNullableListFilter<"Product">
     isArchived?: BoolWithAggregatesFilter<"Product"> | boolean
@@ -11887,7 +11868,6 @@ export namespace Prisma {
     slug?: string | null
     description?: string | null
     gender: $Enums.Gender
-    color: string
     price: number
     images?: ProductCreateimagesInput | string[]
     isArchived?: boolean
@@ -11906,7 +11886,6 @@ export namespace Prisma {
     brandId: string
     categoryId: string
     gender: $Enums.Gender
-    color: string
     price: number
     images?: ProductCreateimagesInput | string[]
     isArchived?: boolean
@@ -11921,7 +11900,6 @@ export namespace Prisma {
     slug?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-    color?: StringFieldUpdateOperationsInput | string
     price?: FloatFieldUpdateOperationsInput | number
     images?: ProductUpdateimagesInput | string[]
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -11940,7 +11918,6 @@ export namespace Prisma {
     brandId?: StringFieldUpdateOperationsInput | string
     categoryId?: StringFieldUpdateOperationsInput | string
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-    color?: StringFieldUpdateOperationsInput | string
     price?: FloatFieldUpdateOperationsInput | number
     images?: ProductUpdateimagesInput | string[]
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -11957,7 +11934,6 @@ export namespace Prisma {
     brandId: string
     categoryId: string
     gender: $Enums.Gender
-    color: string
     price: number
     images?: ProductCreateimagesInput | string[]
     isArchived?: boolean
@@ -11971,7 +11947,6 @@ export namespace Prisma {
     slug?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-    color?: StringFieldUpdateOperationsInput | string
     price?: FloatFieldUpdateOperationsInput | number
     images?: ProductUpdateimagesInput | string[]
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -11987,7 +11962,6 @@ export namespace Prisma {
     brandId?: StringFieldUpdateOperationsInput | string
     categoryId?: StringFieldUpdateOperationsInput | string
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-    color?: StringFieldUpdateOperationsInput | string
     price?: FloatFieldUpdateOperationsInput | number
     images?: ProductUpdateimagesInput | string[]
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -12490,7 +12464,6 @@ export namespace Prisma {
     brandId?: SortOrder
     categoryId?: SortOrder
     gender?: SortOrder
-    color?: SortOrder
     price?: SortOrder
     images?: SortOrder
     isArchived?: SortOrder
@@ -12510,7 +12483,6 @@ export namespace Prisma {
     brandId?: SortOrder
     categoryId?: SortOrder
     gender?: SortOrder
-    color?: SortOrder
     price?: SortOrder
     isArchived?: SortOrder
     createdAt?: SortOrder
@@ -12525,7 +12497,6 @@ export namespace Prisma {
     brandId?: SortOrder
     categoryId?: SortOrder
     gender?: SortOrder
-    color?: SortOrder
     price?: SortOrder
     isArchived?: SortOrder
     createdAt?: SortOrder
@@ -13494,7 +13465,6 @@ export namespace Prisma {
     slug?: string | null
     description?: string | null
     gender: $Enums.Gender
-    color: string
     price: number
     images?: ProductCreateimagesInput | string[]
     isArchived?: boolean
@@ -13511,7 +13481,6 @@ export namespace Prisma {
     description?: string | null
     categoryId: string
     gender: $Enums.Gender
-    color: string
     price: number
     images?: ProductCreateimagesInput | string[]
     isArchived?: boolean
@@ -13557,7 +13526,6 @@ export namespace Prisma {
     brandId?: StringFilter<"Product"> | string
     categoryId?: StringFilter<"Product"> | string
     gender?: EnumGenderFilter<"Product"> | $Enums.Gender
-    color?: StringFilter<"Product"> | string
     price?: FloatFilter<"Product"> | number
     images?: StringNullableListFilter<"Product">
     isArchived?: BoolFilter<"Product"> | boolean
@@ -13626,7 +13594,6 @@ export namespace Prisma {
     slug?: string | null
     description?: string | null
     gender: $Enums.Gender
-    color: string
     price: number
     images?: ProductCreateimagesInput | string[]
     isArchived?: boolean
@@ -13643,7 +13610,6 @@ export namespace Prisma {
     description?: string | null
     brandId: string
     gender: $Enums.Gender
-    color: string
     price: number
     images?: ProductCreateimagesInput | string[]
     isArchived?: boolean
@@ -13898,7 +13864,6 @@ export namespace Prisma {
     slug?: string | null
     description?: string | null
     gender: $Enums.Gender
-    color: string
     price: number
     images?: ProductCreateimagesInput | string[]
     isArchived?: boolean
@@ -13916,7 +13881,6 @@ export namespace Prisma {
     brandId: string
     categoryId: string
     gender: $Enums.Gender
-    color: string
     price: number
     images?: ProductCreateimagesInput | string[]
     isArchived?: boolean
@@ -13946,7 +13910,6 @@ export namespace Prisma {
     slug?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-    color?: StringFieldUpdateOperationsInput | string
     price?: FloatFieldUpdateOperationsInput | number
     images?: ProductUpdateimagesInput | string[]
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -13964,7 +13927,6 @@ export namespace Prisma {
     brandId?: StringFieldUpdateOperationsInput | string
     categoryId?: StringFieldUpdateOperationsInput | string
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-    color?: StringFieldUpdateOperationsInput | string
     price?: FloatFieldUpdateOperationsInput | number
     images?: ProductUpdateimagesInput | string[]
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -14079,7 +14041,6 @@ export namespace Prisma {
     description?: string | null
     categoryId: string
     gender: $Enums.Gender
-    color: string
     price: number
     images?: ProductCreateimagesInput | string[]
     isArchived?: boolean
@@ -14093,7 +14054,6 @@ export namespace Prisma {
     slug?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-    color?: StringFieldUpdateOperationsInput | string
     price?: FloatFieldUpdateOperationsInput | number
     images?: ProductUpdateimagesInput | string[]
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -14110,7 +14070,6 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     categoryId?: StringFieldUpdateOperationsInput | string
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-    color?: StringFieldUpdateOperationsInput | string
     price?: FloatFieldUpdateOperationsInput | number
     images?: ProductUpdateimagesInput | string[]
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -14126,7 +14085,6 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     categoryId?: StringFieldUpdateOperationsInput | string
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-    color?: StringFieldUpdateOperationsInput | string
     price?: FloatFieldUpdateOperationsInput | number
     images?: ProductUpdateimagesInput | string[]
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -14149,7 +14107,6 @@ export namespace Prisma {
     description?: string | null
     brandId: string
     gender: $Enums.Gender
-    color: string
     price: number
     images?: ProductCreateimagesInput | string[]
     isArchived?: boolean
@@ -14191,7 +14148,6 @@ export namespace Prisma {
     slug?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-    color?: StringFieldUpdateOperationsInput | string
     price?: FloatFieldUpdateOperationsInput | number
     images?: ProductUpdateimagesInput | string[]
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -14208,7 +14164,6 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     brandId?: StringFieldUpdateOperationsInput | string
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-    color?: StringFieldUpdateOperationsInput | string
     price?: FloatFieldUpdateOperationsInput | number
     images?: ProductUpdateimagesInput | string[]
     isArchived?: BoolFieldUpdateOperationsInput | boolean
@@ -14224,7 +14179,6 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     brandId?: StringFieldUpdateOperationsInput | string
     gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-    color?: StringFieldUpdateOperationsInput | string
     price?: FloatFieldUpdateOperationsInput | number
     images?: ProductUpdateimagesInput | string[]
     isArchived?: BoolFieldUpdateOperationsInput | boolean

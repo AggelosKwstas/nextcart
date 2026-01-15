@@ -25,7 +25,71 @@ export async function getClientCategoriesCached() {
   )();
 }
 
-export async function getCategoryWithProducts(slug) {
+function buildCategoryWithProductsWhereClause(params) {
+  const conditions = [];
+
+  const formatFilter = (val) => {
+    if (!val) return [];
+    if (Array.isArray(val)) return val;
+    return val.split(",");
+  };
+
+  if (params.brands) {
+    const brands = formatFilter(params.brands);
+    if (brands.length > 0) {
+      conditions.push({
+        brand: {
+          name: {
+            in: brands,
+            mode: "insensitive",
+          },
+        },
+      });
+    }
+  }
+
+  if (params.categories) {
+    const categories = formatFilter(params.categories);
+    if (categories.length > 0) {
+      conditions.push({
+        category: {
+          name: {
+            in: categories,
+            mode: "insensitive",
+          },
+        },
+      });
+    }
+  }
+
+  if (params.sizes) {
+    const sizes = formatFilter(params.sizes);
+    if (sizes.length > 0) {
+      conditions.push({
+        variants: {
+          some: {
+            size: {
+              in: sizes,
+            },
+          },
+        },
+      });
+    }
+  }
+
+  if (params.minPrice || params.maxPrice) {
+    conditions.push({
+      price: {
+        gte: Number(params.minPrice) || 0,
+        lte: Number(params.maxPrice) || 1000,
+      },
+    });
+  }
+
+  return conditions.length > 0 ? { AND: conditions } : {};
+}
+
+export async function getCategoryWithProducts(slug, searchParams) {
   return unstable_cache(
     async () => {
       const category = await prisma.category.findUnique({
@@ -45,6 +109,7 @@ export async function getCategoryWithProducts(slug) {
               where: {
                 categoryId: { in: childCategoryIds },
                 isArchived: false,
+                ...buildCategoryWithProductsWhereClause(searchParams),
               },
               include: {
                 brand: true,
@@ -59,7 +124,16 @@ export async function getCategoryWithProducts(slug) {
         childProducts,
       };
     },
-    [`category-products-${slug}`],
+    [
+      `category-products`,
+      `slug-${slug}`,
+      `brand-${searchParams.brands || ""}`,
+      `categories-${searchParams.categories || ""}`,
+      `minPrice-${searchParams.minPrice || ""}`,
+      `maxPrice-${searchParams.maxPrice || ""}`,
+      `sizes-${searchParams.sizes || ""}`,
+      `sort-${searchParams.sort || ""}`,
+    ],
     { revalidate: 60, tags: ["client-products", "client-categories"] }
   )();
 }
@@ -71,28 +145,5 @@ export async function getAllFilterBrands() {
     },
     ["client-filter-brands"],
     { revalidate: 3600, tags: ["client-filter-brands"] }
-  )();
-}
-
-export async function getAllFilterColors() {
-  return unstable_cache(
-    async () => {
-      const results = await prisma.product.findMany({
-        distinct: ["color"],
-        select: {
-          color: true,
-        },
-        orderBy: {
-          color: "asc",
-        },
-      });
-
-      return results.map((item) => ({
-        id: item.color,
-        name: item.color,
-      }));
-    },
-    ["client-filter-colors"],
-    { revalidate: 3600, tags: ["client-filter-colors"] }
   )();
 }

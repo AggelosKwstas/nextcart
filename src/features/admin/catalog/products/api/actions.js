@@ -22,7 +22,6 @@ export const createProduct = withAdminAuth(async (data) => {
         brandId: validatedData.data.brandId,
         categoryId: validatedData.data.categoryId,
         gender: validatedData.data.gender,
-        color: validatedData.data.color,
         images: validatedData.data.images.filter((img) => img.trim() !== ""),
         isArchived: false,
         variants: {
@@ -64,7 +63,6 @@ export const updateProduct = withAdminAuth(async (id, data) => {
         brandId: validatedData.data.brandId,
         categoryId: validatedData.data.categoryId,
         gender: validatedData.data.gender,
-        color: validatedData.data.color,
         images: validatedData.data.images.filter((img) => img.trim() !== ""),
         variants: {
           deleteMany: {},

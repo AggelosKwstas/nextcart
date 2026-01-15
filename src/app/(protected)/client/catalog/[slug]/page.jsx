@@ -2,10 +2,15 @@ import { getCategoryWithProducts } from "@/features/client/catalog/api/queries";
 import ProductsGrid from "@/features/client/catalog/components/products-grid";
 import { notFound } from "next/navigation";
 import FilterSidebar from "@/features/client/catalog/components/filter-sidebar/filter-sidebar";
+import { DEFAULT_CLIENT_CATALOG_SEARCH_PARAMS } from "@/features/client/catalog/contant";
 
-export default async function ClientCatalogSlugPage({ params }) {
+export default async function ClientCatalogSlugPage({ params, searchParams }) {
   const { slug } = await params;
-  const category = await getCategoryWithProducts(slug);
+  const FilteredSearchParams = {
+    ...DEFAULT_CLIENT_CATALOG_SEARCH_PARAMS,
+    ...(await searchParams),
+  };
+  const category = await getCategoryWithProducts(slug, FilteredSearchParams);
 
   if (!category) {
     notFound();
@@ -19,7 +24,6 @@ export default async function ClientCatalogSlugPage({ params }) {
           {category.childProducts?.length || 0} products found
         </p>
       </div>
-
       <div className="flex flex-col lg:flex-row gap-6">
         <aside className="lg:sticky lg:top-[110px] lg:self-start w-full lg:w-64 shrink-0 p-4 bg-card rounded-lg border border-border">
           <FilterSidebar categories={category.children} />
