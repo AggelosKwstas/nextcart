@@ -63,3 +63,36 @@ export async function getCategoryWithProducts(slug) {
     { revalidate: 60, tags: ["client-products", "client-categories"] }
   )();
 }
+
+export async function getAllFilterBrands() {
+  return unstable_cache(
+    async () => {
+      return prisma.brand.findMany({ select: { id: true, name: true } });
+    },
+    ["client-filter-brands"],
+    { revalidate: 3600, tags: ["client-filter-brands"] }
+  )();
+}
+
+export async function getAllFilterColors() {
+  return unstable_cache(
+    async () => {
+      const results = await prisma.product.findMany({
+        distinct: ["color"],
+        select: {
+          color: true,
+        },
+        orderBy: {
+          color: "asc",
+        },
+      });
+
+      return results.map((item) => ({
+        id: item.color,
+        name: item.color,
+      }));
+    },
+    ["client-filter-colors"],
+    { revalidate: 3600, tags: ["client-filter-colors"] }
+  )();
+}

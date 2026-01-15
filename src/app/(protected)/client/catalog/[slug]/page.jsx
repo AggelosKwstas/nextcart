@@ -1,6 +1,7 @@
 import { getCategoryWithProducts } from "@/features/client/catalog/api/queries";
 import ProductsGrid from "@/features/client/catalog/components/products-grid";
 import { notFound } from "next/navigation";
+import FilterSidebar from "@/features/client/catalog/components/filter-sidebar/filter-sidebar";
 
 export default async function ClientCatalogSlugPage({ params }) {
   const { slug } = await params;
@@ -9,8 +10,6 @@ export default async function ClientCatalogSlugPage({ params }) {
   if (!category) {
     notFound();
   }
-
-  console.log(category);
 
   return (
     <div className="max-w-6xl mx-auto w-full">
@@ -21,7 +20,14 @@ export default async function ClientCatalogSlugPage({ params }) {
         </p>
       </div>
 
-      <ProductsGrid products={category.childProducts} categorySlug={slug} />
+      <div className="flex flex-col lg:flex-row gap-6">
+        <aside className="lg:sticky lg:top-[110px] lg:self-start w-full lg:w-64 shrink-0 p-4 bg-card rounded-lg border border-border">
+          <FilterSidebar categories={category.children} />
+        </aside>
+        <div className="flex-1 min-w-0">
+          <ProductsGrid products={category.childProducts} />
+        </div>
+      </div>
     </div>
   );
 }

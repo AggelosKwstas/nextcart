@@ -3,8 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
+import { useParams } from "next/navigation";
 
-export default function ProductCard({ product, categorySlug }) {
+export default function ProductCard({ product }) {
+  const { slug } = useParams();
   const mainImage = product.images?.[0] || "https://placehold.co/400x500";
   const totalStock =
     product.variants?.reduce((sum, v) => sum + v.stock, 0) || 0;
@@ -13,7 +15,7 @@ export default function ProductCard({ product, categorySlug }) {
 
   return (
     <Link
-      href={`/client/catalog/${categorySlug}/${product.slug}`}
+      href={`/client/catalog/${slug}/${product.slug}`}
       className="group block h-full"
     >
       <article className="h-full flex flex-col bg-card rounded-xl border border-border overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-primary/30 hover:-translate-y-1">
