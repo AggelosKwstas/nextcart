@@ -89,52 +89,64 @@ function buildCategoryWithProductsWhereClause(params) {
   return conditions.length > 0 ? { AND: conditions } : {};
 }
 
-export async function getCategoryWithProducts(slug, searchParams) {
+export async function getCategoryWithChildren(slug) {
   return unstable_cache(
     async () => {
-      const category = await prisma.category.findUnique({
+      return prisma.category.findUnique({
         where: { slug },
-        include: {
-          children: true,
-        },
+        include: { children: true },
       });
+    },
+    [`category-${slug}`],
+    { revalidate: 3600, tags: ["client-categories"] }
+  )();
+}
 
-      if (!category) return null;
+export async function getFilteredProducts(
+  categoryIds,
+  searchParams,
+  page = 1,
+  limit = 20
+) {
+  const skip = (page - 1) * limit;
 
-      const childCategoryIds = category.children.map((child) => child.id);
-
-      const childProducts =
-        childCategoryIds.length > 0
-          ? await prisma.product.findMany({
-              where: {
-                categoryId: { in: childCategoryIds },
-                isArchived: false,
-                ...buildCategoryWithProductsWhereClause(searchParams),
-              },
-              include: {
-                brand: true,
-                category: true,
-                variants: true,
-              },
-            })
-          : [];
-
-      return {
-        ...category,
-        childProducts,
+  return unstable_cache(
+    async () => {
+      const whereClause = {
+        categoryId: { in: categoryIds },
+        isArchived: false,
+        ...buildCategoryWithProductsWhereClause(searchParams),
       };
+
+      const [products, total] = await Promise.all([
+        prisma.product.findMany({
+          where: whereClause,
+          include: {
+            brand: true,
+            category: true,
+            variants: true,
+          },
+          skip,
+          take: limit,
+        }),
+        prisma.product.count({ where: whereClause }),
+      ]);
+
+      return { products, total };
     },
     [
-      `category-products`,
-      `slug-${slug}`,
+      `products`,
+      `categoryIds-${categoryIds.join(",")}`,
       `brand-${searchParams.brands || ""}`,
       `categories-${searchParams.categories || ""}`,
       `minPrice-${searchParams.minPrice || ""}`,
       `maxPrice-${searchParams.maxPrice || ""}`,
       `sizes-${searchParams.sizes || ""}`,
       `sort-${searchParams.sort || ""}`,
+      `page-${page}`,
+      `limit-${limit}`,
     ],
-    { revalidate: 60, tags: ["client-products", "client-categories"] }
+    { revalidate: 60, tags: ["client-products"] }
   )();
 }
 

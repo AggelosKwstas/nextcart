@@ -118,18 +118,6 @@ const categoriesData = [
 ];
 
 const genders = ["Men", "Women", "Unisex"];
-const colors = [
-  "Black",
-  "White",
-  "Navy",
-  "Gray",
-  "Red",
-  "Blue",
-  "Green",
-  "Beige",
-  "Brown",
-  "Olive",
-];
 const sizes = ["XS", "S", "M", "L", "XL", "XXL"];
 
 // Price ranges by category
@@ -343,15 +331,14 @@ function getPlaceholderImages(brand, category) {
   ];
 }
 
-function generateSKU(brand, category, color, size, index) {
+function generateSKU(brand, category, size, index) {
   const brandCode = brand
     .substring(0, 3)
     .toUpperCase()
     .replace(/[^A-Z]/g, "X");
   const categoryCode = category.substring(0, 3).toUpperCase();
-  const colorCode = color.substring(0, 3).toUpperCase();
   const uniqueNum = String(index).padStart(3, "0");
-  return `${brandCode}-${categoryCode}-${colorCode}-${size}-${uniqueNum}`;
+  return `${brandCode}-${categoryCode}-${size}-${uniqueNum}`;
 }
 
 // ==================== SEED FUNCTION ====================
@@ -419,7 +406,6 @@ async function seed() {
     const brand = createdBrands[brandName];
     const category = createdCategories[template.category];
     const gender = getRandomElement(genders);
-    const color = getRandomElement(colors);
     const productSizes = getRandomSizes();
 
     if (!category) {
@@ -434,7 +420,6 @@ async function seed() {
         brandId: brand.id,
         categoryId: category.id,
         gender,
-        color,
         price: getRandomPrice(template.category),
         images: getPlaceholderImages(brandName, template.category),
         isArchived: Math.random() < 0.1,
@@ -443,7 +428,6 @@ async function seed() {
             sku: generateSKU(
               brandName,
               template.category,
-              color,
               size,
               i * 10 + sizeIdx
             ),
