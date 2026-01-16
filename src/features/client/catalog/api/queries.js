@@ -174,3 +174,20 @@ export async function getAllFilterBrands() {
     { revalidate: 3600, tags: ["client-filter-brands"] }
   )();
 }
+
+export async function getProductBySlug(slug) {
+  return unstable_cache(
+    async () => {
+      return prisma.product.findUnique({
+        where: { slug },
+        include: {
+          brand: true,
+          category: true,
+          variants: true,
+        },
+      });
+    },
+    [`product-${slug}`],
+    { revalidate: 60, tags: ["client-products"] }
+  )();
+}
