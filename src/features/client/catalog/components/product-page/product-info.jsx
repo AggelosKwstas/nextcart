@@ -1,9 +1,9 @@
 import { HeartCheckbox } from "./heart-toggle";
 import { Separator } from "@/components/ui/separator";
 import ProductSizes from "@/features/client/catalog/components/product-page/product-sizes";
-import { QuantityPicker } from "./quantity-picker";
 import { Button } from "@/components/ui/button";
 import ProductDescription from "./product-description";
+import { ShoppingCart } from "lucide-react";
 
 export default function ProductInfo({ product }) {
   return (
@@ -21,8 +21,10 @@ export default function ProductInfo({ product }) {
         </div>
         <Separator />
         <ProductSizes variants={product.variants} />
-        <QuantityPicker />
-        <Button>Add to Cart</Button>
+        <Button className="rounded-full">
+          <ShoppingCart className="mr-2 h-4 w-4" />
+          Add to Cart
+        </Button>
         <ProductDescription description={product.description} />
       </div>
     </div>
