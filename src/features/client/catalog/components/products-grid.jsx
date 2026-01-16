@@ -3,7 +3,7 @@
 import ProductCard from "./product-card";
 import AppEmpty from "@/features/client/catalog/components/app-empty";
 import { Package } from "lucide-react";
-import { useState, useEffect, useCallback, useTransition } from "react";
+import { useState, useEffect, useCallback, useTransition, useRef } from "react";
 import { loadMoreProducts } from "@/features/client/catalog/api/actions";
 import { useInView } from "react-intersection-observer";
 import { Spinner } from "@/components/ui/spinner";
@@ -16,28 +16,35 @@ export default function ProductsGrid({
 }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [products, setProducts] = useState(initialProducts);
-  const { ref, inView } = useInView();
+  const { ref, inView } = useInView({
+    skip: products.length >= totalProducts,
+  });
   const [isPending, startTransition] = useTransition();
+  const isFetching = useRef(false);
 
   const fetchMoreProducts = useCallback(async () => {
+    if (isFetching.current) return;
+    isFetching.current = true;
+
     const nextPage = currentPage + 1;
+
     const fetchedProducts = await loadMoreProducts(
       categoryIds,
       filters,
       nextPage,
       20
     );
-    setProducts((prevProducts) => [...prevProducts, ...fetchedProducts]);
+
+    setProducts((prev) => [...prev, ...fetchedProducts]);
     setCurrentPage(nextPage);
+    isFetching.current = false;
   }, [currentPage, categoryIds, filters]);
 
   useEffect(() => {
-    if (inView && totalProducts > products.length && !isPending) {
-      startTransition(() => {
-        fetchMoreProducts();
-      });
+    if (inView && totalProducts > products.length) {
+      startTransition(fetchMoreProducts);
     }
-  }, [inView, fetchMoreProducts, products.length, totalProducts, isPending]);
+  }, [inView, products.length, totalProducts, fetchMoreProducts]);
 
   if (!products || products.length === 0) {
     return (

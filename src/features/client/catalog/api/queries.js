@@ -89,6 +89,20 @@ function buildCategoryWithProductsWhereClause(params) {
   return conditions.length > 0 ? { AND: conditions } : {};
 }
 
+function buildCategoryWithProductsOrderByClause(sort) {
+  switch (sort) {
+    case "oldest":
+      return { createdAt: "asc" };
+    case "price_asc":
+      return { price: "asc" };
+    case "price_desc":
+      return { price: "desc" };
+    case "newest":
+    default:
+      return { createdAt: "desc" };
+  }
+}
+
 export async function getCategoryWithChildren(slug) {
   return unstable_cache(
     async () => {
@@ -121,6 +135,7 @@ export async function getFilteredProducts(
       const [products, total] = await Promise.all([
         prisma.product.findMany({
           where: whereClause,
+          orderBy: buildCategoryWithProductsOrderByClause(searchParams.sort),
           include: {
             brand: true,
             category: true,

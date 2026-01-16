@@ -1,11 +1,12 @@
 import {
+  useQueryState,
   useQueryStates,
   parseAsString,
   parseAsArrayOf,
   parseAsInteger,
 } from "nuqs";
 
-const parsers = {
+const filterParsers = {
   brands: parseAsArrayOf(parseAsString).withDefault([]),
   categories: parseAsArrayOf(parseAsString).withDefault([]),
   sizes: parseAsArrayOf(parseAsString).withDefault([]),
@@ -14,9 +15,15 @@ const parsers = {
 };
 
 export function useClientCatalogFilters() {
-  const [filters, setFilters] = useQueryStates(parsers, {
+  const [filters, setFilters] = useQueryStates(filterParsers, {
     shallow: false,
   });
+  const [sort, setSort] = useQueryState(
+    "sort",
+    parseAsString.withDefault("newest").withOptions({
+      shallow: false,
+    })
+  );
 
   const handleFilterChange = (key, value) => {
     setFilters((prev) => {
@@ -38,9 +45,23 @@ export function useClientCatalogFilters() {
     });
   };
 
+  const clearFilters = () => {
+    setFilters({
+      brands: null,
+      categories: null,
+      sizes: null,
+      minPrice: null,
+      maxPrice: null,
+    });
+    setSort(null);
+  };
+
   return {
     filters,
     setFilters,
     handleFilterChange,
+    sort,
+    setSort,
+    clearFilters,
   };
 }
