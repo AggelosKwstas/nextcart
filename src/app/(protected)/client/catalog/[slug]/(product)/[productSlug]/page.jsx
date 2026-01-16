@@ -10,7 +10,7 @@ export default async function ProductPage({ params }) {
   console.log(product);
 
   return (
-    <div className="mx-auto max-w-7xl px-4">
+    <div className="container mx-auto">
       <div className="flex flex-col md:flex-row gap-20">
         <ProductCarousel images={product.images} />
         <ProductInfo product={product} />

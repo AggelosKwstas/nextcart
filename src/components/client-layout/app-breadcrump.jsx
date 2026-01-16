@@ -21,7 +21,7 @@ export default function AppBreadcrumb() {
 
   return (
     !isStart && (
-      <Breadcrumb className="max-w-7xl mx-auto w-full">
+      <Breadcrumb className="container mx-auto">
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink href="/client/catalog">Catalog</BreadcrumbLink>
