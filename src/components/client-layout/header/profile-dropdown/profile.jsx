@@ -24,7 +24,7 @@ export default function Profile() {
           <ProfileDetails user={session?.user} />
         </TabsContent>
         <TabsContent value="orders">
-          <AddressDetails />
+          <AddressDetails userId={session?.user?.id} />
         </TabsContent>
       </Tabs>
       <Button

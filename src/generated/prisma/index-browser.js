@@ -221,6 +221,16 @@ exports.Prisma.CartItemScalarFieldEnum = {
   quantity: 'quantity'
 };
 
+exports.Prisma.AddressScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  postalCode: 'postalCode',
+  street: 'street',
+  streetNumber: 'streetNumber',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -251,7 +261,8 @@ exports.Prisma.ModelName = {
   Product: 'Product',
   ProductVariant: 'ProductVariant',
   Cart: 'Cart',
-  CartItem: 'CartItem'
+  CartItem: 'CartItem',
+  Address: 'Address'
 };
 
 /**

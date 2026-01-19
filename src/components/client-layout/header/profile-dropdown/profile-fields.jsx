@@ -113,6 +113,7 @@ export default function ProfileFields({ user }) {
               Cancel
             </Button>
             <Button
+              type="button"
               className="flex-1"
               disabled={!canSubmit || isPending}
               onClick={handleChangePassword}

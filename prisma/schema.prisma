@@ -21,7 +21,8 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
-  cart          Cart?     
+  cart          Cart?
+  address       Address?
 
   @@unique([email])
   @@map("user")
@@ -184,4 +185,18 @@ model CartItem {
   quantity  Int     @default(1)
 
   @@unique([cartId, variantId])
+}
+
+
+model Address {
+  id        String  @id @default(uuid())
+  userId    String  @unique
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  postalCode String
+  street     String
+  streetNumber String
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
