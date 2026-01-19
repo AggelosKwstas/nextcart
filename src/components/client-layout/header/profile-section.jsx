@@ -1,17 +1,7 @@
 "use client";
 
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from "@/components/ui/drawer";
+import { LogOut, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ShoppingCart, LogOut, User, X } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -22,8 +12,9 @@ import {
 import { useSession } from "@/lib/auth-client";
 import { useSignOut } from "@/hooks/use-sign-out";
 import { BackdropLoader } from "@/components/BackdropLoader";
+import CartDrawer from "./cart-drawer";
 
-export default function ProfileSection() {
+export default function ProfileSection({ cartItemsCount, userId }) {
   const { data: session } = useSession();
   const { isPending, handleLogout } = useSignOut();
 
@@ -31,52 +22,7 @@ export default function ProfileSection() {
     <>
       {isPending && <BackdropLoader />}
       <div className="flex items-center gap-3">
-        <Drawer direction="right">
-          <DrawerTrigger asChild>
-            <Button variant="outline">
-              <div className="flex items-center gap-2">
-                <ShoppingCart className="h-4 w-4" />
-                <span className="text-sm">0</span>
-              </div>
-            </Button>
-          </DrawerTrigger>
-          <DrawerContent>
-            <DrawerHeader className="border-b">
-              <div className="flex items-center justify-between">
-                <DrawerTitle>Shopping Cart</DrawerTitle>
-                <DrawerClose asChild>
-                  <Button variant="ghost" size="icon">
-                    <X className="h-4 w-4" />
-                  </Button>
-                </DrawerClose>
-              </div>
-              <DrawerDescription>
-                Review your items before checkout
-              </DrawerDescription>
-            </DrawerHeader>
-
-            <div className="flex-1 overflow-y-auto p-4">
-              <div className="flex flex-col items-center justify-center h-full text-center py-12">
-                <ShoppingCart className="h-12 w-12 text-muted-foreground mb-4" />
-                <p className="text-muted-foreground">Your cart is empty</p>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Add items to get started
-                </p>
-              </div>
-            </div>
-
-            <DrawerFooter className="border-t">
-              <Button className="w-full" disabled>
-                Checkout
-              </Button>
-              <DrawerClose asChild>
-                <Button variant="outline" className="w-full">
-                  Continue Shopping
-                </Button>
-              </DrawerClose>
-            </DrawerFooter>
-          </DrawerContent>
-        </Drawer>
+        <CartDrawer cartItemsCount={cartItemsCount} userId={userId} />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="relative h-10 w-10 rounded-full">

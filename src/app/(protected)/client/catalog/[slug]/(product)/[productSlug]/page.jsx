@@ -6,9 +6,6 @@ export default async function ProductPage({ params }) {
   const { slug, productSlug } = await params;
   const product = await getProductBySlug(productSlug);
 
-  console.log("debugging product");
-  console.log(product);
-
   return (
     <div className="container mx-auto">
       <div className="flex flex-col md:flex-row gap-20">
