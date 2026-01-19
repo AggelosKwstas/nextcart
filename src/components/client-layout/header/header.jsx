@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Search from "@/components/client-layout/header/search";
-import ProfileSection from "@/components/client-layout/header/profile-section";
+import HeaderActions from "@/components/client-layout/header/header-actions";
 import { getCartItemsCount } from "@/features/client/cart/api/queries";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
@@ -22,7 +22,7 @@ export default async function Header() {
           <div className="hidden lg:block">
             <Search />
           </div>
-          <ProfileSection
+          <HeaderActions
             cartItemsCount={cartItemsCount}
             userId={session?.user?.id}
           />
