@@ -35,7 +35,7 @@ export default function CartDrawer({ cartItemsCount, userId }) {
 
   const removeLocalCartItem = (variantId) => {
     setCartItems((prev) =>
-      prev.filter((item) => item.variant.id !== variantId),
+      prev.filter((item) => item.variant.id !== variantId)
     );
   };
 

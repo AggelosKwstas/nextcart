@@ -20,7 +20,7 @@ export default function ProductInfo({ product }) {
 
   const handleAddToCart = async () => {
     const selectedVariant = product.variants.find(
-      (variant) => variant.size === selectedSize,
+      (variant) => variant.size === selectedSize
     );
 
     startTransition(async () => {

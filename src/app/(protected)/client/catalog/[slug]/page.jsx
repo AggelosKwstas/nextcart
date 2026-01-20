@@ -20,7 +20,7 @@ export default async function ClientCatalogSlugPage({ params, searchParams }) {
   const childCategoryIds = category.children.map((c) => c.id);
   const { products, total } = await getFilteredProducts(
     childCategoryIds,
-    filters,
+    filters
   );
 
   return (

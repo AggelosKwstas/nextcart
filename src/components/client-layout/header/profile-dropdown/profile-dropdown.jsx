@@ -1,6 +1,7 @@
 "use client";
 
-import { LogOut, User, Package, Heart } from "lucide-react";
+import Link from "next/link";
+import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import {
@@ -12,8 +13,7 @@ import {
 import { useSession } from "@/lib/auth-client";
 import { useSignOut } from "@/hooks/use-sign-out";
 import { BackdropLoader } from "@/components/BackdropLoader";
-import AppModal from "@/components/app-modal";
-import Profile from "@/components/client-layout/header/profile-dropdown/profile";
+import { ACCOUNT_LINKS } from "@/features/client/catalog/contant";
 
 export default function ProfileDropdown() {
   const { data: session } = useSession();
@@ -38,35 +38,17 @@ export default function ProfileDropdown() {
         </DropdownMenuTrigger>
 
         <DropdownMenuContent>
-          <DropdownMenuItem asChild>
-            <AppModal
-              hideActionButtons={true}
-              trigger={
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="w-full justify-start"
-                >
-                  <User className="mr-2 h-4 w-4" />
-                  <span>Profile</span>
-                </Button>
-              }
-            >
-              <Profile />
-            </AppModal>
-          </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Button variant="ghost" size="sm" className="w-full justify-start">
-              <Package className="mr-2 h-4 w-4" />
-              <span>Orders</span>
-            </Button>
-          </DropdownMenuItem>
-          <DropdownMenuItem asChild>
-            <Button variant="ghost" size="sm" className="w-full justify-start">
-              <Heart className="mr-2 h-4 w-4" />
-              <span>Favourites</span>
-            </Button>
-          </DropdownMenuItem>
+          {ACCOUNT_LINKS.map((link) => (
+            <DropdownMenuItem key={link.href} asChild>
+              <Link
+                href={link.href}
+                className="flex items-center w-full px-2 py-1.5 text-sm cursor-pointer"
+              >
+                <link.icon className="mr-2 h-4 w-4" />
+                <span>{link.label}</span>
+              </Link>
+            </DropdownMenuItem>
+          ))}
           <DropdownMenuItem asChild>
             <Button
               variant="ghost"
@@ -75,7 +57,7 @@ export default function ProfileDropdown() {
               onClick={handleLogout}
             >
               <LogOut className="mr-2 h-4 w-4" />
-              <span>Sign out</span>
+              <span>Logout</span>
             </Button>
           </DropdownMenuItem>
         </DropdownMenuContent>
