@@ -68,6 +68,11 @@ export type CartItem = $Result.DefaultSelection<Prisma.$CartItemPayload>
  * 
  */
 export type Address = $Result.DefaultSelection<Prisma.$AddressPayload>
+/**
+ * Model Favourite
+ * 
+ */
+export type Favourite = $Result.DefaultSelection<Prisma.$FavouritePayload>
 
 /**
  * Enums
@@ -313,6 +318,16 @@ export class PrismaClient<
     * ```
     */
   get address(): Prisma.AddressDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.favourite`: Exposes CRUD operations for the **Favourite** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Favourites
+    * const favourites = await prisma.favourite.findMany()
+    * ```
+    */
+  get favourite(): Prisma.FavouriteDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -757,7 +772,8 @@ export namespace Prisma {
     ProductVariant: 'ProductVariant',
     Cart: 'Cart',
     CartItem: 'CartItem',
-    Address: 'Address'
+    Address: 'Address',
+    Favourite: 'Favourite'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -773,7 +789,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "account" | "verification" | "brand" | "category" | "product" | "productVariant" | "cart" | "cartItem" | "address"
+      modelProps: "user" | "session" | "account" | "verification" | "brand" | "category" | "product" | "productVariant" | "cart" | "cartItem" | "address" | "favourite"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1591,6 +1607,80 @@ export namespace Prisma {
           }
         }
       }
+      Favourite: {
+        payload: Prisma.$FavouritePayload<ExtArgs>
+        fields: Prisma.FavouriteFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.FavouriteFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FavouritePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.FavouriteFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FavouritePayload>
+          }
+          findFirst: {
+            args: Prisma.FavouriteFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FavouritePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.FavouriteFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FavouritePayload>
+          }
+          findMany: {
+            args: Prisma.FavouriteFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FavouritePayload>[]
+          }
+          create: {
+            args: Prisma.FavouriteCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FavouritePayload>
+          }
+          createMany: {
+            args: Prisma.FavouriteCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.FavouriteCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FavouritePayload>[]
+          }
+          delete: {
+            args: Prisma.FavouriteDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FavouritePayload>
+          }
+          update: {
+            args: Prisma.FavouriteUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FavouritePayload>
+          }
+          deleteMany: {
+            args: Prisma.FavouriteDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.FavouriteUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.FavouriteUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FavouritePayload>[]
+          }
+          upsert: {
+            args: Prisma.FavouriteUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FavouritePayload>
+          }
+          aggregate: {
+            args: Prisma.FavouriteAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateFavourite>
+          }
+          groupBy: {
+            args: Prisma.FavouriteGroupByArgs<ExtArgs>
+            result: $Utils.Optional<FavouriteGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.FavouriteCountArgs<ExtArgs>
+            result: $Utils.Optional<FavouriteCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1710,6 +1800,7 @@ export namespace Prisma {
     cart?: CartOmit
     cartItem?: CartItemOmit
     address?: AddressOmit
+    favourite?: FavouriteOmit
   }
 
   /* Types for Logging */
@@ -1792,11 +1883,13 @@ export namespace Prisma {
   export type UserCountOutputType = {
     sessions: number
     accounts: number
+    favourites: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     sessions?: boolean | UserCountOutputTypeCountSessionsArgs
     accounts?: boolean | UserCountOutputTypeCountAccountsArgs
+    favourites?: boolean | UserCountOutputTypeCountFavouritesArgs
   }
 
   // Custom InputTypes
@@ -1822,6 +1915,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountAccountsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AccountWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountFavouritesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FavouriteWhereInput
   }
 
 
@@ -1902,10 +2002,12 @@ export namespace Prisma {
 
   export type ProductCountOutputType = {
     variants: number
+    favourites: number
   }
 
   export type ProductCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     variants?: boolean | ProductCountOutputTypeCountVariantsArgs
+    favourites?: boolean | ProductCountOutputTypeCountFavouritesArgs
   }
 
   // Custom InputTypes
@@ -1924,6 +2026,13 @@ export namespace Prisma {
    */
   export type ProductCountOutputTypeCountVariantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ProductVariantWhereInput
+  }
+
+  /**
+   * ProductCountOutputType without action
+   */
+  export type ProductCountOutputTypeCountFavouritesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FavouriteWhereInput
   }
 
 
@@ -2185,6 +2294,7 @@ export namespace Prisma {
     accounts?: boolean | User$accountsArgs<ExtArgs>
     cart?: boolean | User$cartArgs<ExtArgs>
     address?: boolean | User$addressArgs<ExtArgs>
+    favourites?: boolean | User$favouritesArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -2227,6 +2337,7 @@ export namespace Prisma {
     accounts?: boolean | User$accountsArgs<ExtArgs>
     cart?: boolean | User$cartArgs<ExtArgs>
     address?: boolean | User$addressArgs<ExtArgs>
+    favourites?: boolean | User$favouritesArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -2239,6 +2350,7 @@ export namespace Prisma {
       accounts: Prisma.$AccountPayload<ExtArgs>[]
       cart: Prisma.$CartPayload<ExtArgs> | null
       address: Prisma.$AddressPayload<ExtArgs> | null
+      favourites: Prisma.$FavouritePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -2647,6 +2759,7 @@ export namespace Prisma {
     accounts<T extends User$accountsArgs<ExtArgs> = {}>(args?: Subset<T, User$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     cart<T extends User$cartArgs<ExtArgs> = {}>(args?: Subset<T, User$cartArgs<ExtArgs>>): Prisma__CartClient<$Result.GetResult<Prisma.$CartPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     address<T extends User$addressArgs<ExtArgs> = {}>(args?: Subset<T, User$addressArgs<ExtArgs>>): Prisma__AddressClient<$Result.GetResult<Prisma.$AddressPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    favourites<T extends User$favouritesArgs<ExtArgs> = {}>(args?: Subset<T, User$favouritesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FavouritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3155,6 +3268,30 @@ export namespace Prisma {
      */
     include?: AddressInclude<ExtArgs> | null
     where?: AddressWhereInput
+  }
+
+  /**
+   * User.favourites
+   */
+  export type User$favouritesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Favourite
+     */
+    select?: FavouriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Favourite
+     */
+    omit?: FavouriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FavouriteInclude<ExtArgs> | null
+    where?: FavouriteWhereInput
+    orderBy?: FavouriteOrderByWithRelationInput | FavouriteOrderByWithRelationInput[]
+    cursor?: FavouriteWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FavouriteScalarFieldEnum | FavouriteScalarFieldEnum[]
   }
 
   /**
@@ -8914,6 +9051,7 @@ export namespace Prisma {
     brand?: boolean | BrandDefaultArgs<ExtArgs>
     category?: boolean | CategoryDefaultArgs<ExtArgs>
     variants?: boolean | Product$variantsArgs<ExtArgs>
+    favourites?: boolean | Product$favouritesArgs<ExtArgs>
     _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["product"]>
 
@@ -8971,6 +9109,7 @@ export namespace Prisma {
     brand?: boolean | BrandDefaultArgs<ExtArgs>
     category?: boolean | CategoryDefaultArgs<ExtArgs>
     variants?: boolean | Product$variantsArgs<ExtArgs>
+    favourites?: boolean | Product$favouritesArgs<ExtArgs>
     _count?: boolean | ProductCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ProductIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8988,6 +9127,7 @@ export namespace Prisma {
       brand: Prisma.$BrandPayload<ExtArgs>
       category: Prisma.$CategoryPayload<ExtArgs>
       variants: Prisma.$ProductVariantPayload<ExtArgs>[]
+      favourites: Prisma.$FavouritePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -9399,6 +9539,7 @@ export namespace Prisma {
     brand<T extends BrandDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BrandDefaultArgs<ExtArgs>>): Prisma__BrandClient<$Result.GetResult<Prisma.$BrandPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     category<T extends CategoryDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CategoryDefaultArgs<ExtArgs>>): Prisma__CategoryClient<$Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     variants<T extends Product$variantsArgs<ExtArgs> = {}>(args?: Subset<T, Product$variantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductVariantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    favourites<T extends Product$favouritesArgs<ExtArgs> = {}>(args?: Subset<T, Product$favouritesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FavouritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9857,6 +9998,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ProductVariantScalarFieldEnum | ProductVariantScalarFieldEnum[]
+  }
+
+  /**
+   * Product.favourites
+   */
+  export type Product$favouritesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Favourite
+     */
+    select?: FavouriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Favourite
+     */
+    omit?: FavouriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FavouriteInclude<ExtArgs> | null
+    where?: FavouriteWhereInput
+    orderBy?: FavouriteOrderByWithRelationInput | FavouriteOrderByWithRelationInput[]
+    cursor?: FavouriteWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FavouriteScalarFieldEnum | FavouriteScalarFieldEnum[]
   }
 
   /**
@@ -14247,6 +14412,1072 @@ export namespace Prisma {
 
 
   /**
+   * Model Favourite
+   */
+
+  export type AggregateFavourite = {
+    _count: FavouriteCountAggregateOutputType | null
+    _min: FavouriteMinAggregateOutputType | null
+    _max: FavouriteMaxAggregateOutputType | null
+  }
+
+  export type FavouriteMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    productId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type FavouriteMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    productId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type FavouriteCountAggregateOutputType = {
+    id: number
+    userId: number
+    productId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type FavouriteMinAggregateInputType = {
+    id?: true
+    userId?: true
+    productId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type FavouriteMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    productId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type FavouriteCountAggregateInputType = {
+    id?: true
+    userId?: true
+    productId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type FavouriteAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Favourite to aggregate.
+     */
+    where?: FavouriteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Favourites to fetch.
+     */
+    orderBy?: FavouriteOrderByWithRelationInput | FavouriteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: FavouriteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Favourites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Favourites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Favourites
+    **/
+    _count?: true | FavouriteCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: FavouriteMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: FavouriteMaxAggregateInputType
+  }
+
+  export type GetFavouriteAggregateType<T extends FavouriteAggregateArgs> = {
+        [P in keyof T & keyof AggregateFavourite]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateFavourite[P]>
+      : GetScalarType<T[P], AggregateFavourite[P]>
+  }
+
+
+
+
+  export type FavouriteGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FavouriteWhereInput
+    orderBy?: FavouriteOrderByWithAggregationInput | FavouriteOrderByWithAggregationInput[]
+    by: FavouriteScalarFieldEnum[] | FavouriteScalarFieldEnum
+    having?: FavouriteScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: FavouriteCountAggregateInputType | true
+    _min?: FavouriteMinAggregateInputType
+    _max?: FavouriteMaxAggregateInputType
+  }
+
+  export type FavouriteGroupByOutputType = {
+    id: string
+    userId: string
+    productId: string
+    createdAt: Date
+    updatedAt: Date
+    _count: FavouriteCountAggregateOutputType | null
+    _min: FavouriteMinAggregateOutputType | null
+    _max: FavouriteMaxAggregateOutputType | null
+  }
+
+  type GetFavouriteGroupByPayload<T extends FavouriteGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<FavouriteGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof FavouriteGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], FavouriteGroupByOutputType[P]>
+            : GetScalarType<T[P], FavouriteGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type FavouriteSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    productId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["favourite"]>
+
+  export type FavouriteSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    productId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["favourite"]>
+
+  export type FavouriteSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    productId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["favourite"]>
+
+  export type FavouriteSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    productId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type FavouriteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "productId" | "createdAt" | "updatedAt", ExtArgs["result"]["favourite"]>
+  export type FavouriteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }
+  export type FavouriteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }
+  export type FavouriteIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    product?: boolean | ProductDefaultArgs<ExtArgs>
+  }
+
+  export type $FavouritePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Favourite"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      product: Prisma.$ProductPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      productId: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["favourite"]>
+    composites: {}
+  }
+
+  type FavouriteGetPayload<S extends boolean | null | undefined | FavouriteDefaultArgs> = $Result.GetResult<Prisma.$FavouritePayload, S>
+
+  type FavouriteCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<FavouriteFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: FavouriteCountAggregateInputType | true
+    }
+
+  export interface FavouriteDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Favourite'], meta: { name: 'Favourite' } }
+    /**
+     * Find zero or one Favourite that matches the filter.
+     * @param {FavouriteFindUniqueArgs} args - Arguments to find a Favourite
+     * @example
+     * // Get one Favourite
+     * const favourite = await prisma.favourite.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends FavouriteFindUniqueArgs>(args: SelectSubset<T, FavouriteFindUniqueArgs<ExtArgs>>): Prisma__FavouriteClient<$Result.GetResult<Prisma.$FavouritePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Favourite that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {FavouriteFindUniqueOrThrowArgs} args - Arguments to find a Favourite
+     * @example
+     * // Get one Favourite
+     * const favourite = await prisma.favourite.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends FavouriteFindUniqueOrThrowArgs>(args: SelectSubset<T, FavouriteFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FavouriteClient<$Result.GetResult<Prisma.$FavouritePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Favourite that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FavouriteFindFirstArgs} args - Arguments to find a Favourite
+     * @example
+     * // Get one Favourite
+     * const favourite = await prisma.favourite.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends FavouriteFindFirstArgs>(args?: SelectSubset<T, FavouriteFindFirstArgs<ExtArgs>>): Prisma__FavouriteClient<$Result.GetResult<Prisma.$FavouritePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Favourite that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FavouriteFindFirstOrThrowArgs} args - Arguments to find a Favourite
+     * @example
+     * // Get one Favourite
+     * const favourite = await prisma.favourite.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends FavouriteFindFirstOrThrowArgs>(args?: SelectSubset<T, FavouriteFindFirstOrThrowArgs<ExtArgs>>): Prisma__FavouriteClient<$Result.GetResult<Prisma.$FavouritePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Favourites that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FavouriteFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Favourites
+     * const favourites = await prisma.favourite.findMany()
+     * 
+     * // Get first 10 Favourites
+     * const favourites = await prisma.favourite.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const favouriteWithIdOnly = await prisma.favourite.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends FavouriteFindManyArgs>(args?: SelectSubset<T, FavouriteFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FavouritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Favourite.
+     * @param {FavouriteCreateArgs} args - Arguments to create a Favourite.
+     * @example
+     * // Create one Favourite
+     * const Favourite = await prisma.favourite.create({
+     *   data: {
+     *     // ... data to create a Favourite
+     *   }
+     * })
+     * 
+     */
+    create<T extends FavouriteCreateArgs>(args: SelectSubset<T, FavouriteCreateArgs<ExtArgs>>): Prisma__FavouriteClient<$Result.GetResult<Prisma.$FavouritePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Favourites.
+     * @param {FavouriteCreateManyArgs} args - Arguments to create many Favourites.
+     * @example
+     * // Create many Favourites
+     * const favourite = await prisma.favourite.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends FavouriteCreateManyArgs>(args?: SelectSubset<T, FavouriteCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Favourites and returns the data saved in the database.
+     * @param {FavouriteCreateManyAndReturnArgs} args - Arguments to create many Favourites.
+     * @example
+     * // Create many Favourites
+     * const favourite = await prisma.favourite.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Favourites and only return the `id`
+     * const favouriteWithIdOnly = await prisma.favourite.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends FavouriteCreateManyAndReturnArgs>(args?: SelectSubset<T, FavouriteCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FavouritePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Favourite.
+     * @param {FavouriteDeleteArgs} args - Arguments to delete one Favourite.
+     * @example
+     * // Delete one Favourite
+     * const Favourite = await prisma.favourite.delete({
+     *   where: {
+     *     // ... filter to delete one Favourite
+     *   }
+     * })
+     * 
+     */
+    delete<T extends FavouriteDeleteArgs>(args: SelectSubset<T, FavouriteDeleteArgs<ExtArgs>>): Prisma__FavouriteClient<$Result.GetResult<Prisma.$FavouritePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Favourite.
+     * @param {FavouriteUpdateArgs} args - Arguments to update one Favourite.
+     * @example
+     * // Update one Favourite
+     * const favourite = await prisma.favourite.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends FavouriteUpdateArgs>(args: SelectSubset<T, FavouriteUpdateArgs<ExtArgs>>): Prisma__FavouriteClient<$Result.GetResult<Prisma.$FavouritePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Favourites.
+     * @param {FavouriteDeleteManyArgs} args - Arguments to filter Favourites to delete.
+     * @example
+     * // Delete a few Favourites
+     * const { count } = await prisma.favourite.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends FavouriteDeleteManyArgs>(args?: SelectSubset<T, FavouriteDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Favourites.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FavouriteUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Favourites
+     * const favourite = await prisma.favourite.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends FavouriteUpdateManyArgs>(args: SelectSubset<T, FavouriteUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Favourites and returns the data updated in the database.
+     * @param {FavouriteUpdateManyAndReturnArgs} args - Arguments to update many Favourites.
+     * @example
+     * // Update many Favourites
+     * const favourite = await prisma.favourite.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Favourites and only return the `id`
+     * const favouriteWithIdOnly = await prisma.favourite.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends FavouriteUpdateManyAndReturnArgs>(args: SelectSubset<T, FavouriteUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FavouritePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Favourite.
+     * @param {FavouriteUpsertArgs} args - Arguments to update or create a Favourite.
+     * @example
+     * // Update or create a Favourite
+     * const favourite = await prisma.favourite.upsert({
+     *   create: {
+     *     // ... data to create a Favourite
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Favourite we want to update
+     *   }
+     * })
+     */
+    upsert<T extends FavouriteUpsertArgs>(args: SelectSubset<T, FavouriteUpsertArgs<ExtArgs>>): Prisma__FavouriteClient<$Result.GetResult<Prisma.$FavouritePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Favourites.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FavouriteCountArgs} args - Arguments to filter Favourites to count.
+     * @example
+     * // Count the number of Favourites
+     * const count = await prisma.favourite.count({
+     *   where: {
+     *     // ... the filter for the Favourites we want to count
+     *   }
+     * })
+    **/
+    count<T extends FavouriteCountArgs>(
+      args?: Subset<T, FavouriteCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], FavouriteCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Favourite.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FavouriteAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends FavouriteAggregateArgs>(args: Subset<T, FavouriteAggregateArgs>): Prisma.PrismaPromise<GetFavouriteAggregateType<T>>
+
+    /**
+     * Group by Favourite.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FavouriteGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends FavouriteGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: FavouriteGroupByArgs['orderBy'] }
+        : { orderBy?: FavouriteGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, FavouriteGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFavouriteGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Favourite model
+   */
+  readonly fields: FavouriteFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Favourite.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__FavouriteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    product<T extends ProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProductDefaultArgs<ExtArgs>>): Prisma__ProductClient<$Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Favourite model
+   */
+  interface FavouriteFieldRefs {
+    readonly id: FieldRef<"Favourite", 'String'>
+    readonly userId: FieldRef<"Favourite", 'String'>
+    readonly productId: FieldRef<"Favourite", 'String'>
+    readonly createdAt: FieldRef<"Favourite", 'DateTime'>
+    readonly updatedAt: FieldRef<"Favourite", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Favourite findUnique
+   */
+  export type FavouriteFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Favourite
+     */
+    select?: FavouriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Favourite
+     */
+    omit?: FavouriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FavouriteInclude<ExtArgs> | null
+    /**
+     * Filter, which Favourite to fetch.
+     */
+    where: FavouriteWhereUniqueInput
+  }
+
+  /**
+   * Favourite findUniqueOrThrow
+   */
+  export type FavouriteFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Favourite
+     */
+    select?: FavouriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Favourite
+     */
+    omit?: FavouriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FavouriteInclude<ExtArgs> | null
+    /**
+     * Filter, which Favourite to fetch.
+     */
+    where: FavouriteWhereUniqueInput
+  }
+
+  /**
+   * Favourite findFirst
+   */
+  export type FavouriteFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Favourite
+     */
+    select?: FavouriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Favourite
+     */
+    omit?: FavouriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FavouriteInclude<ExtArgs> | null
+    /**
+     * Filter, which Favourite to fetch.
+     */
+    where?: FavouriteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Favourites to fetch.
+     */
+    orderBy?: FavouriteOrderByWithRelationInput | FavouriteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Favourites.
+     */
+    cursor?: FavouriteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Favourites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Favourites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Favourites.
+     */
+    distinct?: FavouriteScalarFieldEnum | FavouriteScalarFieldEnum[]
+  }
+
+  /**
+   * Favourite findFirstOrThrow
+   */
+  export type FavouriteFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Favourite
+     */
+    select?: FavouriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Favourite
+     */
+    omit?: FavouriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FavouriteInclude<ExtArgs> | null
+    /**
+     * Filter, which Favourite to fetch.
+     */
+    where?: FavouriteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Favourites to fetch.
+     */
+    orderBy?: FavouriteOrderByWithRelationInput | FavouriteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Favourites.
+     */
+    cursor?: FavouriteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Favourites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Favourites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Favourites.
+     */
+    distinct?: FavouriteScalarFieldEnum | FavouriteScalarFieldEnum[]
+  }
+
+  /**
+   * Favourite findMany
+   */
+  export type FavouriteFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Favourite
+     */
+    select?: FavouriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Favourite
+     */
+    omit?: FavouriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FavouriteInclude<ExtArgs> | null
+    /**
+     * Filter, which Favourites to fetch.
+     */
+    where?: FavouriteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Favourites to fetch.
+     */
+    orderBy?: FavouriteOrderByWithRelationInput | FavouriteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Favourites.
+     */
+    cursor?: FavouriteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Favourites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Favourites.
+     */
+    skip?: number
+    distinct?: FavouriteScalarFieldEnum | FavouriteScalarFieldEnum[]
+  }
+
+  /**
+   * Favourite create
+   */
+  export type FavouriteCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Favourite
+     */
+    select?: FavouriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Favourite
+     */
+    omit?: FavouriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FavouriteInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Favourite.
+     */
+    data: XOR<FavouriteCreateInput, FavouriteUncheckedCreateInput>
+  }
+
+  /**
+   * Favourite createMany
+   */
+  export type FavouriteCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Favourites.
+     */
+    data: FavouriteCreateManyInput | FavouriteCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Favourite createManyAndReturn
+   */
+  export type FavouriteCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Favourite
+     */
+    select?: FavouriteSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Favourite
+     */
+    omit?: FavouriteOmit<ExtArgs> | null
+    /**
+     * The data used to create many Favourites.
+     */
+    data: FavouriteCreateManyInput | FavouriteCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FavouriteIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Favourite update
+   */
+  export type FavouriteUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Favourite
+     */
+    select?: FavouriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Favourite
+     */
+    omit?: FavouriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FavouriteInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Favourite.
+     */
+    data: XOR<FavouriteUpdateInput, FavouriteUncheckedUpdateInput>
+    /**
+     * Choose, which Favourite to update.
+     */
+    where: FavouriteWhereUniqueInput
+  }
+
+  /**
+   * Favourite updateMany
+   */
+  export type FavouriteUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Favourites.
+     */
+    data: XOR<FavouriteUpdateManyMutationInput, FavouriteUncheckedUpdateManyInput>
+    /**
+     * Filter which Favourites to update
+     */
+    where?: FavouriteWhereInput
+    /**
+     * Limit how many Favourites to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Favourite updateManyAndReturn
+   */
+  export type FavouriteUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Favourite
+     */
+    select?: FavouriteSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Favourite
+     */
+    omit?: FavouriteOmit<ExtArgs> | null
+    /**
+     * The data used to update Favourites.
+     */
+    data: XOR<FavouriteUpdateManyMutationInput, FavouriteUncheckedUpdateManyInput>
+    /**
+     * Filter which Favourites to update
+     */
+    where?: FavouriteWhereInput
+    /**
+     * Limit how many Favourites to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FavouriteIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Favourite upsert
+   */
+  export type FavouriteUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Favourite
+     */
+    select?: FavouriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Favourite
+     */
+    omit?: FavouriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FavouriteInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Favourite to update in case it exists.
+     */
+    where: FavouriteWhereUniqueInput
+    /**
+     * In case the Favourite found by the `where` argument doesn't exist, create a new Favourite with this data.
+     */
+    create: XOR<FavouriteCreateInput, FavouriteUncheckedCreateInput>
+    /**
+     * In case the Favourite was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<FavouriteUpdateInput, FavouriteUncheckedUpdateInput>
+  }
+
+  /**
+   * Favourite delete
+   */
+  export type FavouriteDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Favourite
+     */
+    select?: FavouriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Favourite
+     */
+    omit?: FavouriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FavouriteInclude<ExtArgs> | null
+    /**
+     * Filter which Favourite to delete.
+     */
+    where: FavouriteWhereUniqueInput
+  }
+
+  /**
+   * Favourite deleteMany
+   */
+  export type FavouriteDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Favourites to delete
+     */
+    where?: FavouriteWhereInput
+    /**
+     * Limit how many Favourites to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Favourite without action
+   */
+  export type FavouriteDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Favourite
+     */
+    select?: FavouriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Favourite
+     */
+    omit?: FavouriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FavouriteInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -14404,6 +15635,17 @@ export namespace Prisma {
   export type AddressScalarFieldEnum = (typeof AddressScalarFieldEnum)[keyof typeof AddressScalarFieldEnum]
 
 
+  export const FavouriteScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    productId: 'productId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type FavouriteScalarFieldEnum = (typeof FavouriteScalarFieldEnum)[keyof typeof FavouriteScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -14529,6 +15771,7 @@ export namespace Prisma {
     accounts?: AccountListRelationFilter
     cart?: XOR<CartNullableScalarRelationFilter, CartWhereInput> | null
     address?: XOR<AddressNullableScalarRelationFilter, AddressWhereInput> | null
+    favourites?: FavouriteListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -14544,6 +15787,7 @@ export namespace Prisma {
     accounts?: AccountOrderByRelationAggregateInput
     cart?: CartOrderByWithRelationInput
     address?: AddressOrderByWithRelationInput
+    favourites?: FavouriteOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -14562,6 +15806,7 @@ export namespace Prisma {
     accounts?: AccountListRelationFilter
     cart?: XOR<CartNullableScalarRelationFilter, CartWhereInput> | null
     address?: XOR<AddressNullableScalarRelationFilter, AddressWhereInput> | null
+    favourites?: FavouriteListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -14956,6 +16201,7 @@ export namespace Prisma {
     brand?: XOR<BrandScalarRelationFilter, BrandWhereInput>
     category?: XOR<CategoryScalarRelationFilter, CategoryWhereInput>
     variants?: ProductVariantListRelationFilter
+    favourites?: FavouriteListRelationFilter
   }
 
   export type ProductOrderByWithRelationInput = {
@@ -14974,6 +16220,7 @@ export namespace Prisma {
     brand?: BrandOrderByWithRelationInput
     category?: CategoryOrderByWithRelationInput
     variants?: ProductVariantOrderByRelationAggregateInput
+    favourites?: FavouriteOrderByRelationAggregateInput
   }
 
   export type ProductWhereUniqueInput = Prisma.AtLeast<{
@@ -14995,6 +16242,7 @@ export namespace Prisma {
     brand?: XOR<BrandScalarRelationFilter, BrandWhereInput>
     category?: XOR<CategoryScalarRelationFilter, CategoryWhereInput>
     variants?: ProductVariantListRelationFilter
+    favourites?: FavouriteListRelationFilter
   }, "id" | "slug">
 
   export type ProductOrderByWithAggregationInput = {
@@ -15270,6 +16518,64 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Address"> | Date | string
   }
 
+  export type FavouriteWhereInput = {
+    AND?: FavouriteWhereInput | FavouriteWhereInput[]
+    OR?: FavouriteWhereInput[]
+    NOT?: FavouriteWhereInput | FavouriteWhereInput[]
+    id?: StringFilter<"Favourite"> | string
+    userId?: StringFilter<"Favourite"> | string
+    productId?: StringFilter<"Favourite"> | string
+    createdAt?: DateTimeFilter<"Favourite"> | Date | string
+    updatedAt?: DateTimeFilter<"Favourite"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+  }
+
+  export type FavouriteOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    productId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    product?: ProductOrderByWithRelationInput
+  }
+
+  export type FavouriteWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: FavouriteWhereInput | FavouriteWhereInput[]
+    OR?: FavouriteWhereInput[]
+    NOT?: FavouriteWhereInput | FavouriteWhereInput[]
+    userId?: StringFilter<"Favourite"> | string
+    productId?: StringFilter<"Favourite"> | string
+    createdAt?: DateTimeFilter<"Favourite"> | Date | string
+    updatedAt?: DateTimeFilter<"Favourite"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    product?: XOR<ProductScalarRelationFilter, ProductWhereInput>
+  }, "id">
+
+  export type FavouriteOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    productId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: FavouriteCountOrderByAggregateInput
+    _max?: FavouriteMaxOrderByAggregateInput
+    _min?: FavouriteMinOrderByAggregateInput
+  }
+
+  export type FavouriteScalarWhereWithAggregatesInput = {
+    AND?: FavouriteScalarWhereWithAggregatesInput | FavouriteScalarWhereWithAggregatesInput[]
+    OR?: FavouriteScalarWhereWithAggregatesInput[]
+    NOT?: FavouriteScalarWhereWithAggregatesInput | FavouriteScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Favourite"> | string
+    userId?: StringWithAggregatesFilter<"Favourite"> | string
+    productId?: StringWithAggregatesFilter<"Favourite"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"Favourite"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Favourite"> | Date | string
+  }
+
   export type UserCreateInput = {
     id: string
     name: string
@@ -15283,6 +16589,7 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     cart?: CartCreateNestedOneWithoutUserInput
     address?: AddressCreateNestedOneWithoutUserInput
+    favourites?: FavouriteCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -15298,6 +16605,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     cart?: CartUncheckedCreateNestedOneWithoutUserInput
     address?: AddressUncheckedCreateNestedOneWithoutUserInput
+    favourites?: FavouriteUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -15313,6 +16621,7 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     cart?: CartUpdateOneWithoutUserNestedInput
     address?: AddressUpdateOneWithoutUserNestedInput
+    favourites?: FavouriteUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -15328,6 +16637,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     cart?: CartUncheckedUpdateOneWithoutUserNestedInput
     address?: AddressUncheckedUpdateOneWithoutUserNestedInput
+    favourites?: FavouriteUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -15757,6 +17067,7 @@ export namespace Prisma {
     brand: BrandCreateNestedOneWithoutProductsInput
     category: CategoryCreateNestedOneWithoutProductsInput
     variants?: ProductVariantCreateNestedManyWithoutProductInput
+    favourites?: FavouriteCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateInput = {
@@ -15773,6 +17084,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
+    favourites?: FavouriteUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductUpdateInput = {
@@ -15789,6 +17101,7 @@ export namespace Prisma {
     brand?: BrandUpdateOneRequiredWithoutProductsNestedInput
     category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
     variants?: ProductVariantUpdateManyWithoutProductNestedInput
+    favourites?: FavouriteUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateInput = {
@@ -15805,6 +17118,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
+    favourites?: FavouriteUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductCreateManyInput = {
@@ -16077,6 +17391,60 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type FavouriteCreateInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutFavouritesInput
+    product: ProductCreateNestedOneWithoutFavouritesInput
+  }
+
+  export type FavouriteUncheckedCreateInput = {
+    id?: string
+    userId: string
+    productId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FavouriteUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutFavouritesNestedInput
+    product?: ProductUpdateOneRequiredWithoutFavouritesNestedInput
+  }
+
+  export type FavouriteUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FavouriteCreateManyInput = {
+    id?: string
+    userId: string
+    productId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FavouriteUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FavouriteUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -16145,6 +17513,12 @@ export namespace Prisma {
     isNot?: AddressWhereInput | null
   }
 
+  export type FavouriteListRelationFilter = {
+    every?: FavouriteWhereInput
+    some?: FavouriteWhereInput
+    none?: FavouriteWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -16155,6 +17529,10 @@ export namespace Prisma {
   }
 
   export type AccountOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type FavouriteOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -16770,6 +18148,30 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type FavouriteCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    productId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FavouriteMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    productId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type FavouriteMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    productId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
   export type SessionCreateNestedManyWithoutUserInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -16796,6 +18198,13 @@ export namespace Prisma {
     connect?: AddressWhereUniqueInput
   }
 
+  export type FavouriteCreateNestedManyWithoutUserInput = {
+    create?: XOR<FavouriteCreateWithoutUserInput, FavouriteUncheckedCreateWithoutUserInput> | FavouriteCreateWithoutUserInput[] | FavouriteUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: FavouriteCreateOrConnectWithoutUserInput | FavouriteCreateOrConnectWithoutUserInput[]
+    createMany?: FavouriteCreateManyUserInputEnvelope
+    connect?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
+  }
+
   export type SessionUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -16820,6 +18229,13 @@ export namespace Prisma {
     create?: XOR<AddressCreateWithoutUserInput, AddressUncheckedCreateWithoutUserInput>
     connectOrCreate?: AddressCreateOrConnectWithoutUserInput
     connect?: AddressWhereUniqueInput
+  }
+
+  export type FavouriteUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<FavouriteCreateWithoutUserInput, FavouriteUncheckedCreateWithoutUserInput> | FavouriteCreateWithoutUserInput[] | FavouriteUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: FavouriteCreateOrConnectWithoutUserInput | FavouriteCreateOrConnectWithoutUserInput[]
+    createMany?: FavouriteCreateManyUserInputEnvelope
+    connect?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -16886,6 +18302,20 @@ export namespace Prisma {
     update?: XOR<XOR<AddressUpdateToOneWithWhereWithoutUserInput, AddressUpdateWithoutUserInput>, AddressUncheckedUpdateWithoutUserInput>
   }
 
+  export type FavouriteUpdateManyWithoutUserNestedInput = {
+    create?: XOR<FavouriteCreateWithoutUserInput, FavouriteUncheckedCreateWithoutUserInput> | FavouriteCreateWithoutUserInput[] | FavouriteUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: FavouriteCreateOrConnectWithoutUserInput | FavouriteCreateOrConnectWithoutUserInput[]
+    upsert?: FavouriteUpsertWithWhereUniqueWithoutUserInput | FavouriteUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: FavouriteCreateManyUserInputEnvelope
+    set?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
+    disconnect?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
+    delete?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
+    connect?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
+    update?: FavouriteUpdateWithWhereUniqueWithoutUserInput | FavouriteUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: FavouriteUpdateManyWithWhereWithoutUserInput | FavouriteUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: FavouriteScalarWhereInput | FavouriteScalarWhereInput[]
+  }
+
   export type SessionUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -16932,6 +18362,20 @@ export namespace Prisma {
     delete?: AddressWhereInput | boolean
     connect?: AddressWhereUniqueInput
     update?: XOR<XOR<AddressUpdateToOneWithWhereWithoutUserInput, AddressUpdateWithoutUserInput>, AddressUncheckedUpdateWithoutUserInput>
+  }
+
+  export type FavouriteUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<FavouriteCreateWithoutUserInput, FavouriteUncheckedCreateWithoutUserInput> | FavouriteCreateWithoutUserInput[] | FavouriteUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: FavouriteCreateOrConnectWithoutUserInput | FavouriteCreateOrConnectWithoutUserInput[]
+    upsert?: FavouriteUpsertWithWhereUniqueWithoutUserInput | FavouriteUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: FavouriteCreateManyUserInputEnvelope
+    set?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
+    disconnect?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
+    delete?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
+    connect?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
+    update?: FavouriteUpdateWithWhereUniqueWithoutUserInput | FavouriteUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: FavouriteUpdateManyWithWhereWithoutUserInput | FavouriteUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: FavouriteScalarWhereInput | FavouriteScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutSessionsInput = {
@@ -17131,11 +18575,25 @@ export namespace Prisma {
     connect?: ProductVariantWhereUniqueInput | ProductVariantWhereUniqueInput[]
   }
 
+  export type FavouriteCreateNestedManyWithoutProductInput = {
+    create?: XOR<FavouriteCreateWithoutProductInput, FavouriteUncheckedCreateWithoutProductInput> | FavouriteCreateWithoutProductInput[] | FavouriteUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: FavouriteCreateOrConnectWithoutProductInput | FavouriteCreateOrConnectWithoutProductInput[]
+    createMany?: FavouriteCreateManyProductInputEnvelope
+    connect?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
+  }
+
   export type ProductVariantUncheckedCreateNestedManyWithoutProductInput = {
     create?: XOR<ProductVariantCreateWithoutProductInput, ProductVariantUncheckedCreateWithoutProductInput> | ProductVariantCreateWithoutProductInput[] | ProductVariantUncheckedCreateWithoutProductInput[]
     connectOrCreate?: ProductVariantCreateOrConnectWithoutProductInput | ProductVariantCreateOrConnectWithoutProductInput[]
     createMany?: ProductVariantCreateManyProductInputEnvelope
     connect?: ProductVariantWhereUniqueInput | ProductVariantWhereUniqueInput[]
+  }
+
+  export type FavouriteUncheckedCreateNestedManyWithoutProductInput = {
+    create?: XOR<FavouriteCreateWithoutProductInput, FavouriteUncheckedCreateWithoutProductInput> | FavouriteCreateWithoutProductInput[] | FavouriteUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: FavouriteCreateOrConnectWithoutProductInput | FavouriteCreateOrConnectWithoutProductInput[]
+    createMany?: FavouriteCreateManyProductInputEnvelope
+    connect?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
   }
 
   export type EnumGenderFieldUpdateOperationsInput = {
@@ -17185,6 +18643,20 @@ export namespace Prisma {
     deleteMany?: ProductVariantScalarWhereInput | ProductVariantScalarWhereInput[]
   }
 
+  export type FavouriteUpdateManyWithoutProductNestedInput = {
+    create?: XOR<FavouriteCreateWithoutProductInput, FavouriteUncheckedCreateWithoutProductInput> | FavouriteCreateWithoutProductInput[] | FavouriteUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: FavouriteCreateOrConnectWithoutProductInput | FavouriteCreateOrConnectWithoutProductInput[]
+    upsert?: FavouriteUpsertWithWhereUniqueWithoutProductInput | FavouriteUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: FavouriteCreateManyProductInputEnvelope
+    set?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
+    disconnect?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
+    delete?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
+    connect?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
+    update?: FavouriteUpdateWithWhereUniqueWithoutProductInput | FavouriteUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: FavouriteUpdateManyWithWhereWithoutProductInput | FavouriteUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: FavouriteScalarWhereInput | FavouriteScalarWhereInput[]
+  }
+
   export type ProductVariantUncheckedUpdateManyWithoutProductNestedInput = {
     create?: XOR<ProductVariantCreateWithoutProductInput, ProductVariantUncheckedCreateWithoutProductInput> | ProductVariantCreateWithoutProductInput[] | ProductVariantUncheckedCreateWithoutProductInput[]
     connectOrCreate?: ProductVariantCreateOrConnectWithoutProductInput | ProductVariantCreateOrConnectWithoutProductInput[]
@@ -17197,6 +18669,20 @@ export namespace Prisma {
     update?: ProductVariantUpdateWithWhereUniqueWithoutProductInput | ProductVariantUpdateWithWhereUniqueWithoutProductInput[]
     updateMany?: ProductVariantUpdateManyWithWhereWithoutProductInput | ProductVariantUpdateManyWithWhereWithoutProductInput[]
     deleteMany?: ProductVariantScalarWhereInput | ProductVariantScalarWhereInput[]
+  }
+
+  export type FavouriteUncheckedUpdateManyWithoutProductNestedInput = {
+    create?: XOR<FavouriteCreateWithoutProductInput, FavouriteUncheckedCreateWithoutProductInput> | FavouriteCreateWithoutProductInput[] | FavouriteUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: FavouriteCreateOrConnectWithoutProductInput | FavouriteCreateOrConnectWithoutProductInput[]
+    upsert?: FavouriteUpsertWithWhereUniqueWithoutProductInput | FavouriteUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: FavouriteCreateManyProductInputEnvelope
+    set?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
+    disconnect?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
+    delete?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
+    connect?: FavouriteWhereUniqueInput | FavouriteWhereUniqueInput[]
+    update?: FavouriteUpdateWithWhereUniqueWithoutProductInput | FavouriteUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: FavouriteUpdateManyWithWhereWithoutProductInput | FavouriteUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: FavouriteScalarWhereInput | FavouriteScalarWhereInput[]
   }
 
   export type ProductCreateNestedOneWithoutVariantsInput = {
@@ -17359,6 +18845,34 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutAddressInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAddressInput, UserUpdateWithoutAddressInput>, UserUncheckedUpdateWithoutAddressInput>
+  }
+
+  export type UserCreateNestedOneWithoutFavouritesInput = {
+    create?: XOR<UserCreateWithoutFavouritesInput, UserUncheckedCreateWithoutFavouritesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutFavouritesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ProductCreateNestedOneWithoutFavouritesInput = {
+    create?: XOR<ProductCreateWithoutFavouritesInput, ProductUncheckedCreateWithoutFavouritesInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutFavouritesInput
+    connect?: ProductWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutFavouritesNestedInput = {
+    create?: XOR<UserCreateWithoutFavouritesInput, UserUncheckedCreateWithoutFavouritesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutFavouritesInput
+    upsert?: UserUpsertWithoutFavouritesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutFavouritesInput, UserUpdateWithoutFavouritesInput>, UserUncheckedUpdateWithoutFavouritesInput>
+  }
+
+  export type ProductUpdateOneRequiredWithoutFavouritesNestedInput = {
+    create?: XOR<ProductCreateWithoutFavouritesInput, ProductUncheckedCreateWithoutFavouritesInput>
+    connectOrCreate?: ProductCreateOrConnectWithoutFavouritesInput
+    upsert?: ProductUpsertWithoutFavouritesInput
+    connect?: ProductWhereUniqueInput
+    update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutFavouritesInput, ProductUpdateWithoutFavouritesInput>, ProductUncheckedUpdateWithoutFavouritesInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -17680,6 +19194,30 @@ export namespace Prisma {
     create: XOR<AddressCreateWithoutUserInput, AddressUncheckedCreateWithoutUserInput>
   }
 
+  export type FavouriteCreateWithoutUserInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    product: ProductCreateNestedOneWithoutFavouritesInput
+  }
+
+  export type FavouriteUncheckedCreateWithoutUserInput = {
+    id?: string
+    productId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FavouriteCreateOrConnectWithoutUserInput = {
+    where: FavouriteWhereUniqueInput
+    create: XOR<FavouriteCreateWithoutUserInput, FavouriteUncheckedCreateWithoutUserInput>
+  }
+
+  export type FavouriteCreateManyUserInputEnvelope = {
+    data: FavouriteCreateManyUserInput | FavouriteCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type SessionUpsertWithWhereUniqueWithoutUserInput = {
     where: SessionWhereUniqueInput
     update: XOR<SessionUpdateWithoutUserInput, SessionUncheckedUpdateWithoutUserInput>
@@ -17799,6 +19337,33 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type FavouriteUpsertWithWhereUniqueWithoutUserInput = {
+    where: FavouriteWhereUniqueInput
+    update: XOR<FavouriteUpdateWithoutUserInput, FavouriteUncheckedUpdateWithoutUserInput>
+    create: XOR<FavouriteCreateWithoutUserInput, FavouriteUncheckedCreateWithoutUserInput>
+  }
+
+  export type FavouriteUpdateWithWhereUniqueWithoutUserInput = {
+    where: FavouriteWhereUniqueInput
+    data: XOR<FavouriteUpdateWithoutUserInput, FavouriteUncheckedUpdateWithoutUserInput>
+  }
+
+  export type FavouriteUpdateManyWithWhereWithoutUserInput = {
+    where: FavouriteScalarWhereInput
+    data: XOR<FavouriteUpdateManyMutationInput, FavouriteUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type FavouriteScalarWhereInput = {
+    AND?: FavouriteScalarWhereInput | FavouriteScalarWhereInput[]
+    OR?: FavouriteScalarWhereInput[]
+    NOT?: FavouriteScalarWhereInput | FavouriteScalarWhereInput[]
+    id?: StringFilter<"Favourite"> | string
+    userId?: StringFilter<"Favourite"> | string
+    productId?: StringFilter<"Favourite"> | string
+    createdAt?: DateTimeFilter<"Favourite"> | Date | string
+    updatedAt?: DateTimeFilter<"Favourite"> | Date | string
+  }
+
   export type UserCreateWithoutSessionsInput = {
     id: string
     name: string
@@ -17811,6 +19376,7 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     cart?: CartCreateNestedOneWithoutUserInput
     address?: AddressCreateNestedOneWithoutUserInput
+    favourites?: FavouriteCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -17825,6 +19391,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     cart?: CartUncheckedCreateNestedOneWithoutUserInput
     address?: AddressUncheckedCreateNestedOneWithoutUserInput
+    favourites?: FavouriteUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -17855,6 +19422,7 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     cart?: CartUpdateOneWithoutUserNestedInput
     address?: AddressUpdateOneWithoutUserNestedInput
+    favourites?: FavouriteUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -17869,6 +19437,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     cart?: CartUncheckedUpdateOneWithoutUserNestedInput
     address?: AddressUncheckedUpdateOneWithoutUserNestedInput
+    favourites?: FavouriteUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutAccountsInput = {
@@ -17883,6 +19452,7 @@ export namespace Prisma {
     sessions?: SessionCreateNestedManyWithoutUserInput
     cart?: CartCreateNestedOneWithoutUserInput
     address?: AddressCreateNestedOneWithoutUserInput
+    favourites?: FavouriteCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAccountsInput = {
@@ -17897,6 +19467,7 @@ export namespace Prisma {
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     cart?: CartUncheckedCreateNestedOneWithoutUserInput
     address?: AddressUncheckedCreateNestedOneWithoutUserInput
+    favourites?: FavouriteUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAccountsInput = {
@@ -17927,6 +19498,7 @@ export namespace Prisma {
     sessions?: SessionUpdateManyWithoutUserNestedInput
     cart?: CartUpdateOneWithoutUserNestedInput
     address?: AddressUpdateOneWithoutUserNestedInput
+    favourites?: FavouriteUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -17941,6 +19513,7 @@ export namespace Prisma {
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     cart?: CartUncheckedUpdateOneWithoutUserNestedInput
     address?: AddressUncheckedUpdateOneWithoutUserNestedInput
+    favourites?: FavouriteUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ProductCreateWithoutBrandInput = {
@@ -17956,6 +19529,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     category: CategoryCreateNestedOneWithoutProductsInput
     variants?: ProductVariantCreateNestedManyWithoutProductInput
+    favourites?: FavouriteCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutBrandInput = {
@@ -17971,6 +19545,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
+    favourites?: FavouriteUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutBrandInput = {
@@ -18085,6 +19660,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     brand: BrandCreateNestedOneWithoutProductsInput
     variants?: ProductVariantCreateNestedManyWithoutProductInput
+    favourites?: FavouriteCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutCategoryInput = {
@@ -18100,6 +19676,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
+    favourites?: FavouriteUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutCategoryInput = {
@@ -18259,6 +19836,30 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type FavouriteCreateWithoutProductInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutFavouritesInput
+  }
+
+  export type FavouriteUncheckedCreateWithoutProductInput = {
+    id?: string
+    userId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FavouriteCreateOrConnectWithoutProductInput = {
+    where: FavouriteWhereUniqueInput
+    create: XOR<FavouriteCreateWithoutProductInput, FavouriteUncheckedCreateWithoutProductInput>
+  }
+
+  export type FavouriteCreateManyProductInputEnvelope = {
+    data: FavouriteCreateManyProductInput | FavouriteCreateManyProductInput[]
+    skipDuplicates?: boolean
+  }
+
   export type BrandUpsertWithoutProductsInput = {
     update: XOR<BrandUpdateWithoutProductsInput, BrandUncheckedUpdateWithoutProductsInput>
     create: XOR<BrandCreateWithoutProductsInput, BrandUncheckedCreateWithoutProductsInput>
@@ -18344,6 +19945,22 @@ export namespace Prisma {
     stock?: IntFilter<"ProductVariant"> | number
   }
 
+  export type FavouriteUpsertWithWhereUniqueWithoutProductInput = {
+    where: FavouriteWhereUniqueInput
+    update: XOR<FavouriteUpdateWithoutProductInput, FavouriteUncheckedUpdateWithoutProductInput>
+    create: XOR<FavouriteCreateWithoutProductInput, FavouriteUncheckedCreateWithoutProductInput>
+  }
+
+  export type FavouriteUpdateWithWhereUniqueWithoutProductInput = {
+    where: FavouriteWhereUniqueInput
+    data: XOR<FavouriteUpdateWithoutProductInput, FavouriteUncheckedUpdateWithoutProductInput>
+  }
+
+  export type FavouriteUpdateManyWithWhereWithoutProductInput = {
+    where: FavouriteScalarWhereInput
+    data: XOR<FavouriteUpdateManyMutationInput, FavouriteUncheckedUpdateManyWithoutProductInput>
+  }
+
   export type ProductCreateWithoutVariantsInput = {
     id?: string
     title: string
@@ -18357,6 +19974,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     brand: BrandCreateNestedOneWithoutProductsInput
     category: CategoryCreateNestedOneWithoutProductsInput
+    favourites?: FavouriteCreateNestedManyWithoutProductInput
   }
 
   export type ProductUncheckedCreateWithoutVariantsInput = {
@@ -18372,6 +19990,7 @@ export namespace Prisma {
     isArchived?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    favourites?: FavouriteUncheckedCreateNestedManyWithoutProductInput
   }
 
   export type ProductCreateOrConnectWithoutVariantsInput = {
@@ -18425,6 +20044,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     brand?: BrandUpdateOneRequiredWithoutProductsNestedInput
     category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
+    favourites?: FavouriteUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutVariantsInput = {
@@ -18440,6 +20060,7 @@ export namespace Prisma {
     isArchived?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    favourites?: FavouriteUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type CartItemUpsertWithWhereUniqueWithoutVariantInput = {
@@ -18480,6 +20101,7 @@ export namespace Prisma {
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
     address?: AddressCreateNestedOneWithoutUserInput
+    favourites?: FavouriteCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCartInput = {
@@ -18494,6 +20116,7 @@ export namespace Prisma {
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     address?: AddressUncheckedCreateNestedOneWithoutUserInput
+    favourites?: FavouriteUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCartInput = {
@@ -18546,6 +20169,7 @@ export namespace Prisma {
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
     address?: AddressUpdateOneWithoutUserNestedInput
+    favourites?: FavouriteUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCartInput = {
@@ -18560,6 +20184,7 @@ export namespace Prisma {
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     address?: AddressUncheckedUpdateOneWithoutUserNestedInput
+    favourites?: FavouriteUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CartItemUpsertWithWhereUniqueWithoutCartInput = {
@@ -18682,6 +20307,7 @@ export namespace Prisma {
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
     cart?: CartCreateNestedOneWithoutUserInput
+    favourites?: FavouriteCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAddressInput = {
@@ -18696,6 +20322,7 @@ export namespace Prisma {
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     cart?: CartUncheckedCreateNestedOneWithoutUserInput
+    favourites?: FavouriteUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAddressInput = {
@@ -18726,6 +20353,7 @@ export namespace Prisma {
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
     cart?: CartUpdateOneWithoutUserNestedInput
+    favourites?: FavouriteUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAddressInput = {
@@ -18740,6 +20368,163 @@ export namespace Prisma {
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     cart?: CartUncheckedUpdateOneWithoutUserNestedInput
+    favourites?: FavouriteUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutFavouritesInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    cart?: CartCreateNestedOneWithoutUserInput
+    address?: AddressCreateNestedOneWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutFavouritesInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    role?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    cart?: CartUncheckedCreateNestedOneWithoutUserInput
+    address?: AddressUncheckedCreateNestedOneWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutFavouritesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutFavouritesInput, UserUncheckedCreateWithoutFavouritesInput>
+  }
+
+  export type ProductCreateWithoutFavouritesInput = {
+    id?: string
+    title: string
+    slug?: string | null
+    description?: string | null
+    gender: $Enums.Gender
+    price: number
+    images?: ProductCreateimagesInput | string[]
+    isArchived?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    brand: BrandCreateNestedOneWithoutProductsInput
+    category: CategoryCreateNestedOneWithoutProductsInput
+    variants?: ProductVariantCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductUncheckedCreateWithoutFavouritesInput = {
+    id?: string
+    title: string
+    slug?: string | null
+    description?: string | null
+    brandId: string
+    categoryId: string
+    gender: $Enums.Gender
+    price: number
+    images?: ProductCreateimagesInput | string[]
+    isArchived?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    variants?: ProductVariantUncheckedCreateNestedManyWithoutProductInput
+  }
+
+  export type ProductCreateOrConnectWithoutFavouritesInput = {
+    where: ProductWhereUniqueInput
+    create: XOR<ProductCreateWithoutFavouritesInput, ProductUncheckedCreateWithoutFavouritesInput>
+  }
+
+  export type UserUpsertWithoutFavouritesInput = {
+    update: XOR<UserUpdateWithoutFavouritesInput, UserUncheckedUpdateWithoutFavouritesInput>
+    create: XOR<UserCreateWithoutFavouritesInput, UserUncheckedCreateWithoutFavouritesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutFavouritesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutFavouritesInput, UserUncheckedUpdateWithoutFavouritesInput>
+  }
+
+  export type UserUpdateWithoutFavouritesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    cart?: CartUpdateOneWithoutUserNestedInput
+    address?: AddressUpdateOneWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutFavouritesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    cart?: CartUncheckedUpdateOneWithoutUserNestedInput
+    address?: AddressUncheckedUpdateOneWithoutUserNestedInput
+  }
+
+  export type ProductUpsertWithoutFavouritesInput = {
+    update: XOR<ProductUpdateWithoutFavouritesInput, ProductUncheckedUpdateWithoutFavouritesInput>
+    create: XOR<ProductCreateWithoutFavouritesInput, ProductUncheckedCreateWithoutFavouritesInput>
+    where?: ProductWhereInput
+  }
+
+  export type ProductUpdateToOneWithWhereWithoutFavouritesInput = {
+    where?: ProductWhereInput
+    data: XOR<ProductUpdateWithoutFavouritesInput, ProductUncheckedUpdateWithoutFavouritesInput>
+  }
+
+  export type ProductUpdateWithoutFavouritesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    price?: FloatFieldUpdateOperationsInput | number
+    images?: ProductUpdateimagesInput | string[]
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    brand?: BrandUpdateOneRequiredWithoutProductsNestedInput
+    category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
+    variants?: ProductVariantUpdateManyWithoutProductNestedInput
+  }
+
+  export type ProductUncheckedUpdateWithoutFavouritesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    brandId?: StringFieldUpdateOperationsInput | string
+    categoryId?: StringFieldUpdateOperationsInput | string
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    price?: FloatFieldUpdateOperationsInput | number
+    images?: ProductUpdateimagesInput | string[]
+    isArchived?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type SessionCreateManyUserInput = {
@@ -18763,6 +20548,13 @@ export namespace Prisma {
     refreshTokenExpiresAt?: Date | string | null
     scope?: string | null
     password?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FavouriteCreateManyUserInput = {
+    id?: string
+    productId: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -18842,6 +20634,27 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type FavouriteUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    product?: ProductUpdateOneRequiredWithoutFavouritesNestedInput
+  }
+
+  export type FavouriteUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FavouriteUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    productId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ProductCreateManyBrandInput = {
     id?: string
     title: string
@@ -18869,6 +20682,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     category?: CategoryUpdateOneRequiredWithoutProductsNestedInput
     variants?: ProductVariantUpdateManyWithoutProductNestedInput
+    favourites?: FavouriteUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutBrandInput = {
@@ -18884,6 +20698,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
+    favourites?: FavouriteUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateManyWithoutBrandInput = {
@@ -18963,6 +20778,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     brand?: BrandUpdateOneRequiredWithoutProductsNestedInput
     variants?: ProductVariantUpdateManyWithoutProductNestedInput
+    favourites?: FavouriteUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateWithoutCategoryInput = {
@@ -18978,6 +20794,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     variants?: ProductVariantUncheckedUpdateManyWithoutProductNestedInput
+    favourites?: FavouriteUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type ProductUncheckedUpdateManyWithoutCategoryInput = {
@@ -19001,6 +20818,13 @@ export namespace Prisma {
     stock?: number
   }
 
+  export type FavouriteCreateManyProductInput = {
+    id?: string
+    userId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type ProductVariantUpdateWithoutProductInput = {
     id?: StringFieldUpdateOperationsInput | string
     sku?: StringFieldUpdateOperationsInput | string
@@ -19022,6 +20846,27 @@ export namespace Prisma {
     sku?: StringFieldUpdateOperationsInput | string
     size?: StringFieldUpdateOperationsInput | string
     stock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type FavouriteUpdateWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutFavouritesNestedInput
+  }
+
+  export type FavouriteUncheckedUpdateWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FavouriteUncheckedUpdateManyWithoutProductInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CartItemCreateManyVariantInput = {

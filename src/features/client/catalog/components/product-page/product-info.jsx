@@ -9,14 +9,12 @@ import { ShoppingCart } from "lucide-react";
 import { getOrCreateCart, addToCart } from "@/features/client/cart/api/actions";
 import { useState, useTransition } from "react";
 import { Spinner } from "@/components/ui/spinner";
-import { useSession } from "@/lib/auth-client";
 import { toast } from "sonner";
 import { parseActionError } from "@/lib/utils/parse-action-error";
 
-export default function ProductInfo({ product }) {
+export default function ProductInfo({ product, userId }) {
   const [selectedSize, setSelectedSize] = useState(null);
   const [isPending, startTransition] = useTransition();
-  const { data: session } = useSession();
 
   const handleAddToCart = async () => {
     const selectedVariant = product.variants.find(
@@ -24,7 +22,7 @@ export default function ProductInfo({ product }) {
     );
 
     startTransition(async () => {
-      const cart = await getOrCreateCart(session?.user?.id);
+      const cart = await getOrCreateCart(userId);
       const res = await addToCart(cart.id, selectedVariant.id);
       if (!res.success) {
         toast.error(parseActionError(res.error, "Failed to add to cart"));
@@ -38,7 +36,7 @@ export default function ProductInfo({ product }) {
     <div className="w-full h-full flex flex-col gap-5">
       <div className="flex justify-between w-full">
         <h1 className="text-4xl font-bold">{product.title}</h1>
-        <HeartCheckbox />
+        <HeartCheckbox productId={product.id} userId={userId} />
       </div>
       <div className="flex flex-col gap-7">
         <div>
@@ -56,7 +54,7 @@ export default function ProductInfo({ product }) {
         <Button
           className="rounded-full"
           onClick={handleAddToCart}
-          disabled={isPending || !selectedSize || !session?.user}
+          disabled={isPending || !selectedSize || !userId}
         >
           {isPending ? (
             <>

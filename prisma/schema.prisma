@@ -206,7 +206,7 @@ model Address {
 
 model Favourite {
   id        String  @id @default(uuid())
-  userId    String  @unique
+  userId    String
   user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   productId String
