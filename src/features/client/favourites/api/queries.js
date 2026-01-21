@@ -10,9 +10,26 @@ export const getFavouriteIds = (userId) =>
       });
       return favourites.map((f) => f.productId);
     },
-    ["favourites", userId],
+    ["favouriteIds", userId],
     {
-      tags: ["favourites", `favourites-${userId}`],
+      tags: ["favouriteIds", `favouriteIds-${userId}`],
+      revalidate: 60 * 60 * 24, // 24 hours
+    }
+  )();
+
+export const getFavouriteProducts = (userId) =>
+  unstable_cache(
+    async () => {
+      const products = await prisma.favourite.findMany({
+        where: { userId },
+        include: { product: true },
+      });
+
+      return products;
+    },
+    ["favouriteProducts", userId],
+    {
+      tags: ["favouriteProducts", `favouriteProducts-${userId}`],
       revalidate: 60 * 60 * 24, // 24 hours
     }
   )();

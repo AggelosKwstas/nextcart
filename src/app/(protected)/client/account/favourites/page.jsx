@@ -1,8 +1,20 @@
-export default function FavouritesPage() {
+import FavoriteItems from "@/features/client/favourites/components/favorite-items";
+import Loader from "@/features/client/favourites/components/loader";
+import { getFavouriteProducts } from "@/features/client/favourites/api/queries";
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
+import { Suspense } from "react";
+
+export default async function FavouritesPage() {
+  const session = await auth.api.getSession({ headers: await headers() });
+
+  const data = await getFavouriteProducts(session.user.id);
+
+  const products = data.map((item) => item.product);
+
   return (
-    <div>
-      <h1 className="text-2xl font-bold mb-4">My Favourites</h1>
-      <p className="text-muted-foreground">View your favourite products.</p>
-    </div>
+    <Suspense fallback={<Loader />}>
+      <FavoriteItems products={products} />
+    </Suspense>
   );
 }

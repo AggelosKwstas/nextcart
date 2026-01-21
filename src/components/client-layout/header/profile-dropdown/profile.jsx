@@ -10,6 +10,10 @@ export default function Profile() {
 
   return (
     <div className="w-full h-full space-y-4">
+      <div>
+        <h1 className="text-2xl font-bold">My Details</h1>
+        <p className="text-muted-foreground">View your profile details.</p>
+      </div>
       <Tabs defaultValue="account" className="flex justify-cente">
         <TabsList>
           <TabsTrigger value="account">Profile Details</TabsTrigger>
