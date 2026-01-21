@@ -20,7 +20,7 @@ export const FavouriteProvider = ({ initialFavouriteIds = [], children }) => {
 
   const isFavorite = useCallback(
     (productId) => optimisticFavouriteIds.includes(productId),
-    [optimisticFavouriteIds]
+    [optimisticFavouriteIds],
   );
 
   const toggleFavourite = useCallback(
@@ -31,7 +31,7 @@ export const FavouriteProvider = ({ initialFavouriteIds = [], children }) => {
         toggleOptimisticFavouriteIds((prev) =>
           wasFavorite
             ? prev.filter((id) => id !== productId)
-            : [...prev, productId]
+            : [...prev, productId],
         );
       });
 
@@ -42,14 +42,14 @@ export const FavouriteProvider = ({ initialFavouriteIds = [], children }) => {
           toggleOptimisticFavouriteIds((prev) =>
             wasFavorite
               ? [...prev, productId]
-              : prev.filter((id) => id !== productId)
+              : prev.filter((id) => id !== productId),
           );
         });
 
         toast.error(parseActionError(res.error, "Failed to toggle favourite"));
       }
     },
-    [isFavorite, toggleOptimisticFavouriteIds]
+    [isFavorite, toggleOptimisticFavouriteIds],
   );
 
   return (
@@ -70,7 +70,7 @@ export const useFavouriteContext = () => {
   const context = useContext(FavouriteContext);
   if (!context) {
     throw new Error(
-      "useFavouriteContext must be used within a FavouriteProvider"
+      "useFavouriteContext must be used within a FavouriteProvider",
     );
   }
   return context;

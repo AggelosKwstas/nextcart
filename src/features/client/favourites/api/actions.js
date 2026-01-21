@@ -10,11 +10,14 @@ export async function toggleFavouriteAction(userId, productId) {
 
   if (existing) {
     await prisma.favourite.delete({ where: { id: existing.id } });
-    updateTag("favourites");
+    updateTag(`favouriteIds-${userId}`);
+    updateTag(`favouriteProducts-${userId}`);
+
     return { success: true, favourited: false };
   } else {
     await prisma.favourite.create({ data: { userId, productId } });
-    updateTag("favourites");
+    updateTag(`favouriteIds-${userId}`);
+    updateTag(`favouriteProducts-${userId}`);
     return { success: true, favourited: true };
   }
 }
