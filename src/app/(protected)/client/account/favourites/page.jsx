@@ -7,14 +7,15 @@ import { Suspense } from "react";
 
 export default async function FavouritesPage() {
   const session = await auth.api.getSession({ headers: await headers() });
+  const userId = session?.user?.id;
 
-  const data = await getFavouriteProducts(session.user.id);
+  const data = await getFavouriteProducts(userId);
 
   const products = data.map((item) => item.product);
 
   return (
     <Suspense fallback={<Loader />}>
-      <FavoriteItems products={products} />
+      <FavoriteItems userId={userId} initialProducts={products} />
     </Suspense>
   );
 }
