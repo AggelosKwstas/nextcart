@@ -18,7 +18,7 @@ export async function getOrCreateCart(userId) {
   }
 }
 
-export async function addToCart(cartId, variantId) {
+export async function addToCart(cartId, variantId, userId) {
   try {
     const existingItem = await prisma.cartItem.findUnique({
       where: {
@@ -49,7 +49,8 @@ export async function addToCart(cartId, variantId) {
         where: { id: existingItem.id },
         data: { quantity: existingItem.quantity + 1 },
       });
-      updateTag("cart-items");
+      updateTag(`cart-items-${userId}`);
+
       return { success: true, data: updatedItem };
     }
 
@@ -57,7 +58,8 @@ export async function addToCart(cartId, variantId) {
       data: { cartId, variantId },
     });
 
-    updateTag("cart-items");
+    updateTag(`cart-items-${userId}`);
+
     return { success: true, data: createdItem };
   } catch (error) {
     return {
@@ -100,7 +102,7 @@ export async function fetchCartItems(userId) {
         return cart?.items || [];
       },
       ["cart-items", userId],
-      { revalidate: 30, tags: ["cart-items"] },
+      { revalidate: 30, tags: ["cart-items", `cart-items-${userId}`] },
     );
 
     const items = await getCachedCartItems();
@@ -113,12 +115,12 @@ export async function fetchCartItems(userId) {
   }
 }
 
-export async function removeFromCart(cartItemId) {
+export async function removeFromCart(cartItemId, userId) {
   try {
     const deletedItem = await prisma.cartItem.delete({
       where: { id: cartItemId },
     });
-    updateTag("cart-items");
+    updateTag(`cart-items-${userId}`);
     return { success: true, data: deletedItem };
   } catch (error) {
     return {

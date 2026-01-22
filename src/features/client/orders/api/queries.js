@@ -15,3 +15,29 @@ export const getUserAddress = (userId) =>
       revalidate: 60 * 60 * 24, // 24 hours
     },
   )();
+
+export const getCartItems = (userId) =>
+  unstable_cache(
+    async () => {
+      const cartItems = await prisma.cartItem.findMany({
+        where: {
+          cart: {
+            userId,
+          },
+        },
+        include: {
+          variant: {
+            include: {
+              product: true,
+            },
+          },
+        },
+      });
+      return cartItems;
+    },
+    ["cart-items", userId],
+    {
+      tags: ["cart-items", `cart-items-${userId}`],
+      revalidate: 60,
+    },
+  )();

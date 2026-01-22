@@ -1,8 +1,13 @@
 import { Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { getUserAddress } from "@/features/client/orders/api/queries";
+import { getCurrentUser } from "@/lib/auth-utils";
 
-export default function OrderAddress() {
+export default async function OrderAddress() {
+  const user = await getCurrentUser();
+  const address = await getUserAddress(user?.id);
+
   return (
     <div className="flex flex-col justify-between min-h-[400px] h-full">
       <div>
@@ -12,14 +17,16 @@ export default function OrderAddress() {
         </div>
 
         <div className="flex flex-col gap-1">
-          <p className="text-lg font-bold text-foreground">Aggelos Kostas</p>
+          <p className="text-lg font-bold text-foreground">{user?.name}</p>
 
           <div className="flex items-baseline gap-2 text-foreground">
-            <p className="text-lg font-semibold">Konstantinou Gerostathi,</p>
-            <p className="text-lg font-semibold">32</p>
+            <p className="text-lg font-semibold">{address?.street},</p>
+            <p className="text-lg font-semibold">{address?.streetNumber}</p>
           </div>
 
-          <p className="text-base font-medium text-muted-foreground">455 00</p>
+          <p className="text-base font-medium text-muted-foreground">
+            {address?.postalCode}
+          </p>
         </div>
       </div>
       <div className="border-t space-y-4 pt-6">

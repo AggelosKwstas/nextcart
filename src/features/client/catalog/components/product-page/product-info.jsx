@@ -18,12 +18,12 @@ export default function ProductInfo({ product, userId }) {
 
   const handleAddToCart = async () => {
     const selectedVariant = product.variants.find(
-      (variant) => variant.size === selectedSize
+      (variant) => variant.size === selectedSize,
     );
 
     startTransition(async () => {
       const cart = await getOrCreateCart(userId);
-      const res = await addToCart(cart.id, selectedVariant.id);
+      const res = await addToCart(cart.id, selectedVariant.id, userId);
       if (!res.success) {
         toast.error(parseActionError(res.error, "Failed to add to cart"));
         return;

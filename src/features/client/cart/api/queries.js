@@ -12,7 +12,7 @@ export const getCartItemsCount = (userId) => {
       return cart?.items.length || 0;
     },
     ["cart-items", userId],
-    { revalidate: 30, tags: ["cart-items"] },
+    { revalidate: 30, tags: ["cart-items", `cart-items-${userId}`] },
   )();
 };
 
@@ -27,6 +27,6 @@ export const getCartItems = (userId) => {
       return cart?.items || [];
     },
     ["cart-items", userId],
-    { revalidate: 30, tags: ["cart-items"] },
+    { revalidate: 30, tags: ["cart-items", `cart-items-${userId}`] },
   )();
 };
