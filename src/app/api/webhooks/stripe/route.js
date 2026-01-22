@@ -14,7 +14,10 @@ export async function POST(req) {
       process.env.STRIPE_WEBHOOK_SECRET,
     );
   } catch (err) {
-    return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
+    return NextResponse.json(
+      { error: `Invalid signature: ${err.message}` },
+      { status: 400 },
+    );
   }
 
   // Handle the event
