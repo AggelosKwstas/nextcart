@@ -1,13 +1,13 @@
 import { Separator } from "@/components/ui/separator";
-import { Button } from "@/components/ui/button";
 import { ChevronRight } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth-utils";
 import { getCartItems } from "./api/queries";
 import { Fragment } from "react";
+import CheckoutButton from "./checkout-button";
 
 export default async function OrderDetails() {
   const user = await getCurrentUser();
-  const cartItems = await getCartItems(user?.id);
+  const { cartItems } = await getCartItems(user?.id);
 
   const date = new Date();
   date.setDate(date.getDate() + 7);
@@ -17,8 +17,6 @@ export default async function OrderDetails() {
     month: "numeric",
     year: "numeric",
   });
-
-  console.log("cartItems", cartItems);
 
   const total = cartItems.reduce(
     (acc, item) => acc + item.variant.product.price * item.quantity,
@@ -64,10 +62,7 @@ export default async function OrderDetails() {
         </div>
       </div>
       <div className="flex-1"></div>
-      <Button className="w-full rounded-full">
-        Confirm and pay
-        <ChevronRight className="ml-2 h-4 w-4" />
-      </Button>
+      <CheckoutButton userId={user?.id} email={user?.email} />
     </div>
   );
 }

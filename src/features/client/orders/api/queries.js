@@ -26,6 +26,11 @@ export const getCartItems = (userId) =>
           },
         },
         include: {
+          cart: {
+            select: {
+              id: true,
+            },
+          },
           variant: {
             include: {
               product: true,
@@ -33,7 +38,7 @@ export const getCartItems = (userId) =>
           },
         },
       });
-      return cartItems;
+      return { cartId: cartItems[0].cart.id, cartItems };
     },
     ["cart-items", userId],
     {

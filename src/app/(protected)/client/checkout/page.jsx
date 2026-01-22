@@ -9,7 +9,9 @@ export default function CheckoutPage() {
       <Suspense fallback={<Loader />}>
         <OrderAddress />
       </Suspense>
-      <OrderDetails />
+      <Suspense fallback={<Loader />}>
+        <OrderDetails />
+      </Suspense>
     </div>
   );
 }
