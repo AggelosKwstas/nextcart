@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { ShoppingCart, X, Loader2 } from "lucide-react";
 import { fetchCartItems } from "@/features/client/cart/api/actions";
 import CartItem from "@/features/client/cart/components/cart-item";
+import Link from "next/link";
 
 export default function CartDrawer({ cartItemsCount, userId }) {
   const [cartItems, setCartItems] = useState([]);
@@ -35,7 +36,7 @@ export default function CartDrawer({ cartItemsCount, userId }) {
 
   const removeLocalCartItem = (variantId) => {
     setCartItems((prev) =>
-      prev.filter((item) => item.variant.id !== variantId)
+      prev.filter((item) => item.variant.id !== variantId),
     );
   };
 
@@ -91,9 +92,11 @@ export default function CartDrawer({ cartItemsCount, userId }) {
         </div>
 
         <DrawerFooter className="border-t">
-          <Button className="w-full" disabled={cartItems.length === 0}>
-            Checkout
-          </Button>
+          <Link href={"/client/checkout"}>
+            <Button className="w-full" disabled={cartItems.length === 0}>
+              Checkout
+            </Button>
+          </Link>
           <DrawerClose asChild>
             <Button variant="outline" className="w-full">
               Continue Shopping
