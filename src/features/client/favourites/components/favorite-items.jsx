@@ -4,6 +4,8 @@ import { useOptimistic, useTransition } from "react";
 import { toggleFavouriteAction } from "@/features/client/favourites/api/actions";
 import { toast } from "sonner";
 import { parseActionError } from "@/lib/utils/parse-action-error";
+import AppEmpty from "@/features/client/catalog/components/app-empty";
+import { Heart } from "lucide-react";
 
 export default function FavoriteItems({ userId, initialProducts }) {
   const [optimisticProducts, setOptimisticProducts] =
@@ -34,10 +36,19 @@ export default function FavoriteItems({ userId, initialProducts }) {
     toast.success("Removed from favorite");
   };
 
-  if (!optimisticProducts?.length) return <p>No favorites yet.</p>;
+  if (!optimisticProducts?.length)
+    return (
+      <div className="flex items-center justify-center h-full">
+        <AppEmpty
+          icon={Heart}
+          title="No favorites yet."
+          description="Add some favorites to your list."
+        />
+      </div>
+    );
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 h-full">
       <div>
         <h1 className="text-2xl font-bold">My Favorites</h1>
         <p className="text-muted-foreground">View your favorite products.</p>

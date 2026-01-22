@@ -93,7 +93,10 @@ export default function CartDrawer({ cartItemsCount, userId }) {
 
         <DrawerFooter className="border-t">
           <Link href={"/client/checkout"}>
-            <Button className="w-full" disabled={cartItems.length === 0}>
+            <Button
+              className="w-full"
+              disabled={cartItems.length === 0 || isPending}
+            >
               Checkout
             </Button>
           </Link>

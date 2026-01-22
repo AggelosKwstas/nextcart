@@ -1,13 +1,11 @@
 import FavoriteItems from "@/features/client/favourites/components/favorite-items";
-import Loader from "@/features/client/favourites/components/loader";
 import { getFavouriteProducts } from "@/features/client/favourites/api/queries";
-import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
 import { Suspense } from "react";
+import { getCurrentUserId } from "@/lib/auth-utils";
+import Loader from "@/components/loader";
 
 export default async function FavouritesPage() {
-  const session = await auth.api.getSession({ headers: await headers() });
-  const userId = session?.user?.id;
+  const userId = await getCurrentUserId();
 
   const data = await getFavouriteProducts(userId);
 

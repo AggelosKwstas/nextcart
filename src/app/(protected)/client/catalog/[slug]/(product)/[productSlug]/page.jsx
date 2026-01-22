@@ -3,13 +3,11 @@ import ProductCarousel from "@/features/client/catalog/components/product-page/p
 import ProductInfo from "@/features/client/catalog/components/product-page/product-info";
 import { FavouriteProvider } from "@/features/client/favourites/context/favorites-context";
 import { getFavouriteIds } from "@/features/client/favourites/api/queries";
-import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
+import { getCurrentUserId } from "@/lib/auth-utils";
 
 export default async function ProductPage({ params }) {
-  const { slug, productSlug } = await params;
-  const session = await auth.api.getSession({ headers: await headers() });
-  const userId = session?.user?.id;
+  const { productSlug } = await params;
+  const userId = await getCurrentUserId();
 
   const [product, favouriteIds] = await Promise.all([
     getProductBySlug(productSlug),

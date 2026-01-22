@@ -1,9 +1,9 @@
 import { CategoryTableHeader } from "@/features/admin/catalog/categories";
 import { CategoryTableLoader } from "@/features/admin/catalog/categories";
-import { CategoryLoading } from "@/features/admin/catalog/categories";
 import { CategoryProvider } from "@/features/admin/catalog/categories/context/category-context";
 import { Suspense } from "react";
 import { DEFAULT_SEARCH_PARAMS } from "@/features/admin/catalog/brands/contant";
+import Loader from "@/components/loader";
 
 export default async function CategoriesPage({ searchParams }) {
   const FilteredSearchParams = {
@@ -22,7 +22,7 @@ export default async function CategoriesPage({ searchParams }) {
               FilteredSearchParams.sort +
               FilteredSearchParams.page
             }
-            fallback={<CategoryLoading />}
+            fallback={<Loader />}
           >
             <CategoryTableLoader
               query={FilteredSearchParams.query}

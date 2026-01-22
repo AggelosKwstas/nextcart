@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 import BrandFilterLoader from "./brand-filter-loader";
-import FilterLoading from "./filter-loading";
+import Loader from "@/components/loader";
 
 export default function BrandFilter() {
   return (
     <>
-      <Suspense fallback={<FilterLoading />}>
+      <Suspense fallback={<Loader />}>
         <BrandFilterLoader />
       </Suspense>
     </>

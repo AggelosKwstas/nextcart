@@ -22,7 +22,7 @@ export default function OrderAddress() {
           <p className="text-base font-medium text-muted-foreground">455 00</p>
         </div>
       </div>
-      <div className="border-t space-y-4">
+      <div className="border-t space-y-4 pt-6">
         <p className="text-sm text-muted-foreground">
           If you wish to change your delivery location or details, please use
           the options below.

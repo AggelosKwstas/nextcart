@@ -2,12 +2,11 @@ import Image from "next/image";
 import Search from "@/components/client-layout/header/search";
 import HeaderActions from "@/components/client-layout/header/header-actions";
 import { getCartItemsCount } from "@/features/client/cart/api/queries";
-import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
+import { getCurrentUserId } from "@/lib/auth-utils";
 
 export default async function Header() {
-  const session = await auth.api.getSession({ headers: await headers() });
-  const cartItemsCount = await getCartItemsCount(session?.user?.id);
+  const userId = await getCurrentUserId();
+  const cartItemsCount = await getCartItemsCount(userId);
   return (
     <div className="w-full flex flex-col gap-2 pr-5 h-[85px] bg-sidebar sticky top-0 z-50">
       <div className="container mx-auto  h-full px-4">
@@ -22,10 +21,7 @@ export default async function Header() {
           <div className="hidden lg:block">
             <Search />
           </div>
-          <HeaderActions
-            cartItemsCount={cartItemsCount}
-            userId={session?.user?.id}
-          />
+          <HeaderActions cartItemsCount={cartItemsCount} userId={userId} />
         </div>
       </div>
     </div>
