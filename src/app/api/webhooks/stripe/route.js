@@ -1,11 +1,78 @@
 import { stripe } from "@/lib/stripe";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
+import {
+  checkEventProcessed,
+  checkOrderExists,
+  getUserCart,
+} from "@/features/client/orders/api/queries";
+import { createOrder } from "@/features/client/orders/api/actions";
+
+async function handleCheckoutCompleted(event) {
+  const session = event.data.object;
+  const eventId = event.id;
+
+  if (session.payment_status !== "paid") {
+    console.log(
+      `[Stripe Webhook] Session ${session.id} not paid yet, skipping`,
+    );
+    return NextResponse.json({ received: true });
+  }
+
+  const { userId, cartId, addressId } = session.metadata || {};
+  if (!userId || !cartId) {
+    console.error("[Stripe Webhook] Missing required metadata:", {
+      userId,
+      cartId,
+    });
+    return NextResponse.json({ received: true });
+  }
+
+  const isEventProcessed = await checkEventProcessed(eventId);
+  if (isEventProcessed) {
+    console.log(
+      `[Stripe Webhook] Event ${eventId} already processed, skipping`,
+    );
+    return NextResponse.json({ received: true });
+  }
+
+  const orderAlreadyExists = await checkOrderExists(session.id);
+  if (orderAlreadyExists) {
+    console.log(
+      `[Stripe Webhook] Order for session ${session.id} already exists`,
+    );
+    return NextResponse.json({ received: true });
+  }
+
+  const cart = await getUserCart(userId);
+  if (!cart || cart.id !== cartId) {
+    console.error("[Stripe Webhook] Cart validation failed:", {
+      userId,
+      expectedCartId: cartId,
+      actualCartId: cart?.id,
+    });
+    return NextResponse.json({ received: true });
+  }
+
+  await createOrder({
+    eventId,
+    userId,
+    cartId,
+    addressId,
+    stripeSessionId: session.id,
+    amountTotal: session.amount_total,
+  });
+
+  console.log(
+    `[Stripe Webhook] Successfully processed checkout for user ${userId}`,
+  );
+  return NextResponse.json({ received: true });
+}
 
 export async function POST(req) {
   const body = await req.text();
-  const signature = headers().get("stripe-signature");
-
+  const headersList = await headers();
+  const signature = headersList.get("stripe-signature");
   let event;
   try {
     event = stripe.webhooks.constructEvent(
@@ -14,19 +81,26 @@ export async function POST(req) {
       process.env.STRIPE_WEBHOOK_SECRET,
     );
   } catch (err) {
+    console.error(
+      "[Stripe Webhook] Signature verification failed:",
+      err.message,
+    );
+    return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
+  }
+
+  try {
+    switch (event.type) {
+      case "checkout.session.completed":
+        return await handleCheckoutCompleted(event);
+      default:
+        console.log(`[Stripe Webhook] Unhandled event type: ${event.type}`);
+        return NextResponse.json({ received: true });
+    }
+  } catch (err) {
+    console.error(`[Stripe Webhook] Error processing ${event.type}:`, err);
     return NextResponse.json(
-      { error: `Invalid signature: ${err.message}` },
-      { status: 400 },
+      { error: "Webhook processing failed" },
+      { status: 500 },
     );
   }
-
-  // Handle the event
-  switch (event.type) {
-    case "checkout.session.completed":
-      const session = event.data.object;
-      // Create order, clear cart
-      break;
-  }
-
-  return NextResponse.json({ received: true });
 }

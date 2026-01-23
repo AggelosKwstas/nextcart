@@ -246,7 +246,8 @@ exports.Prisma.OrderScalarFieldEnum = {
   total: 'total',
   addressId: 'addressId',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  stripeSessionId: 'stripeSessionId'
 };
 
 exports.Prisma.OrderItemScalarFieldEnum = {
@@ -260,6 +261,11 @@ exports.Prisma.OrderItemScalarFieldEnum = {
   unitPrice: 'unitPrice',
   quantity: 'quantity',
   total: 'total'
+};
+
+exports.Prisma.StripeEventScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.SortOrder = {
@@ -283,6 +289,7 @@ exports.Gender = exports.$Enums.Gender = {
 };
 
 exports.OrderStatus = exports.$Enums.OrderStatus = {
+  PENDING: 'PENDING',
   PAID: 'PAID',
   PROCESSING: 'PROCESSING',
   SHIPPED: 'SHIPPED',
@@ -304,7 +311,8 @@ exports.Prisma.ModelName = {
   Address: 'Address',
   Favourite: 'Favourite',
   Order: 'Order',
-  OrderItem: 'OrderItem'
+  OrderItem: 'OrderItem',
+  StripeEvent: 'StripeEvent'
 };
 
 /**

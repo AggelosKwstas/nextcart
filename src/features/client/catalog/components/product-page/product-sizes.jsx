@@ -9,21 +9,24 @@ export default function ProductSizes({
     <div className="flex flex-col gap-2">
       <p className="text-sm font-medium">Sizes</p>
       <ToggleGroup type="single" variant="outline" size="lg">
-        {variants.map((variant) => (
-          <ToggleGroupItem
-            key={variant.size}
-            value={variant.size}
-            onClick={() => {
-              if (selectedSize === variant.size) {
-                setSelectedSize(null);
-                return;
-              }
-              setSelectedSize(variant.size);
-            }}
-          >
-            {variant.size}
-          </ToggleGroupItem>
-        ))}
+        {variants.map(
+          (variant) =>
+            variant.stock > 0 && (
+              <ToggleGroupItem
+                key={variant.size}
+                value={variant.size}
+                onClick={() => {
+                  if (selectedSize === variant.size) {
+                    setSelectedSize(null);
+                    return;
+                  }
+                  setSelectedSize(variant.size);
+                }}
+              >
+                {variant.size}
+              </ToggleGroupItem>
+            ),
+        )}
       </ToggleGroup>
     </div>
   );

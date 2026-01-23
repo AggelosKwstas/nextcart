@@ -271,3 +271,9 @@ model OrderItem {
 
   @@index([orderId])
 }
+
+
+model StripeEvent {
+  id        String   @id
+  createdAt DateTime @default(now())
+}

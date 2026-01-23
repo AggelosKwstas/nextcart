@@ -18,7 +18,7 @@ export function ProductCard({
     <div
       className={cn(
         "flex gap-4 p-3 border rounded-lg hover:bg-accent/50 transition-colors group",
-        className
+        className,
       )}
     >
       <div className="relative w-16 h-16 rounded overflow-hidden shrink-0">

@@ -1,7 +1,9 @@
 "use server";
 
 import { stripe } from "@/lib/stripe";
+import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
+import { revalidateTag } from "next/cache";
 import { getCartItems, getUserAddress } from "./queries";
 
 export async function createCheckoutSession(userId, email) {
@@ -38,3 +40,99 @@ export async function createCheckoutSession(userId, email) {
 
   redirect(session.url);
 }
+
+export const createOrder = async ({
+  eventId,
+  userId,
+  cartId,
+  addressId,
+  stripeSessionId,
+  amountTotal,
+}) => {
+  let cartItems = [];
+  const result = await prisma.$transaction(async (tx) => {
+    const alreadyProcessed = await tx.stripeEvent.findUnique({
+      where: { id: eventId },
+    });
+    if (alreadyProcessed) {
+      console.log(`[Transaction] Event ${eventId} already processed`);
+      return null;
+    }
+
+    const existingOrder = await tx.order.findUnique({
+      where: { stripeSessionId },
+    });
+    if (existingOrder) {
+      console.log(`[Transaction] Order for session ${stripeSessionId} exists`);
+      await tx.stripeEvent.create({ data: { id: eventId } });
+      return existingOrder;
+    }
+
+    await tx.stripeEvent.create({ data: { id: eventId } });
+
+    cartItems = await tx.cartItem.findMany({
+      where: { cartId },
+      include: {
+        variant: {
+          include: {
+            product: {
+              include: {
+                brand: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    const order = await tx.order.create({
+      data: {
+        userId,
+        stripeSessionId,
+        addressId,
+        total: amountTotal / 100,
+        status: "PAID",
+        items: {
+          create: cartItems.map((item) => ({
+            productTitle: item.variant.product.title,
+            productSlug: item.variant.product.slug,
+            brandName: item.variant.product.brand?.name || "",
+            variantSku: item.variant.sku,
+            size: item.variant.size,
+            unitPrice: item.variant.product.price,
+            quantity: item.quantity,
+            total: item.variant.product.price * item.quantity,
+          })),
+        },
+      },
+    });
+
+    await tx.cartItem.deleteMany({
+      where: { cartId },
+    });
+
+    await Promise.all(
+      cartItems.map((item) =>
+        tx.productVariant.update({
+          where: { id: item.variantId },
+          data: {
+            stock: {
+              decrement: item.quantity,
+            },
+          },
+        }),
+      ),
+    );
+
+    console.log(`[Transaction] Created order ${order.id}`);
+    return order;
+  });
+
+  if (result) {
+    revalidateTag("products", { expire: 0 });
+    revalidateTag("client-products", { expire: 0 });
+    revalidateTag(`cart-items-${userId}`, { expire: 0 });
+  }
+
+  return result;
+};

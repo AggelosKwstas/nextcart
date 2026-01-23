@@ -219,7 +219,7 @@ model Order {
   userId String
   user   User   @relation(fields: [userId], references: [id])
 
-  status OrderStatus @default(PAID)
+  status OrderStatus @default(PENDING)
 
   total Float
 
@@ -231,15 +231,18 @@ model Order {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  stripeSessionId String? @unique
+
   @@index([userId])
 }
 
 enum OrderStatus {
-  PAID
-  PROCESSING
-  SHIPPED
-  DELIVERED
-  CANCELED
+  PENDING // User clicked checkout, hasn't paid yet
+  PAID // Stripe webhook confirmed money received
+  PROCESSING // You are packing the box
+  SHIPPED // Handed to courier
+  DELIVERED // Customer has it
+  CANCELED // Something went wrong
 }
 
 model OrderItem {
@@ -261,4 +264,9 @@ model OrderItem {
   total Float
 
   @@index([orderId])
+}
+
+model StripeEvent {
+  id        String   @id
+  createdAt DateTime @default(now())
 }

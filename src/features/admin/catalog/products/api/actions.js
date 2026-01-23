@@ -77,6 +77,7 @@ export const updateProduct = withAdminAuth(async (id, data) => {
     });
 
     updateTag("products");
+    updateTag("client-products");
     return { success: true, data: product };
   } catch (error) {
     return {
@@ -90,6 +91,7 @@ export const deleteProduct = withAdminAuth(async (id) => {
   try {
     await prisma.product.delete({ where: { id } });
     updateTag("products");
+    updateTag("client-products");
     return { success: true };
   } catch (error) {
     return {

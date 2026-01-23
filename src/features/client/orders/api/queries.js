@@ -46,3 +46,24 @@ export const getCartItems = (userId) =>
       revalidate: 60,
     },
   )();
+
+export async function checkEventProcessed(eventId) {
+  const event = await prisma.stripeEvent.findUnique({
+    where: { id: eventId },
+  });
+  return !!event;
+}
+
+export async function checkOrderExists(stripeSessionId) {
+  const order = await prisma.order.findUnique({
+    where: { stripeSessionId },
+  });
+  return !!order;
+}
+
+export async function getUserCart(userId) {
+  return prisma.cart.findUnique({
+    where: { userId },
+    select: { id: true, userId: true },
+  });
+}
