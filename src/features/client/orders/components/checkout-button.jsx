@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { ChevronRight } from "lucide-react";
-import { createCheckoutSession } from "./api/actions";
+import { createCheckoutSession } from "../api/actions";
 import { useTransition } from "react";
 import { Spinner } from "@/components/ui/spinner";
 

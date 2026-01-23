@@ -1,6 +1,6 @@
 import { Separator } from "@/components/ui/separator";
 import { getCurrentUser } from "@/lib/auth-utils";
-import { getCartItems } from "./api/queries";
+import { getCartItems } from "../api/queries";
 import { Fragment } from "react";
 import CheckoutButton from "./checkout-button";
 

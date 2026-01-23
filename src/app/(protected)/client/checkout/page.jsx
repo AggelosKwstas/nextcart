@@ -1,5 +1,5 @@
-import OrderAddress from "@/features/client/orders/order-address";
-import OrderDetails from "@/features/client/orders/order-details";
+import OrderAddress from "@/features/client/orders/components/order-address";
+import OrderDetails from "@/features/client/orders/components/order-details";
 import Loader from "@/components/loader";
 import { Suspense } from "react";
 

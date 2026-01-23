@@ -12,6 +12,12 @@ export async function createCheckoutSession(userId, email) {
     getUserAddress(userId),
   ]);
 
+  const subtotal = cartItems.reduce((acc, item) => {
+    return acc + item.variant.product.price * 100 * item.quantity;
+  }, 0);
+
+  const shippingFee = subtotal > 10000 ? 0 : 500;
+
   const line_items = cartItems.map((item) => ({
     price_data: {
       currency: "eur",
@@ -28,6 +34,18 @@ export async function createCheckoutSession(userId, email) {
     mode: "payment",
     payment_method_types: ["card"],
     line_items,
+    shipping_options: [
+      {
+        shipping_rate_data: {
+          type: "fixed_amount",
+          fixed_amount: {
+            amount: shippingFee,
+            currency: "eur",
+          },
+          display_name: shippingFee > 0 ? "Standard Shipping" : "Free Shipping",
+        },
+      },
+    ],
     customer_email: email,
     metadata: {
       userId: userId,

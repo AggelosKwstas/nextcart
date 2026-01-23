@@ -54,19 +54,32 @@ async function handleCheckoutCompleted(event) {
     return NextResponse.json({ received: true });
   }
 
-  await createOrder({
-    eventId,
-    userId,
-    cartId,
-    addressId,
-    stripeSessionId: session.id,
-    amountTotal: session.amount_total,
-  });
+  const total =
+    session.amount_total > 100
+      ? session.amount_total
+      : session.amount_total + 5;
 
-  console.log(
-    `[Stripe Webhook] Successfully processed checkout for user ${userId}`,
-  );
-  return NextResponse.json({ received: true });
+  try {
+    await createOrder({
+      eventId,
+      userId,
+      cartId,
+      addressId,
+      stripeSessionId: session.id,
+      amountTotal: total,
+    });
+
+    console.log(
+      `[Stripe Webhook] Successfully processed checkout for user ${userId}`,
+    );
+    return NextResponse.json({ received: true });
+  } catch (error) {
+    console.error("[Stripe Webhook] Error processing checkout:", error);
+    return NextResponse.json(
+      { error: "Webhook processing failed" },
+      { status: 500 },
+    );
+  }
 }
 
 export async function POST(req) {

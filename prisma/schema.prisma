@@ -277,3 +277,15 @@ model StripeEvent {
   id        String   @id
   createdAt DateTime @default(now())
 }
+
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  type      String   
+  payload   Json
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
