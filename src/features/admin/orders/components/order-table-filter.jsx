@@ -16,20 +16,38 @@ import { ORDER_STATUSES } from "@/features/admin/orders/contant";
 import { useOrderFilters } from "../hooks/use-order-filters";
 
 export function OrderTableFilter() {
-  const { filters, handleFilterChange } = useOrderFilters();
+  const { filters, setFilters, handleFilterChange, clearFilters } =
+    useOrderFilters();
+  const [dateRange, setDateRange] = useState({
+    from: filters.fromDate || undefined,
+    to: filters.toDate || undefined,
+  });
+  const [totalRange, setTotalRange] = useState([
+    filters.minPrice || 0,
+    filters.maxPrice || 2000,
+  ]);
 
-  //   const [dateRange, setDateRange] = useState({
-  //     from: filters.fromDate || undefined,
-  //     to: filters.toDate || undefined,
-  //   });
-  //   const [totalRange, setTotalRange] = useState([
-  //     filters.totalRange[0] || 0,
-  //     filters.totalRange[1] || 2000,
-  //   ]);
-  //   const [itemsRange, setItemsRange] = useState([
-  //     filters.itemsRange[0] || 0,
-  //     filters.itemsRange[1] || 50,
-  //   ]);
+  const handleDateRangeChange = (range) => {
+    const from = range.from instanceof Date ? range.from.toISOString() : "";
+    const to = range.to instanceof Date ? range.to.toISOString() : "";
+
+    setFilters((prev) => ({
+      ...prev,
+      fromDate: from,
+      toDate: to,
+    }));
+
+    setDateRange(range);
+  };
+
+  const handleTotalRangeChange = (range) => {
+    setTotalRange(range);
+    setFilters((prev) => ({
+      ...prev,
+      minPrice: range[0],
+      maxPrice: range[1],
+    }));
+  };
 
   return (
     <Popover>
@@ -46,19 +64,18 @@ export function OrderTableFilter() {
         <div className="space-y-5">
           <div className="flex items-center justify-between">
             <h4 className="font-semibold text-sm">Filter Orders</h4>
-            {/* <Button
+            <Button
               variant="ghost"
               size="sm"
               className="h-7 px-2 text-[11px] text-muted-foreground hover:text-foreground"
               onClick={() => {
-                setSelectedStatuses([]);
+                clearFilters();
                 setDateRange({ from: undefined, to: undefined });
                 setTotalRange([0, 2000]);
-                setItemsRange([0, 50]);
               }}
             >
               Reset All
-            </Button> */}
+            </Button>
           </div>
 
           <Separator />
@@ -69,12 +86,12 @@ export function OrderTableFilter() {
             title="Status"
             onChange={(value) => handleFilterChange("status", value)}
           />
-          {/* 
+
           <Separator />
 
           <DateRangeFilter
             dateRange={dateRange}
-            onDateRangeChange={setDateRange}
+            onDateRangeChange={handleDateRangeChange}
             title="Order Date"
           />
 
@@ -83,27 +100,12 @@ export function OrderTableFilter() {
           <RangeSliderFilter
             title="Total Value"
             value={totalRange}
-            onValueChange={setTotalRange}
+            onValueChange={handleTotalRangeChange}
             min={0}
-            max={5000}
+            max={1000}
             step={10}
             prefix="€"
           />
-
-          <Separator />
-
-          <RangeSliderFilter
-            title="Items Count"
-            value={itemsRange}
-            onValueChange={setItemsRange}
-            min={0}
-            max={100}
-            step={1}
-          />
-
-          <Button className="w-full h-9 text-xs font-semibold shadow-sm">
-            Apply Filters
-          </Button> */}
         </div>
       </PopoverContent>
     </Popover>

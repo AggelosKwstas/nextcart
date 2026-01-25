@@ -1,6 +1,5 @@
 import {
   parseAsString,
-  parseAsIsoDate,
   parseAsInteger,
   parseAsArrayOf,
   useQueryStates,
@@ -14,10 +13,10 @@ const columnInputParsers = {
 
 const filterParsers = {
   status: parseAsArrayOf(parseAsString).withDefault([]),
-  fromDate: parseAsIsoDate.withDefault(null),
-  toDate: parseAsIsoDate.withDefault(null),
-  totalRange: parseAsArrayOf(parseAsInteger).withDefault([]),
-  itemsRange: parseAsArrayOf(parseAsInteger).withDefault([]),
+  fromDate: parseAsString.withDefault(""),
+  toDate: parseAsString.withDefault(""),
+  minPrice: parseAsInteger.withDefault(0),
+  maxPrice: parseAsInteger.withDefault(1000),
 };
 
 export function useOrderFilters() {
@@ -40,10 +39,17 @@ export function useOrderFilters() {
   });
 
   const handleFilterChange = (key, value) => {
-    setFilters((prev) => ({
-      ...prev,
-      [key]: prev[key] === value ? null : value,
-    }));
+    setFilters((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const clearFilters = () => {
+    setFilters({
+      status: null,
+      fromDate: null,
+      toDate: null,
+      minPrice: null,
+      maxPrice: null,
+    });
   };
 
   return {
@@ -54,5 +60,6 @@ export function useOrderFilters() {
     filters,
     setFilters,
     handleFilterChange,
+    clearFilters,
   };
 }

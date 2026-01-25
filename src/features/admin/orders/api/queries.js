@@ -92,35 +92,23 @@ function filterOptions(filters) {
       },
     });
   }
-  // if (filters.fromDate) {
-  //   conditions.push({ createdAt: { gte: filters.fromDate } });
-  // }
+  if (filters.fromDate || filters.toDate) {
+    const dateQuery = {};
+    if (filters.fromDate) dateQuery.gte = filters.fromDate;
+    if (filters.toDate) dateQuery.lte = filters.toDate;
 
-  // if (filters.toDate) {
-  //   conditions.push({ createdAt: { lte: filters.toDate } });
-  // }
+    conditions.push({ createdAt: dateQuery });
+  }
 
-  // if (filters.totalRange) {
-  //   conditions.push({
-  //     total: {
-  //       _sum: {
-  //         gte: filters.totalRange[0],
-  //         lte: filters.totalRange[1],
-  //       },
-  //     },
-  //   });
-  // }
+  if (filters.minPrice != null || filters.maxPrice != null) {
+    const priceQuery = {};
+    if (filters.minPrice != null) priceQuery.gte = Number(filters.minPrice);
+    if (filters.maxPrice != null) priceQuery.lte = Number(filters.maxPrice);
 
-  // if (filters.itemsRange) {
-  //   conditions.push({
-  //     items: {
-  //       _count: {
-  //         gte: filters.itemsRange[0],
-  //         lte: filters.itemsRange[1],
-  //       },
-  //     },
-  //   });
-  // }
+    conditions.push({
+      total: priceQuery,
+    });
+  }
 
   if (conditions.length === 0) return {};
 
