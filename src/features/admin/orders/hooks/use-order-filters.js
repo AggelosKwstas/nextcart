@@ -1,4 +1,4 @@
-import { parseAsString, useQueryStates } from "nuqs";
+import { parseAsString, useQueryStates, useQueryState } from "nuqs";
 
 const columnInputParsers = {
   id: parseAsString.withDefault(""),
@@ -11,8 +11,16 @@ export function useOrderFilters() {
     throttleMs: 500,
   });
 
+  const [sort, setSort] = useQueryState(
+    "sort",
+    parseAsString.withDefault("newest").withOptions({
+      shallow: false,
+    }),
+  );
   return {
     columnInput,
     setColumnInput,
+    sort,
+    setSort,
   };
 }
