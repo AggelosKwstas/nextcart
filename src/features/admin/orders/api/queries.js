@@ -78,34 +78,92 @@ function sortOrders(sort) {
   }
 }
 
-export const getOrdersCached = withAdminAuth(async (columnInput, sort) => {
-  const columnInputFiltered = filterOrders(columnInput);
-  return unstable_cache(
-    async () => {
-      return prisma.order.findMany({
-        ...columnInputFiltered,
-        include: {
-          user: {
-            select: {
-              email: true,
-            },
-          },
+function filterOptions(filters) {
+  const conditions = [];
 
-          _count: {
-            select: {
-              items: true,
+  if (filters.status && filters.status.length > 0) {
+    const statusArray = Array.isArray(filters.status)
+      ? filters.status
+      : filters.status.split(",").filter(Boolean);
+
+    conditions.push({
+      status: {
+        in: statusArray,
+      },
+    });
+  }
+  // if (filters.fromDate) {
+  //   conditions.push({ createdAt: { gte: filters.fromDate } });
+  // }
+
+  // if (filters.toDate) {
+  //   conditions.push({ createdAt: { lte: filters.toDate } });
+  // }
+
+  // if (filters.totalRange) {
+  //   conditions.push({
+  //     total: {
+  //       _sum: {
+  //         gte: filters.totalRange[0],
+  //         lte: filters.totalRange[1],
+  //       },
+  //     },
+  //   });
+  // }
+
+  // if (filters.itemsRange) {
+  //   conditions.push({
+  //     items: {
+  //       _count: {
+  //         gte: filters.itemsRange[0],
+  //         lte: filters.itemsRange[1],
+  //       },
+  //     },
+  //   });
+  // }
+
+  if (conditions.length === 0) return {};
+
+  return {
+    where: {
+      AND: conditions,
+    },
+  };
+}
+
+export const getOrdersCached = withAdminAuth(
+  async (columnInput, sort, filters) => {
+    const columnInputFiltered = filterOrders(columnInput);
+    const filteredOptions = filterOptions(filters);
+    return unstable_cache(
+      async () => {
+        return prisma.order.findMany({
+          ...columnInputFiltered,
+          ...filteredOptions,
+          include: {
+            user: {
+              select: {
+                email: true,
+              },
+            },
+
+            _count: {
+              select: {
+                items: true,
+              },
             },
           },
-        },
-        orderBy: sortOrders(sort),
-      });
-    },
-    [
-      "orders",
-      `id-${columnInput.id}`,
-      `email-${columnInput.email}`,
-      `sort-${sort}`,
-    ],
-    { revalidate: 60, tags: ["orders"] },
-  )();
-});
+          orderBy: sortOrders(sort),
+        });
+      },
+      [
+        "orders",
+        `id-${columnInput.id}`,
+        `email-${columnInput.email}`,
+        `sort-${sort}`,
+        `status-${JSON.stringify(filters)}`,
+      ],
+      { revalidate: 60, tags: ["orders"] },
+    )();
+  },
+);

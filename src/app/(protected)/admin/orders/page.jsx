@@ -4,13 +4,22 @@ import OrderTableLoader from "@/features/admin/orders/components/order-table-loa
 import OrderTableHeader from "@/features/admin/orders/components/order-table-header";
 
 export default async function OrdersPage({ searchParams }) {
-  const { id = "", email = "", sort = "newest" } = await searchParams;
+  const {
+    id = "",
+    email = "",
+    sort = "newest",
+    ...filters
+  } = await searchParams;
 
   return (
     <>
       <OrderTableHeader />
       <Suspense fallback={<OrderLoading />}>
-        <OrderTableLoader columnInput={{ id, email }} sort={sort} />
+        <OrderTableLoader
+          columnInput={{ id, email }}
+          sort={sort}
+          filters={filters}
+        />
       </Suspense>
     </>
   );
