@@ -150,6 +150,7 @@ export const createOrder = async ({
     revalidateTag("products", { expire: 0 });
     revalidateTag("client-products", { expire: 0 });
     revalidateTag(`cart-items-${userId}`, { expire: 0 });
+    revalidateTag("orders", { expire: 0 });
   }
 
   return result;
