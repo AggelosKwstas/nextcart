@@ -8,6 +8,7 @@ export default async function OrdersPage({ searchParams }) {
     id = "",
     email = "",
     sort = "newest",
+    page = "1",
     ...filters
   } = await searchParams;
 
@@ -19,6 +20,7 @@ export default async function OrdersPage({ searchParams }) {
           columnInput={{ id, email }}
           sort={sort}
           filters={filters}
+          page={page}
         />
       </Suspense>
     </>

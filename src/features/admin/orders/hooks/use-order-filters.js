@@ -20,6 +20,13 @@ const filterParsers = {
 };
 
 export function useOrderFilters() {
+  const [page, setPage] = useQueryState(
+    "page",
+    parseAsInteger.withDefault(1).withOptions({
+      shallow: false,
+    }),
+  );
+
   const [columnInput, setColumnInput] = useQueryStates(columnInputParsers, {
     shallow: false,
     throttleMs: 500,
@@ -61,5 +68,7 @@ export function useOrderFilters() {
     setFilters,
     handleFilterChange,
     clearFilters,
+    page,
+    setPage,
   };
 }

@@ -6,3 +6,5 @@ export const ORDER_STATUSES = [
   "DELIVERED",
   "CANCELED",
 ];
+
+export const DEFAULT_ORDERS_PAGE_SIZE = 10;

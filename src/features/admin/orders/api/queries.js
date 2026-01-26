@@ -120,7 +120,7 @@ function filterOptions(filters) {
 }
 
 export const getOrdersCached = withAdminAuth(
-  async (columnInput, sort, filters) => {
+  async (columnInput, sort, filters, skip, take) => {
     const columnInputFiltered = filterOrders(columnInput);
     const filteredOptions = filterOptions(filters);
     return unstable_cache(
@@ -142,6 +142,8 @@ export const getOrdersCached = withAdminAuth(
             },
           },
           orderBy: sortOrders(sort),
+          skip,
+          take,
         });
       },
       [
@@ -150,6 +152,32 @@ export const getOrdersCached = withAdminAuth(
         `email-${columnInput.email}`,
         `sort-${sort}`,
         `status-${JSON.stringify(filters)}`,
+        `skip-${skip}`,
+        `take-${take}`,
+      ],
+      { revalidate: 60, tags: ["orders"] },
+    )();
+  },
+);
+
+export const getOrderCountCached = withAdminAuth(
+  async (columnInput, filters, skip, take) => {
+    const columnInputFiltered = filterOrders(columnInput);
+    const filteredOptions = filterOptions(filters);
+    return unstable_cache(
+      async () => {
+        return prisma.order.count({
+          ...columnInputFiltered,
+          ...filteredOptions,
+        });
+      },
+      [
+        "orders-count",
+        `id-${columnInput.id}`,
+        `email-${columnInput.email}`,
+        `status-${JSON.stringify(filters)}`,
+        `skip-${skip}`,
+        `take-${take}`,
       ],
       { revalidate: 60, tags: ["orders"] },
     )();

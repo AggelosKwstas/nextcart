@@ -40,7 +40,7 @@ export default function OrderTable({ orders }) {
             <TableCell>
               <StatusBadge status={order.status} />
             </TableCell>
-            <TableCell>{order.total} €</TableCell>
+            <TableCell>{order.total.toFixed(2)} €</TableCell>
             <TableCell>{order._count.items}</TableCell>
             <TableCell>
               {new Date(order.createdAt).toLocaleDateString()}
