@@ -7,6 +7,8 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import DeleteOrder from "./delete-order";
+import EditOrder from "./edit-order";
 
 export default function OrderTableActions({ order }) {
   return (
@@ -17,8 +19,8 @@ export default function OrderTableActions({ order }) {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        {/* <EditCategory category={category} />
-        <DeleteCategory category={category} /> */}
+        <EditOrder order={order} />
+        <DeleteOrder order={order} />
       </DropdownMenuContent>
     </DropdownMenu>
   );

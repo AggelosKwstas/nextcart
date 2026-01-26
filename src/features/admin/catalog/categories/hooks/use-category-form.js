@@ -23,7 +23,7 @@ export default function useCategoryForm(mode = "create", data = null) {
   const updateOptimistic = context?.updateOptimistic;
   const form = useForm({
     resolver: zodResolver(
-      mode === "create" ? CreateCategorySchema : UpdateCategorySchema
+      mode === "create" ? CreateCategorySchema : UpdateCategorySchema,
     ),
     defaultValues: {
       name: "",
@@ -39,11 +39,10 @@ export default function useCategoryForm(mode = "create", data = null) {
         if (mode === "update" && updateOptimistic) {
           updateOptimistic({ type: "update", id: data.id, data });
         }
-        console.log("debug data", data);
         const res = await onSubmit(data);
         if (!res.success) {
           toast.error(
-            parseActionError(res.error, "Failed to " + mode + " category")
+            parseActionError(res.error, "Failed to " + mode + " category"),
           );
           return;
         }
@@ -53,14 +52,14 @@ export default function useCategoryForm(mode = "create", data = null) {
         toast.success(
           mode === "create"
             ? "Category created successfully"
-            : "Category updated successfully"
+            : "Category updated successfully",
         );
       });
     },
     (errors) => {
       const firstError = Object.values(errors)[0];
       toast.error(firstError?.message || "Please fix form errors");
-    }
+    },
   );
 
   useEffect(() => {

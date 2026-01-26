@@ -5,6 +5,7 @@ import {
 import OrderTable from "./order-table";
 import { DEFAULT_ORDERS_PAGE_SIZE } from "../contant";
 import OrderTableFooter from "./order-table-footer";
+import { OrderProvider } from "@/features/admin/orders/components/context/order-context";
 
 export default async function OrderTableLoader({
   columnInput,
@@ -26,7 +27,9 @@ export default async function OrderTableLoader({
 
   return (
     <div className="border rounded-md mt-4">
-      <OrderTable orders={orders} />
+      <OrderProvider orders={orders}>
+        <OrderTable orders={orders} />
+      </OrderProvider>
       <OrderTableFooter
         currentPage={page}
         totalOrders={orderCount}
