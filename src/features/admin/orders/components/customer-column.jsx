@@ -5,7 +5,7 @@ import { Search } from "lucide-react";
 import { useOrderFilters } from "../hooks/use-order-filters";
 
 export function CustomerColumn() {
-  const { columnInput, setColumnInput } = useOrderFilters();
+  const { columnInput, setColumnInput, setPage } = useOrderFilters();
 
   return (
     <div className="flex flex-col gap-2 py-2 min-w-[100px]">

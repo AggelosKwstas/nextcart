@@ -9,6 +9,7 @@ import {
 import { StatusBadge } from "./status-badge";
 import { IdColumn } from "./id-column";
 import { CustomerColumn } from "./customer-column";
+import OrderTableActions from "./order-table-actions";
 
 export default function OrderTable({ orders }) {
   return (
@@ -45,9 +46,9 @@ export default function OrderTable({ orders }) {
             <TableCell>
               {new Date(order.createdAt).toLocaleDateString()}
             </TableCell>
-            {/* <TableCell className="text-right">
-              <CategoryActions order={order} />
-            </TableCell> */}
+            <TableCell className="text-right">
+              <OrderTableActions order={order} />
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>

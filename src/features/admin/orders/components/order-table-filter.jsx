@@ -54,7 +54,7 @@ export function OrderTableFilter() {
       <PopoverTrigger asChild>
         <Button variant="outline" size="sm" className="h-8 gap-2">
           <Filter className="h-3.5 w-3.5" />
-          <span>Filters</span>
+          <span>Filters Orders</span>
         </Button>
       </PopoverTrigger>
       <PopoverContent

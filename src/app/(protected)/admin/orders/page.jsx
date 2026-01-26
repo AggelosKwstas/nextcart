@@ -15,7 +15,10 @@ export default async function OrdersPage({ searchParams }) {
   return (
     <>
       <OrderTableHeader />
-      <Suspense fallback={<OrderLoading />}>
+      <Suspense
+        fallback={<OrderLoading />}
+        key={JSON.stringify({ sort, page, filters })}
+      >
         <OrderTableLoader
           columnInput={{ id, email }}
           sort={sort}

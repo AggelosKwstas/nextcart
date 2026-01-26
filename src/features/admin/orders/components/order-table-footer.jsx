@@ -6,10 +6,12 @@ export default function OrderTableFooter({
   totalOrders,
   totalPages,
 }) {
+  const showing = Math.min(currentPage * DEFAULT_ORDERS_PAGE_SIZE, totalOrders);
+
   return (
     <div className="flex items-center justify-between px-6 py-3 border-t">
       <p>
-        Showing {currentPage * DEFAULT_ORDERS_PAGE_SIZE} of {totalOrders}
+        Showing {showing} of {totalOrders}
       </p>
       <OrderTablePagination totalPages={totalPages} />
     </div>

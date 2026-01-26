@@ -59,6 +59,10 @@ export function useOrderFilters() {
     });
   };
 
+  const clearFilter = (key) => {
+    setFilters((prev) => ({ ...prev, [key]: null }));
+  };
+
   return {
     columnInput,
     setColumnInput,
@@ -68,6 +72,7 @@ export function useOrderFilters() {
     setFilters,
     handleFilterChange,
     clearFilters,
+    clearFilter,
     page,
     setPage,
   };
