@@ -19290,6 +19290,9 @@ export namespace Prisma {
     id: string | null
     userId: string | null
     type: string | null
+    title: string | null
+    message: string | null
+    audience: string | null
     read: boolean | null
     createdAt: Date | null
   }
@@ -19298,6 +19301,9 @@ export namespace Prisma {
     id: string | null
     userId: string | null
     type: string | null
+    title: string | null
+    message: string | null
+    audience: string | null
     read: boolean | null
     createdAt: Date | null
   }
@@ -19306,7 +19312,9 @@ export namespace Prisma {
     id: number
     userId: number
     type: number
-    payload: number
+    title: number
+    message: number
+    audience: number
     read: number
     createdAt: number
     _all: number
@@ -19317,6 +19325,9 @@ export namespace Prisma {
     id?: true
     userId?: true
     type?: true
+    title?: true
+    message?: true
+    audience?: true
     read?: true
     createdAt?: true
   }
@@ -19325,6 +19336,9 @@ export namespace Prisma {
     id?: true
     userId?: true
     type?: true
+    title?: true
+    message?: true
+    audience?: true
     read?: true
     createdAt?: true
   }
@@ -19333,7 +19347,9 @@ export namespace Prisma {
     id?: true
     userId?: true
     type?: true
-    payload?: true
+    title?: true
+    message?: true
+    audience?: true
     read?: true
     createdAt?: true
     _all?: true
@@ -19414,8 +19430,10 @@ export namespace Prisma {
   export type NotificationGroupByOutputType = {
     id: string
     userId: string
-    type: string
-    payload: JsonValue
+    type: string | null
+    title: string
+    message: string | null
+    audience: string
     read: boolean
     createdAt: Date
     _count: NotificationCountAggregateOutputType | null
@@ -19441,7 +19459,9 @@ export namespace Prisma {
     id?: boolean
     userId?: boolean
     type?: boolean
-    payload?: boolean
+    title?: boolean
+    message?: boolean
+    audience?: boolean
     read?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["notification"]>
@@ -19450,7 +19470,9 @@ export namespace Prisma {
     id?: boolean
     userId?: boolean
     type?: boolean
-    payload?: boolean
+    title?: boolean
+    message?: boolean
+    audience?: boolean
     read?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["notification"]>
@@ -19459,7 +19481,9 @@ export namespace Prisma {
     id?: boolean
     userId?: boolean
     type?: boolean
-    payload?: boolean
+    title?: boolean
+    message?: boolean
+    audience?: boolean
     read?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["notification"]>
@@ -19468,12 +19492,14 @@ export namespace Prisma {
     id?: boolean
     userId?: boolean
     type?: boolean
-    payload?: boolean
+    title?: boolean
+    message?: boolean
+    audience?: boolean
     read?: boolean
     createdAt?: boolean
   }
 
-  export type NotificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "type" | "payload" | "read" | "createdAt", ExtArgs["result"]["notification"]>
+  export type NotificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "type" | "title" | "message" | "audience" | "read" | "createdAt", ExtArgs["result"]["notification"]>
 
   export type $NotificationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Notification"
@@ -19481,8 +19507,10 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       userId: string
-      type: string
-      payload: Prisma.JsonValue
+      type: string | null
+      title: string
+      message: string | null
+      audience: string
       read: boolean
       createdAt: Date
     }, ExtArgs["result"]["notification"]>
@@ -19911,7 +19939,9 @@ export namespace Prisma {
     readonly id: FieldRef<"Notification", 'String'>
     readonly userId: FieldRef<"Notification", 'String'>
     readonly type: FieldRef<"Notification", 'String'>
-    readonly payload: FieldRef<"Notification", 'Json'>
+    readonly title: FieldRef<"Notification", 'String'>
+    readonly message: FieldRef<"Notification", 'String'>
+    readonly audience: FieldRef<"Notification", 'String'>
     readonly read: FieldRef<"Notification", 'Boolean'>
     readonly createdAt: FieldRef<"Notification", 'DateTime'>
   }
@@ -20491,7 +20521,9 @@ export namespace Prisma {
     id: 'id',
     userId: 'userId',
     type: 'type',
-    payload: 'payload',
+    title: 'title',
+    message: 'message',
+    audience: 'audience',
     read: 'read',
     createdAt: 'createdAt'
   };
@@ -20505,13 +20537,6 @@ export namespace Prisma {
   };
 
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
-
-
-  export const JsonNullValueInput: {
-    JsonNull: typeof JsonNull
-  };
-
-  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
   export const QueryMode: {
@@ -20528,15 +20553,6 @@ export namespace Prisma {
   };
 
   export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
-  export const JsonNullValueFilter: {
-    DbNull: typeof DbNull,
-    JsonNull: typeof JsonNull,
-    AnyNull: typeof AnyNull
-  };
-
-  export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
   /**
@@ -20632,20 +20648,6 @@ export namespace Prisma {
    * Reference to a field of type 'OrderStatus[]'
    */
   export type ListEnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Json'
-   */
-  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-  /**
-   * Reference to a field of type 'QueryMode'
-   */
-  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
   /**
    * Deep Input Types
@@ -21682,8 +21684,10 @@ export namespace Prisma {
     NOT?: NotificationWhereInput | NotificationWhereInput[]
     id?: StringFilter<"Notification"> | string
     userId?: StringFilter<"Notification"> | string
-    type?: StringFilter<"Notification"> | string
-    payload?: JsonFilter<"Notification">
+    type?: StringNullableFilter<"Notification"> | string | null
+    title?: StringFilter<"Notification"> | string
+    message?: StringNullableFilter<"Notification"> | string | null
+    audience?: StringFilter<"Notification"> | string
     read?: BoolFilter<"Notification"> | boolean
     createdAt?: DateTimeFilter<"Notification"> | Date | string
   }
@@ -21691,8 +21695,10 @@ export namespace Prisma {
   export type NotificationOrderByWithRelationInput = {
     id?: SortOrder
     userId?: SortOrder
-    type?: SortOrder
-    payload?: SortOrder
+    type?: SortOrderInput | SortOrder
+    title?: SortOrder
+    message?: SortOrderInput | SortOrder
+    audience?: SortOrder
     read?: SortOrder
     createdAt?: SortOrder
   }
@@ -21703,8 +21709,10 @@ export namespace Prisma {
     OR?: NotificationWhereInput[]
     NOT?: NotificationWhereInput | NotificationWhereInput[]
     userId?: StringFilter<"Notification"> | string
-    type?: StringFilter<"Notification"> | string
-    payload?: JsonFilter<"Notification">
+    type?: StringNullableFilter<"Notification"> | string | null
+    title?: StringFilter<"Notification"> | string
+    message?: StringNullableFilter<"Notification"> | string | null
+    audience?: StringFilter<"Notification"> | string
     read?: BoolFilter<"Notification"> | boolean
     createdAt?: DateTimeFilter<"Notification"> | Date | string
   }, "id">
@@ -21712,8 +21720,10 @@ export namespace Prisma {
   export type NotificationOrderByWithAggregationInput = {
     id?: SortOrder
     userId?: SortOrder
-    type?: SortOrder
-    payload?: SortOrder
+    type?: SortOrderInput | SortOrder
+    title?: SortOrder
+    message?: SortOrderInput | SortOrder
+    audience?: SortOrder
     read?: SortOrder
     createdAt?: SortOrder
     _count?: NotificationCountOrderByAggregateInput
@@ -21727,8 +21737,10 @@ export namespace Prisma {
     NOT?: NotificationScalarWhereWithAggregatesInput | NotificationScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Notification"> | string
     userId?: StringWithAggregatesFilter<"Notification"> | string
-    type?: StringWithAggregatesFilter<"Notification"> | string
-    payload?: JsonWithAggregatesFilter<"Notification">
+    type?: StringNullableWithAggregatesFilter<"Notification"> | string | null
+    title?: StringWithAggregatesFilter<"Notification"> | string
+    message?: StringNullableWithAggregatesFilter<"Notification"> | string | null
+    audience?: StringWithAggregatesFilter<"Notification"> | string
     read?: BoolWithAggregatesFilter<"Notification"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Notification"> | Date | string
   }
@@ -22817,8 +22829,10 @@ export namespace Prisma {
   export type NotificationCreateInput = {
     id?: string
     userId: string
-    type: string
-    payload: JsonNullValueInput | InputJsonValue
+    type?: string | null
+    title: string
+    message?: string | null
+    audience: string
     read?: boolean
     createdAt?: Date | string
   }
@@ -22826,8 +22840,10 @@ export namespace Prisma {
   export type NotificationUncheckedCreateInput = {
     id?: string
     userId: string
-    type: string
-    payload: JsonNullValueInput | InputJsonValue
+    type?: string | null
+    title: string
+    message?: string | null
+    audience: string
     read?: boolean
     createdAt?: Date | string
   }
@@ -22835,8 +22851,10 @@ export namespace Prisma {
   export type NotificationUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
-    type?: StringFieldUpdateOperationsInput | string
-    payload?: JsonNullValueInput | InputJsonValue
+    type?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    audience?: StringFieldUpdateOperationsInput | string
     read?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -22844,8 +22862,10 @@ export namespace Prisma {
   export type NotificationUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
-    type?: StringFieldUpdateOperationsInput | string
-    payload?: JsonNullValueInput | InputJsonValue
+    type?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    audience?: StringFieldUpdateOperationsInput | string
     read?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -22853,8 +22873,10 @@ export namespace Prisma {
   export type NotificationCreateManyInput = {
     id?: string
     userId: string
-    type: string
-    payload: JsonNullValueInput | InputJsonValue
+    type?: string | null
+    title: string
+    message?: string | null
+    audience: string
     read?: boolean
     createdAt?: Date | string
   }
@@ -22862,8 +22884,10 @@ export namespace Prisma {
   export type NotificationUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
-    type?: StringFieldUpdateOperationsInput | string
-    payload?: JsonNullValueInput | InputJsonValue
+    type?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    audience?: StringFieldUpdateOperationsInput | string
     read?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -22871,8 +22895,10 @@ export namespace Prisma {
   export type NotificationUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
-    type?: StringFieldUpdateOperationsInput | string
-    payload?: JsonNullValueInput | InputJsonValue
+    type?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    message?: NullableStringFieldUpdateOperationsInput | string | null
+    audience?: StringFieldUpdateOperationsInput | string
     read?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -23757,35 +23783,14 @@ export namespace Prisma {
     id?: SortOrder
     createdAt?: SortOrder
   }
-  export type JsonFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
 
   export type NotificationCountOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
     type?: SortOrder
-    payload?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    audience?: SortOrder
     read?: SortOrder
     createdAt?: SortOrder
   }
@@ -23794,6 +23799,9 @@ export namespace Prisma {
     id?: SortOrder
     userId?: SortOrder
     type?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    audience?: SortOrder
     read?: SortOrder
     createdAt?: SortOrder
   }
@@ -23802,34 +23810,11 @@ export namespace Prisma {
     id?: SortOrder
     userId?: SortOrder
     type?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    audience?: SortOrder
     read?: SortOrder
     createdAt?: SortOrder
-  }
-  export type JsonWithAggregatesFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedJsonFilter<$PrismaModel>
-    _max?: NestedJsonFilter<$PrismaModel>
   }
 
   export type SessionCreateNestedManyWithoutUserInput = {
@@ -24929,29 +24914,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumOrderStatusFilter<$PrismaModel>
     _max?: NestedEnumOrderStatusFilter<$PrismaModel>
-  }
-  export type NestedJsonFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
-        Required<NestedJsonFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
-
-  export type NestedJsonFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type SessionCreateWithoutUserInput = {

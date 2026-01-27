@@ -7,6 +7,7 @@ import {
   getUserCart,
 } from "@/features/client/orders/api/queries";
 import { createOrder } from "@/features/client/orders/api/actions";
+import { createNotification } from "@/actions";
 
 async function handleCheckoutCompleted(event) {
   const session = event.data.object;
@@ -60,13 +61,21 @@ async function handleCheckoutCompleted(event) {
       : session.amount_total + 5;
 
   try {
-    await createOrder({
+    const newOrder = await createOrder({
       eventId,
       userId,
       cartId,
       addressId,
       stripeSessionId: session.id,
       amountTotal: total,
+    });
+
+    await createNotification({
+      userId,
+      title: "Order Confirmation",
+      message: `A new order has been placed successfully. Order ID: ${newOrder.id}`,
+      type: "SUCCESS",
+      audience: "admin",
     });
 
     console.log(
