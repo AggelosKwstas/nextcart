@@ -129,3 +129,42 @@ export async function removeFromCart(cartItemId, userId) {
     };
   }
 }
+
+export async function mapProductCategoryId(categoryId) {
+  try {
+    if (!categoryId) {
+      return { success: false, error: "Category ID is required" };
+    }
+
+    const getCachedProductCategory = unstable_cache(
+      async () => {
+        const parentId = await prisma.category.findUnique({
+          where: { id: categoryId },
+          select: {
+            parentId: true,
+          },
+        });
+        const productCategory = await prisma.category.findUnique({
+          where: { id: parentId.parentId },
+          select: {
+            name: true,
+          },
+        });
+        return productCategory;
+      },
+      ["product-category", categoryId],
+      {
+        revalidate: 30,
+        tags: ["product-category", `product-category-${categoryId}`],
+      },
+    );
+
+    const productCategory = await getCachedProductCategory();
+    return { success: true, data: productCategory };
+  } catch (error) {
+    return {
+      success: false,
+      error: error.message || "Failed to fetch product",
+    };
+  }
+}

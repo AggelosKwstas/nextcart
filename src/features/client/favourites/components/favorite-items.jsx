@@ -59,6 +59,7 @@ export default function FavoriteItems({ userId, initialProducts }) {
             key={product.id}
             product={product}
             onRemove={() => handleRemoveFromFavorite(product.id)}
+            isHoverLinkEnabled={true}
           />
         ))}
       </div>

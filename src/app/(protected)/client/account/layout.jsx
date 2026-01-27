@@ -17,12 +17,12 @@ export default async function AccountLayout({ children }) {
             </Link>
           </Button>
 
-          <div className="flex gap-6 min-h-[350px]">
-            <div className="bg-sidebar rounded-xl shadow-sm p-6">
+          <div className="flex gap-6">
+            <div className="bg-sidebar rounded-xl shadow-sm p-6 min-h-[350px] max-h-[350px]">
               <AccountSidebar />
             </div>
 
-            <div className="flex-1 bg-sidebar rounded-xl shadow-sm p-6">
+            <div className="flex-1 bg-sidebar rounded-xl shadow-sm p-6 min-h-[350px]">
               {children}
             </div>
           </div>

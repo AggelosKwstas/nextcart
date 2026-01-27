@@ -5,8 +5,11 @@ import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
+import { useRouter } from "next/navigation";
+import { mapProductCategoryId } from "../api/actions";
 
 export function ProductCard({
+  isHoverLinkEnabled,
   product,
   onRemove,
   isPending,
@@ -14,12 +17,23 @@ export function ProductCard({
   secondaryText,
   className,
 }) {
+  const router = useRouter();
+
   return (
     <div
       className={cn(
         "flex gap-4 p-3 border rounded-lg hover:bg-accent/50 transition-colors group",
+        isHoverLinkEnabled && "hover:cursor-pointer",
         className,
       )}
+      onClick={async () => {
+        if (isHoverLinkEnabled) {
+          const category = await mapProductCategoryId(product.categoryId);
+          router.push(
+            `/client/catalog/${category.data.name.toLowerCase()}/${product.slug}`,
+          );
+        }
+      }}
     >
       <div className="relative w-16 h-16 rounded overflow-hidden shrink-0">
         <Image

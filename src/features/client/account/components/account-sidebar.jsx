@@ -28,7 +28,7 @@ export default function AccountSidebar() {
               variant={isActive ? "secondary" : "ghost"}
               className={cn(
                 "w-full justify-start gap-3",
-                isActive && "bg-secondary font-medium"
+                isActive && "bg-secondary font-medium",
               )}
               asChild
             >
