@@ -8,6 +8,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { getCurrentUserId } from "@/lib/auth-utils";
 import { getNotifications } from "@/actions";
+import AppAlert from "@/components/app-alert";
 
 export default async function Notifications() {
   const userId = await getCurrentUserId();
@@ -39,7 +40,11 @@ export default async function Notifications() {
           {notifications?.length > 0
             ? notifications.map((notification) => (
                 <div key={notification.id}>
-                  <p>{notification.message}</p>
+                  <AppAlert
+                    title={notification.title}
+                    description={notification.message}
+                    type={notification.type}
+                  />
                 </div>
               ))
             : "No notifications"}
