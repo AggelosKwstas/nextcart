@@ -67,3 +67,13 @@ export async function getUserCart(userId) {
     select: { id: true, userId: true },
   });
 }
+
+export async function getUserOrders(userId) {
+  return prisma.order.findMany({
+    where: { userId },
+    include: {
+      address: true,
+      items: true,
+    },
+  });
+}
