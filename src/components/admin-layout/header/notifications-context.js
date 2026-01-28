@@ -1,6 +1,12 @@
 "use client";
 
-import { createContext, useContext, useOptimistic, useTransition } from "react";
+import {
+  useState,
+  createContext,
+  useContext,
+  useOptimistic,
+  useTransition,
+} from "react";
 import { markNotificationAsRead } from "@/actions";
 
 export const NotificationsContext = createContext();
@@ -10,42 +16,43 @@ export const NotificationsProvider = ({
   children,
 }) => {
   const [isPending, startTransition] = useTransition();
-  const [notifications, setNotifications] = useOptimistic(
-    initialNotifications,
+  const [notifications, setNotifications] = useState(initialNotifications);
+  const [optimisticNotifications, setOptimistic] = useOptimistic(
+    notifications,
     (state, action) => {
       switch (action.type) {
         case "markAsRead":
           return state.map((n) =>
             n.id === action.id ? { ...n, read: true } : n,
           );
-        case "add":
-          return [...state, action.notification];
         default:
           return state;
       }
     },
   );
 
-  const markAsRead = async (notificationId) => {
+  const markAsRead = async (id) => {
     startTransition(async () => {
-      setNotifications({ type: "markAsRead", id: notificationId });
-      const res = await markNotificationAsRead(notificationId);
-      if (!res.success) {
+      setOptimistic({ type: "markAsRead", id });
+      const res = await markNotificationAsRead(id);
+      if (res.success) {
+        setNotifications((prev) =>
+          prev.map((n) => (n.id === id ? { ...n, read: true } : n)),
+        );
+      } else {
         throw new Error(res.error ?? "Failed to mark as read");
       }
     });
   };
 
   const addNotification = (notification) => {
-    startTransition(() => {
-      setNotifications({ type: "add", notification });
-    });
+    setNotifications((prev) => [...prev, notification]);
   };
 
   return (
     <NotificationsContext.Provider
       value={{
-        notifications,
+        notifications: optimisticNotifications,
         addNotification,
         markAsRead,
         isPending,

@@ -43,8 +43,12 @@ export default function NotificationsPopover() {
       <PopoverContent className="w-120 p-0" align="end">
         <Tabs defaultValue="new" className="w-full">
           <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="new">New</TabsTrigger>
-            <TabsTrigger value="read">Read</TabsTrigger>
+            <TabsTrigger value="new">
+              New ({unreadNotifications?.length})
+            </TabsTrigger>
+            <TabsTrigger value="read">
+              Read ({readNotifications?.length})
+            </TabsTrigger>
           </TabsList>
           <div className="p-4 text-center text-sm text-muted-foreground max-h-[300px] overflow-y-auto">
             <TabsContent value="new" className="mt-0 flex flex-col gap-2">
