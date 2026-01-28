@@ -4,6 +4,8 @@ import { withAdminAuth } from "@/lib/guards";
 import { prisma } from "@/lib/prisma";
 import { updateTag } from "next/cache";
 import { ORDER_STATUSES } from "@/features/admin/orders/contant";
+import { pusherServer } from "@/lib/pusher";
+import { createNotification } from "@/actions";
 
 export const deleteOrderById = withAdminAuth(async (id, status) => {
   if (!ORDER_STATUSES.includes(status)) {
@@ -29,6 +31,14 @@ export const deleteOrderById = withAdminAuth(async (id, status) => {
   }
 });
 
+export async function newOrderPusherNotification(userId, orderId, data) {
+  await pusherServer.trigger(`client-${userId}`, "order-status-updated", {
+    title: "Order status updated",
+    message: `Order with reference number ${orderId} has been updated`,
+    data,
+  });
+}
+
 export const updateOrderStatus = withAdminAuth(async (id, status) => {
   if (!ORDER_STATUSES.includes(status)) {
     return {
@@ -46,6 +56,21 @@ export const updateOrderStatus = withAdminAuth(async (id, status) => {
         status,
       },
     });
+
+    const notification = await createNotification({
+      userId: order.userId,
+      title: `Order status updated: ${status}`,
+      message: `Order with reference number ${order.id} has been updated`,
+      type: status.toUpperCase(),
+      audience: "client",
+    });
+
+    await newOrderPusherNotification(
+      order.userId,
+      order.id,
+      notification.notification,
+    );
+
     updateTag("orders");
     return { success: true, data: order };
   } catch (error) {
