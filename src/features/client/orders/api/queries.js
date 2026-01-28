@@ -9,9 +9,9 @@ export const getUserAddress = (userId) =>
       });
       return address;
     },
-    ["userAddress", userId],
+    ["address", userId],
     {
-      tags: ["userAddress", `userAddress-${userId}`],
+      tags: ["address", `address-${userId}`],
       revalidate: 60 * 60 * 24, // 24 hours
     },
   )();

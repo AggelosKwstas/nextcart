@@ -8,6 +8,7 @@ import {
 } from "@/features/client/orders/api/queries";
 import { createOrder } from "@/features/client/orders/api/actions";
 import { createNotification } from "@/actions";
+import { newOrderPusherNotification } from "@/actions";
 
 async function handleCheckoutCompleted(event) {
   const session = event.data.object;
@@ -70,13 +71,15 @@ async function handleCheckoutCompleted(event) {
       amountTotal: total,
     });
 
-    await createNotification({
+    const notification = await createNotification({
       userId,
       title: "Order Confirmation",
       message: `A new order has been placed successfully. Order ID: ${newOrder.id}`,
       type: "SUCCESS",
       audience: "admin",
     });
+
+    await newOrderPusherNotification(newOrder.id, notification.notification);
 
     console.log(
       `[Stripe Webhook] Successfully processed checkout for user ${userId}`,

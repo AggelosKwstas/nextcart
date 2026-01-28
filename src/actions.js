@@ -1,6 +1,6 @@
 "use server";
 import { prisma } from "@/lib/prisma";
-import { unstable_cache, updateTag } from "next/cache";
+import { unstable_cache, updateTag, revalidateTag } from "next/cache";
 import { pusherServer } from "@/lib/pusher";
 
 export async function getAuthProvider(userId) {
@@ -75,7 +75,7 @@ export async function updateAddress(userId, addressData) {
       },
     });
 
-    updateTag("address"); // Invalidate address cache
+    updateTag("address", userId); // Invalidate address cache
 
     return { success: true, address };
   } catch (err) {
@@ -116,6 +116,14 @@ export async function getNotifications(userId, role) {
   }
 }
 
+export async function newOrderPusherNotification(orderId, data) {
+  await pusherServer.trigger("admin", "new-order-created", {
+    title: "New order created",
+    message: `New order with reference number ${orderId} has been created`,
+    data,
+  });
+}
+
 export async function createNotification({
   userId,
   title,
@@ -138,7 +146,7 @@ export async function createNotification({
       },
     });
 
-    updateTag("notifications");
+    revalidateTag("notifications", { expire: 0 });
 
     return { success: true, notification };
   } catch (err) {
@@ -147,9 +155,22 @@ export async function createNotification({
   }
 }
 
-export async function newOrderNotification(orderId) {
-  await pusherServer.trigger("new-order-created", "new-order-created", {
-    title: "New order created",
-    message: `New order with reference number ${orderId} has been created`,
-  });
-}
+export const markNotificationAsRead = async (notificationId) => {
+  try {
+    if (!notificationId) {
+      return { success: false, error: "Notification ID is required" };
+    }
+
+    const notification = await prisma.notification.update({
+      where: { id: notificationId },
+      data: { read: true },
+    });
+
+    revalidateTag("notifications", { expire: 0 });
+
+    return { success: true, notification };
+  } catch (err) {
+    console.error(err);
+    return { success: false, error: err.message };
+  }
+};
