@@ -11,7 +11,7 @@ export const auth = betterAuth({
       role: {
         type: "string",
         required: false,
-        defaultValue: "admin",
+        defaultValue: "client",
         input: false,
       },
     },

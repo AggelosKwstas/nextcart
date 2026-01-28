@@ -19,7 +19,7 @@ export default function AppAlert({ title, description, type }) {
       <AlertTitle className="text-sm font-semibold leading-tight mb-1">
         {title}
       </AlertTitle>
-      <AlertDescription className="text-xs leading-relaxed break-words">
+      <AlertDescription className="text-xs leading-relaxed wrap-break-word">
         {description}
       </AlertDescription>
     </Alert>

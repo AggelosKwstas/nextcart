@@ -6,25 +6,22 @@ import { signIn } from "@/lib/auth-client";
 
 export function useSignIn() {
   const router = useRouter();
+
   const handleSignIn = async (data) => {
     try {
-      const { error, session } = await signIn.email(data);
+      const { error } = await signIn.email(data);
 
       if (error) {
         toast.error(error.message || "Something went wrong in Signin");
-        return { sucess: false, error };
+        return { success: false, error };
       }
 
-      const user = session?.user;
-
-      const redirectTo =
-        user?.role === "admin" ? "/admin/dashboard" : "/client/catalog";
-
       toast.success("Signin successful");
-      router.push(redirectTo);
+      router.push("/auth/callback");
+      router.refresh();
     } catch (err) {
       toast.error(err.message || "Something went wrong in Signin");
-      return { sucess: false, error: err };
+      return { success: false, error: err };
     }
   };
 
