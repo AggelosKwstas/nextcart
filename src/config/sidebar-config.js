@@ -7,7 +7,6 @@ import {
   Box,
   LayoutGrid,
   Tag,
-  SlidersHorizontal,
 } from "lucide-react";
 
 export const mainNavItems = [

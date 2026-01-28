@@ -5,7 +5,7 @@ import { Search } from "lucide-react";
 import { useOrderFilters } from "../hooks/use-order-filters";
 
 export function CustomerColumn() {
-  const { columnInput, setColumnInput, setPage } = useOrderFilters();
+  const { columnInput, handleColumnInputChange } = useOrderFilters();
 
   return (
     <div className="flex flex-col gap-2 py-2 min-w-[100px]">
@@ -16,7 +16,7 @@ export function CustomerColumn() {
           placeholder="Filter email..."
           className="pl-7 h-8 text-[11px] bg-muted/40 border-transparent transition-all focus-visible:bg-background focus-visible:ring-1 focus-visible:border-input"
           value={columnInput.email}
-          onChange={(e) => setColumnInput({ email: e.target.value })}
+          onChange={(e) => handleColumnInputChange({ email: e.target.value })}
         />
       </div>
     </div>

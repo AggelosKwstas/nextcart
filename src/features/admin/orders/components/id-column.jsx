@@ -5,7 +5,7 @@ import { Search } from "lucide-react";
 import { useOrderFilters } from "../hooks/use-order-filters";
 
 export function IdColumn() {
-  const { columnInput, setColumnInput } = useOrderFilters();
+  const { columnInput, handleColumnInputChange } = useOrderFilters();
 
   return (
     <div className="flex flex-col gap-2 py-2 min-w-[120px]">
@@ -16,7 +16,7 @@ export function IdColumn() {
           placeholder="Filter ID..."
           className="pl-7 h-8 text-[11px] bg-muted/40 border-transparent transition-all focus-visible:bg-background focus-visible:ring-1 focus-visible:border-input"
           value={columnInput.id}
-          onChange={(e) => setColumnInput({ id: e.target.value })}
+          onChange={(e) => handleColumnInputChange({ id: e.target.value })}
         />
       </div>
     </div>

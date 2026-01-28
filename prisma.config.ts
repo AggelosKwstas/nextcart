@@ -5,6 +5,7 @@ try {
   // @ts-ignore - loadEnvFile is available in recent Node versions
   process.loadEnvFile(".env.local");
 } catch (_e) {
+  console.log(_e);
   // Ignore if file doesn't exist
 }
 

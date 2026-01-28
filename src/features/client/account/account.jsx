@@ -1,4 +1,3 @@
-import { Separator } from "@/components/ui/separator";
 import AccountItems from "./account-items";
 
 export default function Account() {
