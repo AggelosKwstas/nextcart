@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { useParams } from "next/navigation";
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, index }) {
   const { slug } = useParams();
   const mainImage = product.images?.[0] || "https://placehold.co/400x500";
   const totalStock =
@@ -26,6 +26,7 @@ export default function ProductCard({ product }) {
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-105"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            priority={index < 4}
           />
 
           <div className="absolute top-3 left-3 flex flex-col gap-2">
