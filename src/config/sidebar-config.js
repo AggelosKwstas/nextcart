@@ -45,11 +45,6 @@ export const managementNavItems = [
       },
     ],
   },
-  {
-    title: "Customers",
-    url: "/admin/customers",
-    icon: Users,
-  },
 ];
 
 export const settingsNavItems = [

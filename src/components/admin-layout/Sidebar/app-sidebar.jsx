@@ -19,12 +19,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import {
-  mainNavItems,
-  managementNavItems,
-  settingsNavItems,
-  isPathActive,
-} from "@/config/sidebar-config";
+import { managementNavItems, isPathActive } from "@/config/sidebar-config";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
@@ -35,14 +30,10 @@ function NavItem({ item, pathname }) {
   const isActive = item.subItems ? false : isPathActive(pathname, item.url);
 
   if (item.subItems) {
-    const isSubActive = item.subItems.some((sub) =>
-      isPathActive(pathname, sub.url)
-    );
-
     return (
-      <Collapsible defaultOpen={isSubActive} className="group/collapsible">
+      <Collapsible defaultOpen={true} className="group/collapsible">
         <SidebarMenuItem>
-          <CollapsibleTrigger asChild>
+          <CollapsibleTrigger asChild className="group/collapsible">
             <SidebarMenuButton isActive={isActive}>
               <item.icon className="size-4" />
               <span>{item.title}</span>
@@ -116,15 +107,9 @@ export default function AppSidebar() {
         </div>
       </SidebarHeader>
       <SidebarContent>
-        <NavGroup label="Main" items={mainNavItems} pathname={pathname} />
         <NavGroup
           label="Management"
           items={managementNavItems}
-          pathname={pathname}
-        />
-        <NavGroup
-          label="Settings"
-          items={settingsNavItems}
           pathname={pathname}
         />
       </SidebarContent>
