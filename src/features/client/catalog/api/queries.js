@@ -9,7 +9,7 @@ export async function getClientProductsCached() {
       });
     },
     ["client-products"],
-    { revalidate: 60, tags: ["client-products"] }
+    { revalidate: 60, tags: ["client-products"] },
   )();
 }
 
@@ -21,7 +21,7 @@ export async function getClientCategoriesCached() {
       });
     },
     ["client-categories"],
-    { revalidate: 60, tags: ["client-categories"] }
+    { revalidate: 60, tags: ["client-categories"] },
   )();
 }
 
@@ -112,7 +112,7 @@ export async function getCategoryWithChildren(slug) {
       });
     },
     [`category-${slug}`],
-    { revalidate: 3600, tags: ["client-categories"] }
+    { revalidate: 3600, tags: ["client-categories"] },
   )();
 }
 
@@ -120,7 +120,7 @@ export async function getFilteredProducts(
   categoryIds,
   searchParams,
   page = 1,
-  limit = 20
+  limit = 20,
 ) {
   const skip = (page - 1) * limit;
 
@@ -161,7 +161,7 @@ export async function getFilteredProducts(
       `page-${page}`,
       `limit-${limit}`,
     ],
-    { revalidate: 60, tags: ["client-products"] }
+    { revalidate: 60, tags: ["client-products"] },
   )();
 }
 
@@ -171,7 +171,7 @@ export async function getAllFilterBrands() {
       return prisma.brand.findMany({ select: { id: true, name: true } });
     },
     ["client-filter-brands"],
-    { revalidate: 3600, tags: ["client-filter-brands"] }
+    { revalidate: 3600, tags: ["client-filter-brands"] },
   )();
 }
 
@@ -188,6 +188,28 @@ export async function getProductBySlug(slug) {
       });
     },
     [`product-${slug}`],
-    { revalidate: 60, tags: ["client-products"] }
+    { revalidate: 60, tags: ["client-products"] },
+  )();
+}
+
+export async function getLatestProducts() {
+  return unstable_cache(
+    async () => {
+      return prisma.product.findMany({
+        where: { isArchived: false },
+        orderBy: { createdAt: "desc" },
+        take: 12,
+        select: {
+          price: true,
+          images: true,
+          description: true,
+          title: true,
+          slug: true,
+          category: true,
+        },
+      });
+    },
+    ["client-latest-products"],
+    { revalidate: 60, tags: ["client-latest-products"] },
   )();
 }

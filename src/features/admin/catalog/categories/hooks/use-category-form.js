@@ -30,6 +30,7 @@ export default function useCategoryForm(mode = "create", data = null) {
       slug: "",
       parentId: null,
       ...data,
+      image: data?.image?.length ? data.image : "",
     },
   });
   const onSubmit = mode === "create" ? createCategory : updateCategory;

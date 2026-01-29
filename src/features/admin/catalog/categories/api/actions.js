@@ -40,6 +40,7 @@ export const createCategory = withAdminAuth(async (data) => {
         name: validatedData.data.name,
         slug: validatedData.data.slug,
         parentId: validatedData.data.parentId,
+        image: validatedData.data.image,
       },
     });
     updateTag("categories");
@@ -70,6 +71,7 @@ export const updateCategory = withAdminAuth(async (data) => {
         name: validatedData.data.name,
         slug: validatedData.data.slug,
         parentId: validatedData.data.parentId,
+        image: validatedData.data.image,
       },
     });
     updateTag("categories");

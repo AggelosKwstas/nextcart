@@ -8144,6 +8144,7 @@ export namespace Prisma {
     name: string | null
     slug: string | null
     parentId: string | null
+    image: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -8153,6 +8154,7 @@ export namespace Prisma {
     name: string | null
     slug: string | null
     parentId: string | null
+    image: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -8162,6 +8164,7 @@ export namespace Prisma {
     name: number
     slug: number
     parentId: number
+    image: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -8173,6 +8176,7 @@ export namespace Prisma {
     name?: true
     slug?: true
     parentId?: true
+    image?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -8182,6 +8186,7 @@ export namespace Prisma {
     name?: true
     slug?: true
     parentId?: true
+    image?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -8191,6 +8196,7 @@ export namespace Prisma {
     name?: true
     slug?: true
     parentId?: true
+    image?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -8273,6 +8279,7 @@ export namespace Prisma {
     name: string
     slug: string | null
     parentId: string | null
+    image: string | null
     createdAt: Date
     updatedAt: Date
     _count: CategoryCountAggregateOutputType | null
@@ -8299,6 +8306,7 @@ export namespace Prisma {
     name?: boolean
     slug?: boolean
     parentId?: boolean
+    image?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     parent?: boolean | Category$parentArgs<ExtArgs>
@@ -8312,6 +8320,7 @@ export namespace Prisma {
     name?: boolean
     slug?: boolean
     parentId?: boolean
+    image?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     parent?: boolean | Category$parentArgs<ExtArgs>
@@ -8322,6 +8331,7 @@ export namespace Prisma {
     name?: boolean
     slug?: boolean
     parentId?: boolean
+    image?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     parent?: boolean | Category$parentArgs<ExtArgs>
@@ -8332,11 +8342,12 @@ export namespace Prisma {
     name?: boolean
     slug?: boolean
     parentId?: boolean
+    image?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type CategoryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "slug" | "parentId" | "createdAt" | "updatedAt", ExtArgs["result"]["category"]>
+  export type CategoryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "slug" | "parentId" | "image" | "createdAt" | "updatedAt", ExtArgs["result"]["category"]>
   export type CategoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     parent?: boolean | Category$parentArgs<ExtArgs>
     children?: boolean | Category$childrenArgs<ExtArgs>
@@ -8362,6 +8373,7 @@ export namespace Prisma {
       name: string
       slug: string | null
       parentId: string | null
+      image: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["category"]>
@@ -8794,6 +8806,7 @@ export namespace Prisma {
     readonly name: FieldRef<"Category", 'String'>
     readonly slug: FieldRef<"Category", 'String'>
     readonly parentId: FieldRef<"Category", 'String'>
+    readonly image: FieldRef<"Category", 'String'>
     readonly createdAt: FieldRef<"Category", 'DateTime'>
     readonly updatedAt: FieldRef<"Category", 'DateTime'>
   }
@@ -20399,6 +20412,7 @@ export namespace Prisma {
     name: 'name',
     slug: 'slug',
     parentId: 'parentId',
+    image: 'image',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -21025,6 +21039,7 @@ export namespace Prisma {
     name?: StringFilter<"Category"> | string
     slug?: StringNullableFilter<"Category"> | string | null
     parentId?: StringNullableFilter<"Category"> | string | null
+    image?: StringNullableFilter<"Category"> | string | null
     createdAt?: DateTimeFilter<"Category"> | Date | string
     updatedAt?: DateTimeFilter<"Category"> | Date | string
     parent?: XOR<CategoryNullableScalarRelationFilter, CategoryWhereInput> | null
@@ -21037,6 +21052,7 @@ export namespace Prisma {
     name?: SortOrder
     slug?: SortOrderInput | SortOrder
     parentId?: SortOrderInput | SortOrder
+    image?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     parent?: CategoryOrderByWithRelationInput
@@ -21053,6 +21069,7 @@ export namespace Prisma {
     NOT?: CategoryWhereInput | CategoryWhereInput[]
     name?: StringFilter<"Category"> | string
     parentId?: StringNullableFilter<"Category"> | string | null
+    image?: StringNullableFilter<"Category"> | string | null
     createdAt?: DateTimeFilter<"Category"> | Date | string
     updatedAt?: DateTimeFilter<"Category"> | Date | string
     parent?: XOR<CategoryNullableScalarRelationFilter, CategoryWhereInput> | null
@@ -21065,6 +21082,7 @@ export namespace Prisma {
     name?: SortOrder
     slug?: SortOrderInput | SortOrder
     parentId?: SortOrderInput | SortOrder
+    image?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: CategoryCountOrderByAggregateInput
@@ -21080,6 +21098,7 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"Category"> | string
     slug?: StringNullableWithAggregatesFilter<"Category"> | string | null
     parentId?: StringNullableWithAggregatesFilter<"Category"> | string | null
+    image?: StringNullableWithAggregatesFilter<"Category"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Category"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Category"> | Date | string
   }
@@ -22160,6 +22179,7 @@ export namespace Prisma {
     id?: string
     name: string
     slug?: string | null
+    image?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     parent?: CategoryCreateNestedOneWithoutChildrenInput
@@ -22172,6 +22192,7 @@ export namespace Prisma {
     name: string
     slug?: string | null
     parentId?: string | null
+    image?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     children?: CategoryUncheckedCreateNestedManyWithoutParentInput
@@ -22182,6 +22203,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     parent?: CategoryUpdateOneWithoutChildrenNestedInput
@@ -22194,6 +22216,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     children?: CategoryUncheckedUpdateManyWithoutParentNestedInput
@@ -22205,6 +22228,7 @@ export namespace Prisma {
     name: string
     slug?: string | null
     parentId?: string | null
+    image?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -22213,6 +22237,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -22222,6 +22247,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -23297,6 +23323,7 @@ export namespace Prisma {
     name?: SortOrder
     slug?: SortOrder
     parentId?: SortOrder
+    image?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -23306,6 +23333,7 @@ export namespace Prisma {
     name?: SortOrder
     slug?: SortOrder
     parentId?: SortOrder
+    image?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -23315,6 +23343,7 @@ export namespace Prisma {
     name?: SortOrder
     slug?: SortOrder
     parentId?: SortOrder
+    image?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -25504,6 +25533,7 @@ export namespace Prisma {
     id?: string
     name: string
     slug?: string | null
+    image?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     parent?: CategoryCreateNestedOneWithoutChildrenInput
@@ -25515,6 +25545,7 @@ export namespace Prisma {
     name: string
     slug?: string | null
     parentId?: string | null
+    image?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     products?: ProductUncheckedCreateNestedManyWithoutCategoryInput
@@ -25529,6 +25560,7 @@ export namespace Prisma {
     id?: string
     name: string
     slug?: string | null
+    image?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     children?: CategoryCreateNestedManyWithoutParentInput
@@ -25539,6 +25571,7 @@ export namespace Prisma {
     id?: string
     name: string
     slug?: string | null
+    image?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     children?: CategoryUncheckedCreateNestedManyWithoutParentInput
@@ -25612,6 +25645,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     parent?: CategoryUpdateOneWithoutChildrenNestedInput
@@ -25623,6 +25657,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     products?: ProductUncheckedUpdateManyWithoutCategoryNestedInput
@@ -25652,6 +25687,7 @@ export namespace Prisma {
     name?: StringFilter<"Category"> | string
     slug?: StringNullableFilter<"Category"> | string | null
     parentId?: StringNullableFilter<"Category"> | string | null
+    image?: StringNullableFilter<"Category"> | string | null
     createdAt?: DateTimeFilter<"Category"> | Date | string
     updatedAt?: DateTimeFilter<"Category"> | Date | string
   }
@@ -25697,6 +25733,7 @@ export namespace Prisma {
     id?: string
     name: string
     slug?: string | null
+    image?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     parent?: CategoryCreateNestedOneWithoutChildrenInput
@@ -25708,6 +25745,7 @@ export namespace Prisma {
     name: string
     slug?: string | null
     parentId?: string | null
+    image?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     children?: CategoryUncheckedCreateNestedManyWithoutParentInput
@@ -25810,6 +25848,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     parent?: CategoryUpdateOneWithoutChildrenNestedInput
@@ -25821,6 +25860,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     slug?: NullableStringFieldUpdateOperationsInput | string | null
     parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     children?: CategoryUncheckedUpdateManyWithoutParentNestedInput
@@ -26991,6 +27031,7 @@ export namespace Prisma {
     id?: string
     name: string
     slug?: string | null
+    image?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -27013,6 +27054,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     children?: CategoryUpdateManyWithoutParentNestedInput
@@ -27023,6 +27065,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     children?: CategoryUncheckedUpdateManyWithoutParentNestedInput
@@ -27033,6 +27076,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: NullableStringFieldUpdateOperationsInput | string | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

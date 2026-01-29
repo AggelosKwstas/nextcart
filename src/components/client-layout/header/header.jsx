@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Search from "@/components/client-layout/header/search";
 import HeaderActions from "@/components/client-layout/header/header-actions";
 import { getCartItemsCount } from "@/features/client/cart/api/queries";
 import { getCurrentUserId } from "@/lib/auth-utils";
@@ -18,9 +17,6 @@ export default async function Header() {
             height={80}
             loading="eager"
           />
-          <div className="hidden lg:block">
-            <Search />
-          </div>
           <HeaderActions cartItemsCount={cartItemsCount} userId={userId} />
         </div>
       </div>

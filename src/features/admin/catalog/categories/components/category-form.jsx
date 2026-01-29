@@ -9,8 +9,10 @@ import {
   FieldError,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Briefcase } from "lucide-react";
+import { Briefcase, Image as ImageIcon } from "lucide-react";
 import { slugify } from "@/features/admin/catalog/categories/utils";
+import ImageUpload from "@/components/image-upload";
+import { Separator } from "@/components/ui/separator";
 import {
   Select,
   SelectContent,
@@ -91,7 +93,7 @@ export default function CategoryForm() {
                           <SelectItem key={category.id} value={category.id}>
                             {category.name}
                           </SelectItem>
-                        )
+                        ),
                     )}
                   </SelectContent>
                 </Select>
@@ -99,6 +101,36 @@ export default function CategoryForm() {
             />
           </FieldContent>
         </Field>
+      </div>
+
+      <Separator />
+
+      <div className="space-y-4">
+        <div className="flex items-center gap-2 text-primary font-semibold">
+          <ImageIcon className="size-4" />
+          Category Image
+        </div>
+
+        <FieldGroup>
+          <Field>
+            <FieldLabel>Upload category image</FieldLabel>
+            <FieldContent>
+              <Controller
+                name="image"
+                control={control}
+                render={({ field }) => (
+                  <ImageUpload
+                    value={field.value}
+                    onChange={(urls) => field.onChange(urls)}
+                    multiple={false}
+                    folder="categories"
+                  />
+                )}
+              />
+              <FieldError errors={[errors.image]} />
+            </FieldContent>
+          </Field>
+        </FieldGroup>
       </div>
     </div>
   );

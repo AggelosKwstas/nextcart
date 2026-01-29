@@ -180,6 +180,7 @@ exports.Prisma.CategoryScalarFieldEnum = {
   name: 'name',
   slug: 'slug',
   parentId: 'parentId',
+  image: 'image',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
