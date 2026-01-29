@@ -1,17 +1,10 @@
 import { Resend } from "resend";
 
-let resend;
-
-function getResendClient() {
-  if (!resend) {
-    resend = new Resend(process.env.RESEND_API_KEY);
-  }
-  return resend;
-}
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function sendEmail({ to, subject, html }) {
   try {
-    const { data, error } = await getResendClient().emails.send({
+    const { data, error } = await resend.emails.send({
       from: "Threadly <onboarding@resend.dev>",
       to,
       subject,

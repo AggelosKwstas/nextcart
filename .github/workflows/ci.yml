@@ -42,7 +42,7 @@ jobs:
       - name: Generate Prisma Client
         run: pnpm prisma generate
 
-      # 6. Run ESLint (fail on any warnings)
+      # 6. Run ESLint
       - name: Run ESLint
         run: pnpm lint --max-warnings 0
 
@@ -56,3 +56,13 @@ jobs:
         run: pnpm build
         env:
           SKIP_ENV_VALIDATION: true
+          DATABASE_URL: "postgresql://dummy:dummy@localhost:5432/dummy"
+          RESEND_API_KEY: "re_dummy_build_key"
+          STRIPE_SECRET_KEY: "sk_test_dummy_build_key"
+          BETTER_AUTH_SECRET: "dummy-secret-for-ci-build-only"
+          PUSHER_APP_ID: "dummy"
+          PUSHER_SECRET: "dummy"
+          NEXT_PUBLIC_PUSHER_KEY: "dummy"
+          NEXT_PUBLIC_PUSHER_CLUSTER: "us2"
+          GOOGLE_CLIENT_ID: "dummy.apps.googleusercontent.com"
+          GOOGLE_CLIENT_SECRET: "dummy"
