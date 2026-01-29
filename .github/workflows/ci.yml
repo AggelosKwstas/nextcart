@@ -1,0 +1,58 @@
+name: CI
+
+# Trigger on push to any branch and on pull requests
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+# Cancel in-progress runs when a new run is triggered
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-test-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout the code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Setup pnpm
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      # 3. Setup Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      # 4. Install dependencies
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # 5. Generate Prisma Client
+      - name: Generate Prisma Client
+        run: pnpm prisma generate
+
+      # 6. Run ESLint
+      - name: Run ESLint
+        run: pnpm lint
+
+      # 7. Run Tests
+      # Uncomment when you add tests
+      # - name: Run Tests
+      #   run: pnpm test
+
+      # 8. Build the project
+      - name: Build Next.js
+        run: pnpm build
+        env:
+          SKIP_ENV_VALIDATION: true
