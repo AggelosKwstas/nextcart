@@ -2,7 +2,6 @@ import {
   TrendingUp,
   ShoppingCart,
   Package,
-  Users,
   Settings,
   Box,
   LayoutGrid,
