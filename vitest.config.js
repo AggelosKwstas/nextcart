@@ -9,6 +9,7 @@ export default defineConfig({
     setupFiles: ["./test-utils/setup.js"],
     globals: true,
     css: true,
+    exclude: ["**/node_modules/**", "**/tests/e2e/**"],
     coverage: {
       provider: "v8",
       reporter: ["text", "json", "html"],
