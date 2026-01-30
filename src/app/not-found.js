@@ -5,7 +5,7 @@ export default async function NotFound() {
   const session = await getSession();
   const userRole = session?.user?.role;
   const redirectUrl =
-    userRole === "admin" ? "/admin/dashboard" : "/client/catalog";
+    userRole === "admin" ? "/admin/orders" : "/client/catalog";
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen">
@@ -16,7 +16,7 @@ export default async function NotFound() {
           href={redirectUrl}
           className="mt-4 border border-zinc-200 px-4 py-2 rounded-lg hover:bg-zinc-50 transition-colors"
         >
-          Return to {userRole === "admin" ? "dashboard" : "catalog"}
+          Return to {userRole === "admin" ? "orders" : "catalog"}
         </Link>
       ) : (
         <Link

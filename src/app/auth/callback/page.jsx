@@ -11,7 +11,7 @@ export default async function AuthCallbackPage() {
   const userRole = session.user?.role;
 
   if (userRole === "admin") {
-    redirect("/admin/dashboard");
+    redirect("/admin/orders");
   } else {
     redirect("/client/catalog");
   }

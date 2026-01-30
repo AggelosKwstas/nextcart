@@ -99,6 +99,7 @@ export async function fetchCartItems(userId) {
             },
           },
         });
+
         return cart?.items || [];
       },
       ["cart-items", userId],

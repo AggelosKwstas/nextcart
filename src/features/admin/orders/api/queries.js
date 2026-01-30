@@ -123,11 +123,17 @@ export const getOrdersCached = withAdminAuth(
   async (columnInput, sort, filters, skip, take) => {
     const columnInputFiltered = filterOrders(columnInput);
     const filteredOptions = filterOptions(filters);
+
+    const columnConditions = columnInputFiltered.where?.AND || [];
+    const filterConditions = filteredOptions.where?.AND || [];
+    const allConditions = [...columnConditions, ...filterConditions];
+
+    const where = allConditions.length > 0 ? { AND: allConditions } : undefined;
+
     return unstable_cache(
       async () => {
         return prisma.order.findMany({
-          ...columnInputFiltered,
-          ...filteredOptions,
+          ...(where && { where }),
           include: {
             user: {
               select: {
@@ -164,11 +170,17 @@ export const getOrderCountCached = withAdminAuth(
   async (columnInput, filters, skip, take) => {
     const columnInputFiltered = filterOrders(columnInput);
     const filteredOptions = filterOptions(filters);
+
+    const columnConditions = columnInputFiltered.where?.AND || [];
+    const filterConditions = filteredOptions.where?.AND || [];
+    const allConditions = [...columnConditions, ...filterConditions];
+
+    const where = allConditions.length > 0 ? { AND: allConditions } : undefined;
+
     return unstable_cache(
       async () => {
         return prisma.order.count({
-          ...columnInputFiltered,
-          ...filteredOptions,
+          ...(where && { where }),
         });
       },
       [
