@@ -47,7 +47,7 @@ jobs:
         run: pnpm lint --max-warnings 0
 
       # 7. Run Tests
-      - name: Run Tests
+      - name: Run Unit/Integration Tests
         run: pnpm test run
 
       # 8. Build the project
