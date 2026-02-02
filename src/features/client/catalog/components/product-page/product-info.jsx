@@ -33,17 +33,30 @@ export default function ProductInfo({ product, userId }) {
   };
 
   return (
-    <div className="w-full h-full flex flex-col gap-5">
+    <div
+      className="w-full h-full flex flex-col gap-5"
+      data-testid="product-info"
+    >
       <div className="flex justify-between w-full">
-        <h1 className="text-4xl font-bold">{product.title}</h1>
+        <h1 className="text-4xl font-bold" data-testid="product-title">
+          {product.title}
+        </h1>
         <HeartCheckbox productId={product.id} userId={userId} />
       </div>
       <div className="flex flex-col gap-7">
         <div>
-          <h1 className="text-lg font-bold text-muted-foreground">
+          <h1
+            className="text-lg font-bold text-muted-foreground"
+            data-testid="product-brand"
+          >
             {product.brand.name}
           </h1>
-          <h1 className="text-lg font-bold text-primary">€{product.price}</h1>
+          <h1
+            className="text-lg font-bold text-primary"
+            data-testid="product-price"
+          >
+            €{product.price}
+          </h1>
         </div>
         <Separator />
         <ProductSizes
@@ -55,6 +68,7 @@ export default function ProductInfo({ product, userId }) {
           className="rounded-full"
           onClick={handleAddToCart}
           disabled={isPending || !selectedSize || !userId}
+          data-testid="add-to-cart-button"
         >
           {isPending ? (
             <>

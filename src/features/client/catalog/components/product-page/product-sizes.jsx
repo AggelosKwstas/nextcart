@@ -13,6 +13,7 @@ export default function ProductSizes({
           (variant) =>
             variant.stock > 0 && (
               <ToggleGroupItem
+                data-testid="size-button"
                 key={variant.size}
                 value={variant.size}
                 onClick={() => {

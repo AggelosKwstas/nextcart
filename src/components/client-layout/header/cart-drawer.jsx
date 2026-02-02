@@ -43,10 +43,12 @@ export default function CartDrawer({ cartItemsCount, userId }) {
   return (
     <Drawer direction="right" open={isOpen} onOpenChange={handleOpenChange}>
       <DrawerTrigger asChild>
-        <Button variant="outline">
+        <Button variant="outline" data-testid="cart-trigger">
           <div className="flex items-center gap-2">
             <ShoppingCart className="h-4 w-4" />
-            <span className="text-sm">{cartItemsCount}</span>
+            <span className="text-sm" data-testid="cart-items-count">
+              {cartItemsCount}
+            </span>
           </div>
         </Button>
       </DrawerTrigger>
@@ -67,7 +69,10 @@ export default function CartDrawer({ cartItemsCount, userId }) {
 
         <div className="flex-1 overflow-y-auto p-4">
           {isPending ? (
-            <div className="flex items-center justify-center h-full py-12">
+            <div
+              className="flex items-center justify-center h-full py-12"
+              data-testid="cart-loading"
+            >
               <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
             </div>
           ) : cartItems.length === 0 ? (
@@ -79,7 +84,7 @@ export default function CartDrawer({ cartItemsCount, userId }) {
               </p>
             </div>
           ) : (
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4" data-testid="cart-items">
               {cartItems.map((item) => (
                 <CartItem
                   key={item.id}

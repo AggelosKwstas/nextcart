@@ -17,9 +17,10 @@ export default function ProductCard({ product, index }) {
     <Link
       href={`/client/catalog/${slug}/${product.slug}`}
       className="group block h-full"
+      data-testid="product-card"
     >
       <article className="h-full flex flex-col bg-card rounded-xl border border-border overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-primary/30 hover:-translate-y-1">
-        <div className="relative aspect-[4/5] overflow-hidden bg-muted">
+        <div className="relative aspect-4/5 overflow-hidden bg-muted">
           <Image
             src={mainImage}
             alt={product.title}
@@ -50,7 +51,10 @@ export default function ProductCard({ product, index }) {
 
         <div className="p-4 flex-1 flex flex-col">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+            <span
+              className="text-xs font-medium text-muted-foreground uppercase tracking-wide"
+              data-testid="product-brand"
+            >
               {product.brand?.name}
             </span>
             <span className="text-xs text-muted-foreground">
@@ -58,7 +62,10 @@ export default function ProductCard({ product, index }) {
             </span>
           </div>
 
-          <h3 className="font-semibold text-foreground line-clamp-2 group-hover:text-primary transition-colors">
+          <h3
+            className="font-semibold text-foreground line-clamp-2 group-hover:text-primary transition-colors"
+            data-testid="product-title"
+          >
             {product.title}
           </h3>
 

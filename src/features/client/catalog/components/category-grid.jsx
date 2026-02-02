@@ -18,6 +18,7 @@ export default function CategoryGrid() {
             key={category.id}
             href={`/client/catalog/${category.slug}`}
             className="group"
+            data-testid="category-card"
           >
             <div className="border border-border rounded-xl p-2 transition-all duration-300 hover:border-primary hover:shadow-lg hover:shadow-primary/10 bg-card/50 backdrop-blur-sm flex items-center gap-5">
               <div className="shrink-0 w-32 h-32 flex items-center justify-center">

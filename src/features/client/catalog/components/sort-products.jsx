@@ -21,7 +21,7 @@ export default function SortProducts() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline">
+        <Button variant="outline" data-testid="sort-products">
           <ArrowUpDown />
           Sort Products
         </Button>
@@ -34,7 +34,7 @@ export default function SortProducts() {
           <DropdownMenuRadioItem value="oldest">
             Oldest first
           </DropdownMenuRadioItem>
-          <DropdownMenuRadioItem value="price_asc">
+          <DropdownMenuRadioItem value="price_asc" data-testid="sort-price-asc">
             Price: Low to High
           </DropdownMenuRadioItem>
           <DropdownMenuRadioItem value="price_desc">
