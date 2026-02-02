@@ -14,8 +14,13 @@ export default function BrandFilterGrid({ brands }) {
     <>
       <div className="grid grid-cols-1 gap-2 w-full">
         {visibleBrands.map((brand) => (
-          <div key={brand.id} className="flex items-center gap-2">
+          <div
+            key={brand.id}
+            className="flex items-center gap-2"
+            data-testid="brand-filter"
+          >
             <Checkbox
+              id={brand.id}
               value={brand.id}
               checked={filters.brands?.includes(brand.name)}
               onCheckedChange={() => handleFilterChange("brands", brand.name)}

@@ -20,14 +20,17 @@ export default async function ClientCatalogSlugPage({ params, searchParams }) {
   const childCategoryIds = category.children.map((c) => c.id);
   const { products, total } = await getFilteredProducts(
     childCategoryIds,
-    filters
+    filters,
   );
 
   return (
     <div className="container mx-auto">
       <div className="flex justify-between items-center">
         <div className="mb-6 flex flex-col gap-2">
-          <h1 className="text-3xl font-bold text-foreground">
+          <h1
+            className="text-3xl font-bold text-foreground"
+            data-testid="category-title"
+          >
             {category.name}
           </h1>
           <p className="text-muted-foreground">

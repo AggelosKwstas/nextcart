@@ -48,13 +48,15 @@ export default function ProductsGrid({
 
   if (!products || products.length === 0) {
     return (
-      <AppEmpty
-        icon={Package}
-        title="No Products Found"
-        description="There are no products in this category yet."
-        buttonText="Browse Catalog"
-        buttonLink="/client/catalog"
-      />
+      <div data-testid="empty-products-state">
+        <AppEmpty
+          icon={Package}
+          title="No Products Found"
+          description="There are no products in this category yet."
+          buttonText="Browse Catalog"
+          buttonLink="/client/catalog"
+        />
+      </div>
     );
   }
 
