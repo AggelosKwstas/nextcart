@@ -2,18 +2,37 @@ import { prisma } from "../../src/lib/prisma";
 
 export async function clearCart(name) {
   try {
-    const user = await prisma.user.findFirst({
-      where: { name },
-      select: { id: true },
+    const res = await fetch("http://localhost:3000/api/test/clear-cart", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ name }),
     });
 
-    if (!user) return { success: false, error: "User not found" };
+    if (!res.ok) {
+      const data = await res.json();
+      return { success: false, error: data.error };
+    }
 
-    await prisma.cart.deleteMany({
-      where: { userId: user.id },
-    });
-    return { success: true, userId: user.id };
+    const data = await res.json();
+    return { success: true, userId: data.userId };
   } catch (err) {
     return { success: false, error: err.message };
   }
+}
+
+export async function getUserAddress(name) {
+  const user = await prisma.user.findFirst({
+    where: { name },
+    select: { id: true },
+  });
+
+  if (!user) return null;
+
+  const address = await prisma.address.findFirst({
+    where: { userId: user.id },
+  });
+
+  return address;
 }

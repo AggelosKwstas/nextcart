@@ -20,6 +20,7 @@ export default function CheckoutButton({ userId, email }) {
       className="w-full rounded-full"
       onClick={handleCheckout}
       disabled={isPending}
+      data-testid="payment-button"
     >
       {isPending ? (
         <Spinner />

@@ -74,7 +74,10 @@ export default function ProductCard({ product, index }) {
           </div>
 
           <div className="mt-auto pt-2 flex items-center justify-between">
-            <span className="text-lg font-bold text-primary">
+            <span
+              className="text-lg font-bold text-primary"
+              data-testid="product-price"
+            >
               ${product.price.toFixed(2)}
             </span>
             <span className="text-xs text-muted-foreground">

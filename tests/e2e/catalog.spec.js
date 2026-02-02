@@ -41,6 +41,8 @@ test("user can filter products by brand", async ({ page }) => {
   await page.goto("/client/catalog");
   await page.getByTestId("category-card").first().click();
 
+  await expect(page.getByTestId("category-title")).toBeVisible();
+
   const brandFilter = page.getByTestId("brand-filter").first();
   await expect(brandFilter).toBeVisible();
 
@@ -70,6 +72,8 @@ test("user can filter products by brand", async ({ page }) => {
 test("user can sort by price", async ({ page }) => {
   await page.goto("/client/catalog");
   await page.getByTestId("category-card").first().click();
+
+  await expect(page.getByTestId("category-title")).toBeVisible();
 
   const sortButton = page.getByTestId("sort-products");
   await expect(sortButton).toBeVisible();

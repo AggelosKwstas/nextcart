@@ -101,6 +101,7 @@ export default function CartDrawer({ cartItemsCount, userId }) {
             <Button
               className="w-full"
               disabled={cartItems.length === 0 || isPending}
+              data-testid="checkout-button"
             >
               Checkout
             </Button>

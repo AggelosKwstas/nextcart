@@ -33,7 +33,10 @@ export default async function OrderDetails() {
       <div className="grid grid-cols-[1fr_auto_auto] gap-x-10 gap-y-4 items-center">
         {cartItems.map((item) => (
           <Fragment key={item.id}>
-            <p className="text-base font-medium text-muted-foreground">
+            <p
+              className="text-base font-medium text-muted-foreground"
+              data-testid="checkout-item-title"
+            >
               {item.variant.product.title}
             </p>
             <p className="text-base font-medium text-muted-foreground">
@@ -56,7 +59,10 @@ export default async function OrderDetails() {
         </div>
 
         <div className="text-start text-lg font-bold">Total</div>
-        <div className="text-end text-lg font-bold">
+        <div
+          className="text-end text-lg font-bold"
+          data-testid="checkout-total"
+        >
           {total + shippingFees}€
         </div>
       </div>

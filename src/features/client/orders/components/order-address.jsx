@@ -20,11 +20,21 @@ export default async function OrderAddress() {
           <p className="text-lg font-bold text-foreground">{user?.name}</p>
 
           <div className="flex items-baseline gap-2 text-foreground">
-            <p className="text-lg font-semibold">{address?.street},</p>
-            <p className="text-lg font-semibold">{address?.streetNumber}</p>
+            <p className="text-lg font-semibold" data-testid="address-street">
+              {address?.street},
+            </p>
+            <p
+              className="text-lg font-semibold"
+              data-testid="address-street-number"
+            >
+              {address?.streetNumber}
+            </p>
           </div>
 
-          <p className="text-base font-medium text-muted-foreground">
+          <p
+            className="text-base font-medium text-muted-foreground"
+            data-testid="address-postal-code"
+          >
             {address?.postalCode}
           </p>
         </div>
