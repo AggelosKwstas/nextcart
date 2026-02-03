@@ -43,15 +43,21 @@ A modern, full-stack e-commerce application built with Next.js 16 and React 19, 
 
 ## 📸 Screenshots
 
-<div align="center">
-  <img src="./public/product_catalog.png" alt="Product Catalog" width="48%" />
-  <img src="./public/product_view.png" alt="Product View" wifdth="48%" />
-</div>
+<p align="center">
+  <img src="./public/product_catalog.png" alt="Product Catalog" width="100%" />
+</p>
 
-<div align="center">
-  <img src="./public/cart.png" alt="Cart" width="48%" />
-  <img src="./public/admin_view.png" alt="Admin View" width="48%" />
-</div>
+<p align="center">
+  <img src="./public/product_view.png" alt="Product View" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./public/cart.png" alt="Cart" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./public/admin_view.png" alt="Admin View" width="100%" />
+</p>
 
 ---
 
