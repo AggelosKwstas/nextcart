@@ -45,7 +45,7 @@ A modern, full-stack e-commerce application built with Next.js 16 and React 19, 
 
 <div align="center">
   <img src="./public/product_catalog.png" alt="Product Catalog" width="48%" />
-  <img src="./public/product_view.png" alt="Product View" width="48%" />
+  <img src="./public/product_view.png" alt="Product View" wifdth="48%" />
 </div>
 
 <div align="center">
@@ -183,9 +183,9 @@ PUSHER_SECRET="your_secret"
 
 ## 📡 API & Actions Reference
 
-NextCart follows a server-action-first architecture, but exposes key endpoints for webhooks and auth.
+NextCart follows a **Server-Action-first** architecture for mutations and data fetching, ensuring type safety and reduced client-side bundles.
 
-### Key API Routes
+### API Routes (Webhooks & Auth)
 
 | Method | Endpoint               | Description                                          |
 | :----- | :--------------------- | :--------------------------------------------------- |
@@ -193,15 +193,51 @@ NextCart follows a server-action-first architecture, but exposes key endpoints f
 | `POST` | `/api/webhooks/stripe` | Listens for Stripe events (payment_intent.succeeded) |
 | `POST` | `/api/checkout`        | Creates Stripe Checkout Sessions                     |
 
-### Key Server Actions
+### Server Actions (Mutations)
 
-| Feature     | Action           | Description                                |
-| :---------- | :--------------- | :----------------------------------------- |
-| **Cart**    | `addToCart`      | Adds item to user's cart (with variant)    |
-| **Cart**    | `updateCartItem` | Updates quantity of a cart item            |
-| **Order**   | `placeOrder`     | Finalizes order creation after payment     |
-| **Account** | `updateProfile`  | Updates user details                       |
-| **Admin**   | `createProduct`  | Creates a new product with images/variants |
+**Client Actions**
+| Feature | Action | Description |
+| :--- | :--- | :--- |
+| **Cart** | `addToCart` | Adds item to user's cart (with variant) |
+| **Cart** | `updateCartItem` | Updates quantity of a cart item |
+| **Cart** | `removeFromCart` | Removes an item from the cart |
+| **Checkout** | `createCheckoutSession` | Initiates Stripe Checkout flow |
+| **Order** | `createOrder` | Finalizes order creation after payment (Webhook) |
+| **Favourites** | `toggleFavouriteAction` | Toggles product favourite status |
+
+**Admin Actions**
+| Feature | Action | Description |
+| :--- | :--- | :--- |
+| **Product** | `createProduct` | Creates a new product with images/variants |
+| **Product** | `updateProduct` | Updates existing product details |
+| **Product** | `deleteProduct` | Soft deletes a product (or hard delete) |
+| **Brand** | `createBrand` | Creates a new brand |
+| **Brand** | `updateBrand` | Updates existing brand details |
+| **Brand** | `deleteBrandById` | Deletes a brand |
+| **Category** | `createCategory` | Creates a new category |
+| **Category** | `updateCategory` | Updates existing category details |
+| **Category** | `deleteCategoryById` | Deletes a category |
+
+### Data Queries (Read Operations)
+
+**Client Queries**
+| Feature | Query | Description |
+| :--- | :--- | :--- |
+| **Catalog** | `getFilteredProducts` | Fetches products with filters (brand, price, size) |
+| **Catalog** | `getProductBySlug` | Fetches detailed product view |
+| **Catalog** | `getClientCategoriesCached` | Fetches categories for the storefront |
+| **Cart** | `fetchCartItems` | Gets current user's cart items |
+| **Favourites**| `getFavouriteIds` | Gets list of favourited product IDs |
+| **Account** | `getUserOrders` | Fetches user's order history |
+| **Account** | `getUserAddress` | Fetches user's saved shipping address |
+
+**Admin Queries**
+| Feature | Query | Description |
+| :--- | :--- | :--- |
+| **Orders** | `getOrdersCached` | Fetches paginated orders with filters |
+| **Orders** | `getOrderCountCached` | Gets total order count for pagination |
+| **Brands** | `getBrandsCached` | Fetches paginated brands with search |
+| **Categories** | `getCategoriesCached` | Fetches paginated categories with search |
 
 ## 🐳 Docker Configuration
 
