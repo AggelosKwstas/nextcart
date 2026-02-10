@@ -18,7 +18,7 @@ export const authHooks = {
     // Validate name
     if (!name || name.length < 2) {
       throw new APIError("BAD_REQUEST", {
-        message: "Name must be at least 2 characters",
+        message: "Name must be at least 2 characters!",
       });
     }
 
